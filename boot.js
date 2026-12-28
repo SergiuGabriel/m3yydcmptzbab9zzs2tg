@@ -4,9 +4,19 @@
   var mobile = iphone || /Android/.test(ua);
   var chrome = +((/Chrome\/(\d+)/.exec(ua) || [])[1] || 0);
   var wasm = !iphone && chrome >= 119 && 'ImageDecoder' in window && !!(window.Intl && Intl.v8BreakIterator);
+  // A second drawing engine to try on iPhone, from the ?test page. If it fails to start once, it is dropped.
+  var trial = false;
+  try {
+    if (localStorage.getItem('gm-engine') === '2') {
+      if (localStorage.getItem('gm-trying')) { localStorage.removeItem('gm-engine'); localStorage.removeItem('gm-trying'); }
+      else { trial = true; localStorage.setItem('gm-trying', '1'); }
+    }
+  } catch (e) {}
+  if (trial) wasm = true;
   var safari = !chrome && /AppleWebKit/.test(ua);
   var installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   var test = /[?&]test\b/.test(location.search);
+  try { if (localStorage.getItem('gm-test') === '1') test = true; } catch (e) {}
   var zone = '';
   try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
   var ro = /^ro/i.test(navigator.language || '') || zone === 'Europe/Bucharest' || zone === 'Europe/Chisinau';
@@ -46,7 +56,7 @@
     '#gm-install li{counter-increment:n;display:flex;gap:14px;padding:14px 16px;margin-bottom:8px;background:#1A1918;border-radius:16px}' +
     '#gm-install li:before{content:counter(n);color:#D9A184;font-weight:800}#gm-install svg{vertical-align:-4px}' +
     '#gm-install .gm-qr{width:200px;height:200px;border-radius:18px;margin:0 0 24px}#gm-install{align-items:center}#gm-install>*{flex-shrink:0;width:100%;max-width:440px;box-sizing:border-box}#gm-install>img{width:76px;align-self:flex-start;margin-left:max(0px,calc(50% - 220px))}#gm-install .gm-btn{padding:18px;margin-bottom:24px;font-size:18px}' +
-    '#gm-bar-top{position:fixed;inset:0 0 auto;height:56px;z-index:5;display:flex;align-items:center;justify-content:center;background:#0A0A0A}#gm-bar-top .gm-btn{padding:10px 20px;border-radius:14px;font-size:15px}#gm-host{position:fixed;inset:56px 0 0}' +
+    '#gm-bar-top{position:fixed;inset:0 0 auto;height:56px;z-index:5;display:flex;align-items:center;justify-content:center;background:#0A0A0A}#gm-bar-top .gm-btn{padding:10px 20px;border-radius:14px;font-size:15px}#gm-host{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) * .5) env(safe-area-inset-left);overflow:hidden}' +
     '#gm-later{margin-top:auto;padding:16px;background:none;border:0;color:#A39C95;font:600 15px GymManeLoader,-apple-system,sans-serif}' +
     '#gm-new{position:fixed;z-index:30;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top));max-width:420px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 18px;background:#262422;color:#F2EEE9;border-radius:18px;font:700 15px GymManeLoader,-apple-system,sans-serif;box-shadow:0 10px 34px #000a}#gm-new .gm-btn{padding:11px 16px;font-size:14px;border-radius:12px}';
   document.head.appendChild(css);
@@ -77,6 +87,8 @@
     leaving = true;
     sw.addEventListener('controllerchange', function () { location.reload(); });
     reg.waiting.postMessage('skip');
+    // If the switch never comes, carry on with the version at hand.
+    setTimeout(function () { leaving = false; if (!started) go(); }, 6000);
   }
   function training(done) {
     fetch('api/state').then(function (r) { return r.status === 200 ? r.json() : {}; })
@@ -113,24 +125,35 @@
   }
 
   function app() {
-    window.gmConfig = wasm ? { renderer: 'skwasm' } : { renderer: 'canvaskit', canvasKitVariant: 'full' };
+    window.gmConfig = trial ? { renderer: 'skwasm', wasmAllowList: { webkit: true, blink: true } } : wasm ? { renderer: 'skwasm' } : { renderer: 'canvaskit', canvasKitVariant: 'full' };
+    // Always give the app a box of its own. Left to itself it takes over the whole page, and on an
+    // iPhone's Home Screen taps then land away from what is drawn under the finger.
+    var host = document.createElement('div');
+    host.id = 'gm-host';
+    document.body.appendChild(host);
+    window.gmConfig.hostElement = host;
+    if (iphone) {
+      var home = function () { if (window.scrollX || window.scrollY) window.scrollTo(0, 0); };
+      addEventListener('scroll', home);
+      addEventListener('focusout', function () { setTimeout(home, 60); setTimeout(home, 400); });
+      if (window.visualViewport) visualViewport.addEventListener('resize', function () { if (visualViewport.height > innerHeight * 0.85) home(); });
+    }
     if (!installed) {
-      // In a browser the app sits under a bar that always offers to install it.
-      var bar = document.createElement('div'), host = document.createElement('div'), b = document.createElement('button');
+      // In a browser a bar on top always offers to install it.
+      var bar = document.createElement('div'), b = document.createElement('button');
       bar.id = 'gm-bar-top';
-      host.id = 'gm-host';
+      host.style.top = '56px';
       b.className = 'gm-btn';
       b.textContent = T.install;
       b.onclick = function () { if (ask && mobile) prompt(); else installPage(true); };
       bar.appendChild(b);
-      document.body.append(host, bar);
-      window.gmConfig.hostElement = host;
+      document.body.append(bar);
       addEventListener('appinstalled', function () { b.textContent = T.done; b.disabled = true; });
     }
     if (mobile && window.devicePixelRatio > 2) {
       try { Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: function () { return 2; } }); } catch (e) {}
     }
-    window.addEventListener('flutter-first-frame', function () { setTimeout(fill, 8000); });
+    window.addEventListener('flutter-first-frame', function () { setTimeout(fill, 8000); setTimeout(function () { try { localStorage.removeItem('gm-trying'); } catch (e) {} }, 3000); });
     var s = document.createElement('script');
     s.src = 'flutter_bootstrap.js';
     document.body.appendChild(s);
@@ -169,9 +192,26 @@
 
   // Opened with ?test at the end of the link: shows what this phone uses and how smoothly it draws.
   function measure() {
+    var touch = '-';
+    addEventListener('pointerdown', function (e) {
+      touch = Math.round(e.clientX) + ',' + Math.round(e.clientY);
+      var o = document.createElement('div');
+      o.style.cssText = 'position:fixed;z-index:42;width:22px;height:22px;margin:-11px;border-radius:50%;border:2px solid #ff3b30;pointer-events:none;left:' + e.clientX + 'px;top:' + e.clientY + 'px';
+      document.body.appendChild(o);
+      setTimeout(function () { o.remove(); }, 900);
+    }, true);
     var real = window.devicePixelRatio, d = document.createElement('div'), from = 0, last = 0, n = 0, slow = 0, worst = 0, low = 999, all = 0, bad = 0, gpu = '?';
     d.style.cssText = 'position:fixed;z-index:40;left:8px;bottom:110px;padding:10px 12px;border-radius:12px;background:#000d;color:#7CFC9A;font:600 12px/1.5 ui-monospace,monospace;white-space:pre-wrap;max-width:82vw;pointer-events:none';
     document.body.appendChild(d);
+    var e2 = document.createElement('button');
+    e2.className = 'gm-btn';
+    e2.textContent = trial ? 'Motor 1' : 'Motor 2';
+    e2.style.cssText = 'position:fixed;z-index:41;right:8px;bottom:110px;padding:10px 14px;font-size:14px';
+    e2.onclick = function () {
+      try { localStorage.removeItem('gm-trying'); if (trial) localStorage.removeItem('gm-engine'); else localStorage.setItem('gm-engine', '2'); } catch (e) {}
+      location.reload();
+    };
+    if (iphone) document.body.appendChild(e2);
     try {
       var g = document.createElement('canvas').getContext('webgl'), x = g.getExtension('WEBGL_debug_renderer_info');
       gpu = g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER);
@@ -190,7 +230,7 @@
       var fps = Math.round(n * 1000 / (t - from));
       if (fps < low) low = fps;
       d.textContent = 'fps ' + fps + '  min ' + low + '\nworst ' + Math.round(worst) + ' ms  slow ' + bad + '/' + all + '\n' + (wasm ? 'wasm' : 'js') + (window.crossOriginIsolated ? ' threads' : '') +
-        '  ' + innerWidth + 'x' + innerHeight + ' @' + real + '>' + window.devicePixelRatio + '\n' + gpu + '\n' + os + (installed ? ' app' : ' web');
+        '  ' + innerWidth + 'x' + innerHeight + ' @' + real + '>' + window.devicePixelRatio + '\n' + gpu + '\n' + os + (installed ? ' app' : ' web') + '\nview ' + innerHeight + '/' + (window.visualViewport ? Math.round(visualViewport.height) + '+' + Math.round(visualViewport.offsetTop) : '') + '/' + screen.height + ' y' + Math.round(scrollY) + ' tap ' + touch;
       from = t; n = slow = 0;
     });
   }
@@ -223,6 +263,11 @@
     };
   }
 
+  // Tapping the version on the loading screen turns the test on or off, also in the installed app.
+  document.getElementById('gm-v').onclick = function () {
+    try { if (localStorage.getItem('gm-test') === '1') localStorage.removeItem('gm-test'); else localStorage.setItem('gm-test', '1'); } catch (e) {}
+    location.reload();
+  };
   text.textContent = T.wait;
   setTimeout(function () { if (!started) return; if (document.getElementById('gm-loader')) text.textContent = T.slow; }, 6000);
   if (test) measure();
