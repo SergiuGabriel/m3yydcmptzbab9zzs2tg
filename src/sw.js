@@ -59,17 +59,18 @@ function writeState(text, baseRev) {
   });
 }
 
-// Once per phone: start without falling snow and blur, which Safari can't draw smoothly.
-// Both stay in the app's settings, and a choice made there is never touched again.
+// Once per phone: start without falling snow, blur and sliding screens, which Safari can't draw smoothly.
+// All stay in the app's settings, and a choice made there is never touched again.
 function light() {
   return tx('kv', 'readwrite', (s) => {
     s.get('light').onsuccess = (d) => {
-      if (d.target.result) return;
+      const done = d.target.result === true ? 1 : d.target.result ?? 0;
+      if (done >= 2) return;
       s.get('state').onsuccess = (e) => {
         const now = e.target.result ?? { rev: 0, text: '{}' };
-        const v = { ...JSON.parse(now.text), blur: false, festiveOff: true };
+        const v = { ...JSON.parse(now.text), ...(done < 1 && { blur: false, festiveOff: true }), calm: true };
         s.put({ rev: now.rev + 1, text: JSON.stringify(v), savedAt: new Date().toISOString() }, 'state');
-        s.put(true, 'light');
+        s.put(2, 'light');
       };
     };
   });

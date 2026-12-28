@@ -106,7 +106,7 @@ for (const f of ['index.html', 'manifest.json']) {
   const p = join(out, f);
   writeFileSync(p, readFileSync(p, 'utf8').replace(/GymMane(?!Loader| by InlitX)/g, NAME));
 }
-for (const f of ['boot.js', 'license.html']) cpSync(join(here, 'src', f), join(out, f));
+for (const f of ['boot.js', 'license.html', 'qr.svg']) cpSync(join(here, 'src', f), join(out, f));
 cpSync(join(here, 'LICENSE'), join(out, 'LICENSE.txt'));
 const files = {};
 const walk = (d) => { for (const n of readdirSync(d).sort()) {

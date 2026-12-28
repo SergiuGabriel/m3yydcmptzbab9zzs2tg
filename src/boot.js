@@ -10,7 +10,7 @@
   try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
   var ro = /^ro/i.test(navigator.language || '') || zone === 'Europe/Bucharest' || zone === 'Europe/Chisinau';
   var T = ro ? {
-    install: 'Instalează', title: 'Pune aplicația pe telefon', later: 'Continuă în browser',
+    install: '⬇ Instalează aplicația', title: 'Instalează aplicația pe telefon', qr: 'Deschide camera telefonului și scanează codul, apoi apasă pe link.', close: 'Înapoi la aplicație', later: 'Continuă în browser',
     why: 'Se deschide ca orice aplicație, merge și fără internet și se actualizează singură.',
     ios: ['Deschide linkul în <b>Safari</b>.', 'Apasă <b>Partajare</b> {share}. Dacă nu o vezi, apasă întâi <b>•••</b>.', 'Alege <b>Adaugă pe ecranul principal</b>, apoi <b>Adaugă</b>.', 'Deschide aplicația de pe iconiță.'],
     droid: ['Deschide linkul în <b>Chrome</b>.', 'Apasă meniul <b>⋮</b> din colț.', 'Alege <b>Instalează aplicația</b> sau <b>Adaugă pe ecranul de pornire</b>.'],
@@ -18,7 +18,7 @@
     wait: 'Se încarcă…', slow: 'Prima dată durează puțin mai mult.', fail: 'Nu a pornit. Verifică internetul și încearcă din nou.',
     safe: 'Nu a pornit. Datele tale sunt în siguranță.', privat: 'Deschide linkul în Safari sau Chrome, nu într-o filă privată.'
   } : {
-    install: 'Install', title: 'Put the app on your phone', later: 'Continue in the browser',
+    install: '⬇ Install the app', title: 'Install the app on your phone', qr: 'Open your phone\'s camera, scan the code, then tap the link.', close: 'Back to the app', later: 'Continue in the browser',
     why: 'It opens like any app, works offline and updates itself.',
     ios: ['Open the link in <b>Safari</b>.', 'Tap <b>Share</b> {share}. If you don\'t see it, tap <b>•••</b> first.', 'Choose <b>Add to Home Screen</b>, then <b>Add</b>.', 'Open the app from its icon.'],
     droid: ['Open the link in <b>Chrome</b>.', 'Tap the <b>⋮</b> menu in the corner.', 'Choose <b>Install app</b> or <b>Add to Home screen</b>.'],
@@ -28,6 +28,8 @@
   };
   var text = document.getElementById('gm-text');
   var sw = navigator.serviceWorker;
+  var ask, onAsk = function () {};
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; onAsk(); });
   var reg, started = false, leaving = false;
   function keep(store, k, v) {
     try { return v === undefined ? store().getItem(k) : store().setItem(k, v); } catch (e) { return null; }
@@ -36,12 +38,14 @@
   var had = keep(local, 'gm-phone-ready') === '1';
 
   var css = document.createElement('style');
-  css.textContent = '.gm-btn{padding:15px 24px;border:0;border-radius:16px;background:#D9A184;color:#0A0A0A;font:800 16px GymManeLoader,-apple-system,sans-serif}' +
+  css.textContent = '.gm-btn{padding:15px 24px;border:0;border-radius:16px;background:#0A84FF;color:#fff;font:800 16px GymManeLoader,-apple-system,sans-serif}' +
     '#gm-install{position:fixed;inset:0;z-index:20;background:#0A0A0A;color:#F2EEE9;overflow:auto;font:600 16px/1.45 GymManeLoader,-apple-system,sans-serif;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(48px + env(safe-area-inset-top)) 26px calc(26px + env(safe-area-inset-bottom))}' +
     '#gm-install img{width:76px;height:76px;border-radius:19px}#gm-install h1{font-size:29px;line-height:1.15;margin:22px 0 10px;font-weight:800}' +
     '#gm-install p{color:#A39C95;margin:0 0 24px}#gm-install ol{margin:0 0 28px;padding:0;list-style:none;counter-reset:n}' +
     '#gm-install li{counter-increment:n;display:flex;gap:14px;padding:14px 16px;margin-bottom:8px;background:#1A1918;border-radius:16px}' +
     '#gm-install li:before{content:counter(n);color:#D9A184;font-weight:800}#gm-install svg{vertical-align:-4px}' +
+    '#gm-install .gm-qr{width:200px;height:200px;border-radius:18px;margin:0 0 24px}#gm-install{align-items:center}#gm-install>*{flex-shrink:0;width:100%;max-width:440px;box-sizing:border-box}#gm-install>img{width:76px;align-self:flex-start;margin-left:max(0px,calc(50% - 220px))}#gm-install .gm-btn{padding:18px;margin-bottom:24px;font-size:18px}' +
+    '#gm-bar-top{position:fixed;inset:0 0 auto;height:56px;z-index:5;display:flex;align-items:center;justify-content:center;background:#0A0A0A}#gm-bar-top .gm-btn{padding:10px 20px;border-radius:14px;font-size:15px}#gm-host{position:fixed;inset:56px 0 0}' +
     '#gm-later{margin-top:auto;padding:16px;background:none;border:0;color:#A39C95;font:600 15px GymManeLoader,-apple-system,sans-serif}' +
     '#gm-new{position:fixed;z-index:30;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top));max-width:420px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 18px;background:#262422;color:#F2EEE9;border-radius:18px;font:700 15px GymManeLoader,-apple-system,sans-serif;box-shadow:0 10px 34px #000a}#gm-new .gm-btn{padding:11px 16px;font-size:14px;border-radius:12px}';
   document.head.appendChild(css);
@@ -109,6 +113,19 @@
 
   function app() {
     window.gmConfig = wasm ? { renderer: 'skwasm' } : { renderer: 'canvaskit', canvasKitVariant: 'full' };
+    if (!installed) {
+      // In a browser the app sits under a bar that always offers to install it.
+      var bar = document.createElement('div'), host = document.createElement('div'), b = document.createElement('button');
+      bar.id = 'gm-bar-top';
+      host.id = 'gm-host';
+      b.className = 'gm-btn';
+      b.textContent = T.install;
+      b.onclick = function () { if (ask && mobile) prompt(); else installPage(true); };
+      bar.appendChild(b);
+      document.body.append(host, bar);
+      window.gmConfig.hostElement = host;
+      addEventListener('appinstalled', function () { b.textContent = T.done; b.disabled = true; });
+    }
     if (safari && mobile && window.devicePixelRatio > 2) {
       try { Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: function () { return 2; } }); } catch (e) {}
     }
@@ -149,29 +166,33 @@
     });
   }
 
-  function installPage() {
-    var share = '<svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="#D9A184" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V2M6 5.5 10 1.8l4 3.7M6 9H3.5v11h13V9H14"/></svg>';
-    var d = document.createElement('div'), ask;
+  function prompt() { ask.prompt(); ask = null; }
+  function installPage(over) {
+    var old = document.getElementById('gm-install');
+    if (old) old.remove();
+    var share = '<svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="#0A84FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V2M6 5.5 10 1.8l4 3.7M6 9H3.5v11h13V9H14"/></svg>';
+    var d = document.createElement('div');
     d.id = 'gm-install';
-    d.innerHTML = '<img src="icons/Icon-192.png" alt=""><h1>' + T.title + '</h1><p>' + T.why + '</p><ol>' +
-      (iphone ? T.ios : T.droid).map(function (x) { return '<li><span>' + x.replace('{share}', share) + '</span></li>'; }).join('') +
-      '</ol><button class="gm-btn" id="gm-go" hidden>' + T.install + '</button><button id="gm-later">' + T.later + '</button>';
+    d.innerHTML = '<img src="icons/Icon-192.png" alt=""><h1>' + T.title + '</h1><p>' + (mobile ? T.why : T.qr) + '</p>' +
+      (mobile ? '' : '<div><img class="gm-qr" src="qr.svg" alt="QR"></div>') +
+      '<button class="gm-btn" id="gm-go">' + T.install + '</button>' +
+      '<ol>' + (iphone ? T.ios : T.droid).map(function (x) { return '<li><span>' + x.replace('{share}', share) + '</span></li>'; }).join('') +
+      '</ol><button id="gm-later">' + (over ? T.close : T.later) + '</button>';
     document.body.appendChild(d);
     var b = d.querySelector('#gm-go'), steps = d.querySelector('ol');
-    addEventListener('beforeinstallprompt', function (e) {
-      e.preventDefault();
-      ask = e;
-      b.hidden = false;
-      steps.hidden = true;
-      steps.style.display = 'none';
-    });
-    b.onclick = function () { if (ask) { ask.prompt(); ask = null; b.hidden = true; steps.style.display = ''; } };
+    // iPhone has no way to install from a button, so it gets the steps straight away.
+    onAsk = function () { b.style.display = !iphone && (mobile || ask) ? '' : 'none'; steps.style.display = iphone ? '' : 'none'; };
+    onAsk();
+    b.onclick = function () { if (ask) prompt(); else steps.style.display = ''; };
     addEventListener('appinstalled', function () {
-      b.hidden = true;
-      steps.style.display = 'none';
+      b.style.display = steps.style.display = 'none';
       d.querySelector('p').textContent = T.done;
     });
-    d.querySelector('#gm-later').onclick = function () { keep(session, 'gm-web', '1'); location.reload(); };
+    d.querySelector('#gm-later').onclick = function () {
+      if (over) { onAsk = function () {}; return d.remove(); }
+      keep(session, 'gm-web', '1');
+      location.reload();
+    };
   }
 
   text.textContent = T.wait;

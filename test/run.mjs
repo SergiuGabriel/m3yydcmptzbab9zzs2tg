@@ -27,11 +27,11 @@ for (const [name, ua] of [['android', ANDROID], ['iphone', IPHONE]]) {
   up = true; bump = ''; console.log('--', name);
   const ctx = await open(ua); let page = await ctx.newPage(); page.on('pageerror', (e) => console.log('     page error', String(e).slice(0, 160)));
   await page.goto(URL_); await page.waitForSelector('#gm-install'); await page.waitForTimeout(500); await page.screenshot({ path: `/tmp/t-${name}-install.png` }); say('install page', true);
-  await page.tap('#gm-later'); await page.waitForTimeout(500); await ready(page);
+  await page.tap('#gm-later'); await page.waitForTimeout(500); await ready(page); await page.tap('#gm-bar-top button'); await page.waitForSelector('#gm-install'); await page.tap('#gm-later'); say('install button in the app', !(await page.$('#gm-install')));
   const cfg = await page.evaluate(() => [gmConfig.renderer, crossOriginIsolated, devicePixelRatio]);
   say('engine', name === 'android' ? cfg[0] === 'skwasm' && cfg[1] : cfg[0] === 'canvaskit' && cfg[2] === 2, JSON.stringify(cfg)); await page.screenshot({ path: `/tmp/t-${name}-1.png` });
-  let s = await state(page); say('light effects', name === 'iphone' ? s?.blur === false && s.festiveOff === true : !s, JSON.stringify(s)?.slice(0, 60));
-  await tap(page, 360, 35, 5000); await tap(page, 196, 755, 3000); await page.screenshot({ path: `/tmp/t-${name}-home.png` }); s = await state(page); say('set up and saved', s?.onboarded === true, `blur ${s.blur} festiveOff ${s.festiveOff}`);
+  let s = await state(page); say('light effects', name === 'iphone' ? s?.blur === false && s.festiveOff === true && s.calm === true : !s, JSON.stringify(s)?.slice(0, 60));
+  await tap(page, 360, 88, 5000); await tap(page, 196, 762, 3000); await page.screenshot({ path: `/tmp/t-${name}-home.png` }); s = await state(page); say('set up and saved', s?.onboarded === true, `blur ${s.blur} festiveOff ${s.festiveOff}`);
   let n; for (let i = 0; i < 40; i++) { await page.waitForTimeout(1000); const c = await cached(page); if (c.length === n && i > 14) break; n = c.length; }
   const c = await cached(page); say('offline files', !c.some((u) => (name === 'android' ? /main\.dart\.js|canvaskit\.wasm/ : /main\.dart\.wasm|skwasm/).test(u)) && c.length > 1530, `${c.length} files, ${await page.evaluate(async () => ((await navigator.storage.estimate()).usage / 1e6).toFixed(0))} MB`);
   // new version, while the app is open
