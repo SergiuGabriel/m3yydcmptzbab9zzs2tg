@@ -1,0 +1,411 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+
+import '../catalog/essentials.dart';
+import '../l10n/l10n.dart';
+import '../models/exercise.dart';
+import '../state/fit_state.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
+import 'exercise_media.dart';
+import 'exercise_preview.dart';
+import 'glass.dart';
+import 'svg_icon.dart';
+import 'ui_kit.dart';
+
+/// Everything a workout for [group] has to cover, each part with a few exercises to choose from.
+class EssentialsList extends StatefulWidget {
+  const EssentialsList({super.key, required this.group, required this.controller, required this.top});
+
+  final String group;
+  final ScrollController controller;
+  final double top;
+
+  @override
+  State<EssentialsList> createState() => _EssentialsListState();
+}
+
+class _EssentialsListState extends State<EssentialsList> {
+  final _keys = <String, GlobalKey>{};
+
+  List<Essential> get _parts => kEssentials[widget.group] ?? const [];
+
+  void _pick(Essential part, Exercise ex) {
+    HapticFeedback.selectionClick();
+    final first = fit.essentialPick(part) == null;
+    fit.pickEssential(part, ex.id);
+    if (!first) return;
+    // On to the next part that still needs a choice.
+    final next = _parts.skip(_parts.indexOf(part) + 1).where((e) => fit.essentialPick(e) == null).firstOrNull;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final there = _keys[next?.id ?? 'end']?.currentContext;
+      if (!mounted || there == null) return;
+      Scrollable.ensureVisible(there,
+          alignment: 0.3, duration: const Duration(milliseconds: 420), curve: Curves.easeInOutCubic);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final parts = _parts;
+    final chosen = fit.essentialsChosen(widget.group);
+    return ListView(
+      key: PageStorageKey('exercise-essentials-${widget.group}'),
+      controller: widget.controller,
+      padding: EdgeInsets.fromLTRB(0, widget.top + 2, 0, 116),
+      // Few parts, all kept built, so that the next one can be scrolled to.
+      cacheExtent: 4000,
+      children: [
+        Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _intro(gc, chosen, parts.length)),
+        for (final (i, part) in parts.indexed)
+          KeyedSubtree(
+            key: _keys.putIfAbsent(part.id, GlobalKey.new),
+            child: _part(gc, i + 1, part),
+          ),
+        Padding(
+          key: _keys.putIfAbsent('end', GlobalKey.new),
+          padding: const EdgeInsets.fromLTRB(20, 30, 20, 0),
+          child: _start(gc, chosen, parts.length),
+        ),
+      ],
+    );
+  }
+
+  Widget _intro(GymColors gc, int chosen, int of) {
+    final done = chosen == of;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Expanded(
+            child: Text(done ? 'Your ${essentialGroupName(widget.group).toLowerCase()} workout' : 'Pick what you like',
+                style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.2)),
+          ),
+          const SizedBox(width: 10),
+          Text('$chosen/$of', style: AppTheme.f(13, weight: FontWeight.w700, color: done ? gc.sage : gc.textSecondary)),
+        ]),
+        const SizedBox(height: 5),
+        Text(
+            done
+                ? 'All parts are covered. Tap another exercise any time to change it.'
+                : 'These $of parts make a complete workout. Choose one exercise for each. Not sure? Take the first one.',
+            style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+        const SizedBox(height: 12),
+        Row(children: [
+          for (final (i, part) in _parts.indexed) ...[
+            if (i > 0) const SizedBox(width: 5),
+            Expanded(
+              child: Container(
+                height: 4,
+                decoration: BoxDecoration(
+                  color: fit.essentialPick(part) == null ? gc.bgRaised2 : gc.accent,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+              ),
+            ),
+          ],
+        ]),
+        if (done) ...[
+          const SizedBox(height: 14),
+          PrimaryButton(
+              key: const ValueKey('essentials-start-top'),
+              label: t.startWorkout,
+              icon: Ic.play,
+              height: 48,
+              onTap: () => fit.startEssentials(widget.group)),
+        ],
+      ]),
+    );
+  }
+
+  Widget _start(GymColors gc, int chosen, int of) {
+    final group = widget.group;
+    final saved = fit.essentialRoutine(group);
+    final muted = AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Opacity(
+        opacity: chosen == 0 ? 0.45 : 1,
+        child: PrimaryButton(
+          key: const ValueKey('essentials-start'),
+          label: chosen == 0 ? 'Choose at least one' : t.startWorkout,
+          icon: chosen == 0 ? null : Ic.play,
+          onTap: chosen == 0 ? null : () => fit.startEssentials(group),
+        ),
+      ),
+      if (chosen > 0) ...[
+        const SizedBox(height: 10),
+        Text(
+            [
+              if (chosen < of) '${of - chosen} ${of - chosen == 1 ? 'part has' : 'parts have'} no exercise yet.',
+              saved == null
+                  ? 'You will also find it in Routines, as “${essentialsName(group)}”.'
+                  : 'Saved in Routines as “${fit.routineTitle(saved)}”.',
+            ].join(' '),
+            textAlign: TextAlign.center,
+            style: muted),
+      ],
+      const SizedBox(height: 14),
+      Text('Try to train it twice a week. A muscle grows best with 10 or more sets a week.',
+          textAlign: TextAlign.center, style: muted),
+    ]);
+  }
+
+  Widget _part(GymColors gc, int n, Essential part) {
+    final picked = fit.essentialPick(part);
+    final options = fit.essentialOptions(part);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(24, 28, 20, 0),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+            Expanded(child: SectionLabel('$n. ${part.move}')),
+            const SizedBox(width: 10),
+            Text(fit.essentialDose(part, picked ?? options.firstOrNull),
+                style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
+          ]),
+          const SizedBox(height: 4),
+          Text(part.title,
+              style: AppTheme.f(18, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.2, height: 1.2)),
+          const SizedBox(height: 3),
+          Text(part.why, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+        ]),
+      ),
+      const SizedBox(height: 12),
+      SizedBox(
+        height: 134 + MediaQuery.textScalerOf(context).scale(50),
+        child: ListView.separated(
+          key: PageStorageKey('essential-${part.id}'),
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          itemCount: options.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 10),
+          itemBuilder: (context, i) => EssentialOption(
+            ex: options[i],
+            on: options[i].id == picked?.id,
+            onTap: () => _pick(part, options[i]),
+          ),
+        ),
+      ),
+    ]);
+  }
+}
+
+class EssentialOption extends StatelessWidget {
+  const EssentialOption({super.key, required this.ex, required this.on, required this.onTap});
+
+  final Exercise ex;
+  final bool on;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Semantics(
+      button: true,
+      selected: on,
+      child: Pressable(
+        scale: 0.97,
+        onTap: onTap,
+        onLongPress: () => showExercisePreview(context, ex),
+        child: Container(
+          width: 142,
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: on ? Color.alphaBlend(gc.accentSoft, gc.bgRaised) : gc.bgRaised,
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: on ? gc.accent : Colors.transparent, width: 1.6),
+          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Stack(children: [
+              ExerciseMedia(ex: ex, height: 100, radius: 16, bordered: false),
+              PositionedDirectional(
+                top: 6,
+                end: 6,
+                child: Container(
+                  width: 24,
+                  height: 24,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: on ? gc.accent : gc.bgRaised.withValues(alpha: 0.7),
+                    border: Border.all(color: on ? gc.accent : gc.textTertiary, width: 1.5),
+                  ),
+                  child: on ? Icon(PhosphorIconsBold.check, size: 13, color: gc.onEmber) : null,
+                ),
+              ),
+              PositionedDirectional(
+                bottom: 0,
+                end: 0,
+                child: Semantics(
+                  button: true,
+                  label: exerciseName(ex),
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => showExercisePreview(context, ex),
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Icon(PhosphorIconsRegular.info, size: 20, color: gc.textSecondary),
+                    ),
+                  ),
+                ),
+              ),
+            ]),
+            const SizedBox(height: 8),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(exerciseName(ex),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text, height: 1.2)),
+                  const Spacer(),
+                  Text(t.equipment(ex.equipment),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textSecondary)),
+                ]),
+              ),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// Shown when a workout ends: keep what was chosen, or change it for the next time.
+class EssentialsReview extends StatelessWidget {
+  const EssentialsReview({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final items = fit.essentialsToReview;
+    if (items.isEmpty) return const SizedBox.shrink();
+    return SoftCard(
+      radius: 22,
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        const SectionLabel('Did you like them?'),
+        const SizedBox(height: 4),
+        Text('Change what you did not enjoy. The next workout will have the new one.',
+            style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+        const SizedBox(height: 6),
+        for (final it in items) _row(context, gc, it.part, it.done, it.now),
+      ]),
+    );
+  }
+
+  Widget _row(BuildContext context, GymColors gc, Essential part, Exercise done, Exercise? now) => Padding(
+        key: ValueKey('review-${part.id}'),
+        padding: const EdgeInsets.symmetric(vertical: 7),
+        child: Row(children: [
+          SizedBox(width: 46, child: ExerciseMedia(ex: now ?? done, height: 46, radius: 12, bordered: false)),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(exerciseName(done),
+                  maxLines: now == null ? 2 : 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(13.5,
+                      weight: FontWeight.w700, color: now == null ? gc.text : gc.textTertiary, height: 1.25)),
+              if (now != null) ...[
+                const SizedBox(height: 2),
+                Text('Next time: ${exerciseName(now)}',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.sage, height: 1.25)),
+              ],
+            ]),
+          ),
+          const SizedBox(width: 10),
+          if (now == null) ...[
+            RoundAction(
+              size: 38,
+              label: 'I like it',
+              onTap: () {
+                HapticFeedback.selectionClick();
+                fit.likeEssential(done.id);
+              },
+              child: Icon(PhosphorIconsRegular.thumbsUp, size: 17, color: gc.text),
+            ),
+            const SizedBox(width: 8),
+          ],
+          Pill(
+            label: 'Change',
+            bg: gc.bgRaised2,
+            fg: gc.text,
+            vPad: 10,
+            onTap: () => showEssentialOptions(context, part, done),
+          ),
+        ]),
+      );
+}
+
+Future<void> showEssentialOptions(BuildContext context, Essential part, Exercise done) {
+  final gc = context.gc;
+  return showAppSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: gc.bgRaised,
+    shape: sheetShape(gc),
+    builder: (sheet) => AppSheet(children: [
+      SheetTitle(part.move, subtitle: 'They all train the same part. Pick the one for the next workout.'),
+      const SizedBox(height: 16),
+      for (final ex in fit.essentialOptions(part)) _option(sheet, gc, part, ex, done),
+    ]),
+  );
+}
+
+Widget _option(BuildContext sheet, GymColors gc, Essential part, Exercise ex, Exercise done) {
+  final on = fit.essentialPick(part)?.id == ex.id;
+  return Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Semantics(
+      button: true,
+      selected: on,
+      child: Pressable(
+        scale: 0.98,
+        onTap: () {
+          HapticFeedback.selectionClick();
+          Navigator.pop(sheet);
+          fit.changeEssentialAfter(part, ex.id);
+        },
+        onLongPress: () => showExercisePreview(sheet, ex),
+        child: Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: gc.bgRaised2,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: on ? gc.accent : Colors.transparent, width: 1.4),
+          ),
+          child: Row(children: [
+            GestureDetector(
+              onTap: () => showExercisePreview(sheet, ex),
+              child: SizedBox(width: 52, child: ExerciseMedia(ex: ex, height: 52, radius: 12)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(exerciseName(ex),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text, height: 1.25)),
+                const SizedBox(height: 2),
+                Text([t.equipment(ex.equipment), if (ex.id == done.id) 'You just did this one'].join(' · '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textSecondary)),
+              ]),
+            ),
+            const SizedBox(width: 10),
+            if (on) Icon(PhosphorIconsBold.check, size: 16, color: gc.accent),
+          ]),
+        ),
+      ),
+    ),
+  );
+}

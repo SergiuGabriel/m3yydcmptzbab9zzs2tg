@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../app/desktop.dart';
+import '../catalog/essentials.dart';
 import '../catalog/exercise_catalog.dart';
 import '../widgets/detailed_targets.dart';
 import '../l10n/l10n.dart';
@@ -19,6 +20,7 @@ import '../widgets/snow.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/body_map.dart';
 import '../widgets/dialogs.dart';
+import '../widgets/essentials.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/glass.dart';
 import '../widgets/svg_icon.dart';
@@ -48,6 +50,9 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
 
   // Kept while an exercise is open, so coming back lands on the same list.
   static bool _all = false;
+
+  // The group whose essentials are on show, instead of its whole list.
+  static String? _essentials;
 
   static const _span = 110.0;
   static const _btn = 40.0;
@@ -98,7 +103,12 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
     _syncSearch();
     final list = fit.exercisesFiltered;
     final groups = !_all && !_narrowed;
-    final view = groups ? 'groups' : 'list-${fit.exMuscleFilter ?? fit.exZoneFilter ?? ''}';
+    final essentials = _showsEssentials ? _openGroup : null;
+    final view = groups
+        ? 'groups'
+        : essentials != null
+            ? 'essentials-$essentials'
+            : 'list-${fit.exMuscleFilter ?? fit.exZoneFilter ?? ''}';
     _show(view);
 
     final pad = MediaQuery.paddingOf(context).top;
@@ -109,6 +119,11 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
     return Stack(children: [
               if (groups)
                 Positioned.fill(child: _groups(context, gc, list, contentTop))
+              else if (essentials != null)
+                Positioned.fill(
+                  child: EssentialsList(
+                      key: ValueKey(view), group: essentials, controller: _scroll, top: contentTop),
+                )
               else if (DesktopScope.of(context) && list.isNotEmpty)
                 Positioned.fill(child: _grid(gc, list, contentTop))
               else
@@ -221,8 +236,23 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
     return null;
   }
 
+  // The card of the groups page that the list on show came from.
+  static String? get _openGroup {
+    final group = fit.exZoneFilter ?? fit.exMuscleFilter;
+    return _groupList.contains(group) ? group : null;
+  }
+
+  // Looking for something, or filtering, always goes through the whole list.
+  bool get _showsEssentials =>
+      _essentials != null &&
+      _essentials == _openGroup &&
+      fit.exSearch.trim().isEmpty &&
+      !fit.exFavouritesOnly &&
+      _sheetFilters == (fit.activePlaceId.isEmpty ? 0 : 1);
+
   void _pickGroup(String group) {
     HapticFeedback.selectionClick();
+    _essentials = kEssentials.containsKey(group) ? group : null;
     kBodyZones.containsKey(group) ? fit.setZoneFilter(group) : _pickMuscle(group);
   }
 
@@ -524,7 +554,24 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
           ),
           const SizedBox(width: 8),
         ],
-        if (_openZone case final zone? when _musclesOf(zone).length > 1) ...[
+        if (_openZone ?? _openGroup case final group? when kEssentials.containsKey(group)) ...[
+          pill('Essentials', _showsEssentials, () {
+            _c.clear();
+            fit.clearExFilters();
+            _pickGroup(group);
+          }),
+          const SizedBox(width: 8),
+          pill(titleCase(t.allExercisesShort), !_showsEssentials && _openGroup == group, () {
+            setState(() => _essentials = null);
+            if (_openGroup != group) fit.setZoneFilter(group);
+          }),
+          const SizedBox(width: 8),
+          if (_musclesOf(group).length > 1)
+            for (final m in _musclesOf(group)) ...[
+              pill(muscleLabel(m), fit.exMuscleFilter == m, () => _pickMuscle(m)),
+              const SizedBox(width: 8),
+            ],
+        ] else if (_openZone case final zone? when _musclesOf(zone).length > 1) ...[
           pill(titleCase(t.allExercisesShort), fit.exZoneFilter != null, () => fit.setZoneFilter(zone)),
           const SizedBox(width: 8),
           for (final m in _musclesOf(zone)) ...[

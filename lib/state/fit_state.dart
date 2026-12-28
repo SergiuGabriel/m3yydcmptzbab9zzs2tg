@@ -11,6 +11,7 @@ import 'package:sync/detailed_muscles.dart';
 
 import '../widgets/glass.dart';
 import '../catalog/detailed_muscles.dart';
+import '../catalog/essentials.dart';
 import '../catalog/exercise_catalog.dart';
 import '../catalog/program_templates.dart';
 import '../l10n/l10n.dart';
@@ -52,6 +53,7 @@ export '../models/day_clock.dart';
 part 'awards_state.dart';
 part 'circuit_state.dart';
 part 'detailed_muscle_state.dart';
+part 'essentials_state.dart';
 part 'fit_core.dart';
 part 'gym_pass_state.dart';
 part 'health_state.dart';
@@ -72,7 +74,7 @@ part 'tools_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
+    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState, EssentialsState {
   FitState() {
     setLoad = loadOf;
   }
@@ -215,6 +217,7 @@ class FitState extends FitCore
       loadRecovery((data['recovery'] as Map?)?.cast<String, dynamic>());
       loadHealth((data['health'] as Map?)?.cast<String, dynamic>());
       loadCircuits(data['circuits'] as List?);
+      _loadEssentials(data['essentials']);
       _restoreLiveSession(data);
       restoreRecoveryLive(data['recoveryLive']);
     }
@@ -748,6 +751,7 @@ class FitState extends FitCore
         if (rotationRestDay != null) 'rotationRest': RoutinesState._moveKey(rotationRestDay!),
         if (planMoves.isNotEmpty) 'planMoves': planMoves,
         'custom': customExercises.map((e) => e.toJson()).toList(),
+        'essentials': ?_essentialsJson,
         if (_detailedMuscles.isNotEmpty) detailedMusclesKey: _detailedMuscles.toJson(),
         'media': exerciseMedia,
         'exRest': exerciseRest,
@@ -909,6 +913,7 @@ class FitState extends FitCore
     rotationRestDay = null;
     planMoves.clear();
     customExercises.clear();
+    _clearEssentials();
     _detailedMuscles.load(null);
     exerciseMedia.clear();
     repsOnly.clear();
@@ -1124,6 +1129,7 @@ class FitState extends FitCore
     loadRecovery((map['recovery'] as Map?)?.cast<String, dynamic>());
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());
     loadCircuits(map['circuits'] as List?);
+    _loadEssentials(map['essentials']);
     _seedCalculatorsFromProfile();
     _loading = false;
     _persist();

@@ -18,6 +18,7 @@ import '../widgets/celebration.dart';
 import '../widgets/check_in.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/entrance.dart';
+import '../widgets/essentials.dart';
 import '../widgets/exercise_history_sheet.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/exercise_preview.dart';
@@ -2466,6 +2467,10 @@ class SessionScreen extends StatelessWidget {
               const SizedBox(height: 10),
               Rise(index: 3, child: SessionFeelCard(fit.filedSession!)),
             ],
+            if (fit.essentialsToReview.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              const Rise(index: 3, child: EssentialsReview()),
+            ],
             if (fit.askCheckIn && fit.filedSession != null) ...[
               const SizedBox(height: 10),
               Rise(index: 3, child: CheckInCard(fit.filedSession!)),
@@ -2511,7 +2516,7 @@ class SessionScreen extends StatelessWidget {
                 ),
               ]),
             ),
-            if (fit.sessionRoutine != null && fit.sessionEditedRoutine) ...[
+            if (fit.sessionRoutine != null && fit.sessionEditedRoutine && !fit.essentialsChangedAfter) ...[
               const SizedBox(height: 10),
               Rise(
                 index: 4,
