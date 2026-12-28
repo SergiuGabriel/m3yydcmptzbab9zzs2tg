@@ -342,6 +342,7 @@ abstract final class ProgramText {
   static const swapHint = 'Tap a muscle to swap it with one from another day. Tap an exercise to change it.';
   static const fullBody = 'Full body';
   static String sets(int n) => n == 1 ? '1 set' : '$n sets';
+  static const longDay = 'A long day. Move a muscle to another day, or take one out.';
   static String minutes(int n) => '$n min';
   static const start = 'Start this program';
   static const startHint = 'Its workouts go into your week. The week you have now is kept in Routines, under your plans.';

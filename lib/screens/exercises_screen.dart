@@ -281,7 +281,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
         controller: _scroll,
         slivers: [
           SliverPadding(
-            padding: EdgeInsets.fromLTRB(20, top + 6, 20, 24),
+            padding: EdgeInsets.fromLTRB(20, top + 6, 20, 10),
             sliver: SliverList.list(children: [
               const Padding(padding: heading, child: SectionLabel(ProgramText.heading)),
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [

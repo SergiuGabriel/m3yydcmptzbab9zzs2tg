@@ -93,6 +93,12 @@ void main() {
       }
     });
 
+    test('swaps of the same size are offered first', () {
+      expect(fit.swapsFor(boys, 0, 1).map((s) => s.group).first, 'biceps');
+      expect(fit.swapsFor(boys, 0, 1).map((s) => s.group).last, 'Legs');
+      expect(fit.swapsFor(boys, 0, 1).length, 5);
+    });
+
     test('chest goes with biceps when triceps is swapped, and the arms change days', () {
       expect(names(boys).take(2), ['Chest + Triceps', 'Back + Biceps']);
       final swap = fit.swapsFor(boys, 0, 1).firstWhere((s) => s.group == 'biceps');
@@ -265,6 +271,8 @@ void main() {
     await tap(top);
     expect(fit.programRuns(boys), isTrue);
     expectInStep(boys);
+    // The message at the top lies over the page for a moment.
+    await settle(tester, 80);
     await tap(find.byKey(const ValueKey('program-train')));
     expect(fit.route, 'session');
     fit.discardSession();

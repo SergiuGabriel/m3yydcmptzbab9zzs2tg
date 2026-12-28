@@ -199,6 +199,11 @@ class ProgramScreen extends StatelessWidget {
             onTap: () => _addSheet(context, gc, p, day),
           ),
         ]),
+        if (fit.programSets(p, day) > 22) ...[
+          const SizedBox(height: 10),
+          Text(ProgramText.longDay,
+              style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.accent, height: 1.35)),
+        ],
         const SizedBox(height: 8),
         for (final e in fit.programDay(p, day)) _exercise(context, gc, e.slot, e.part, e.ex),
       ]),

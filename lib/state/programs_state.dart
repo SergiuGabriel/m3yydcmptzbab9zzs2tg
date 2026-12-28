@@ -165,18 +165,26 @@ mixin ProgramsState on EssentialsState {
     notifyListeners();
   }
 
-  /// Where the block could go in exchange, without a muscle ending up twice on one day.
+  /// Where the block could go in exchange, without a muscle ending up twice on one day. Those with
+  /// about as much work come first: they leave both days as long as they were.
   List<({int day, int at, String group})> swapsFor(Program p, int day, int at) {
     final week = programWeek(p);
     final mine = week[day][at].group;
     bool has(int d, String group, int except) =>
         week[d].indexed.any((b) => b.$1 != except && b.$2.group == group);
-    return [
+    final size = week[day][at].slots.length;
+    final out = [
       for (var d = 0; d < week.length; d++)
         if (d != day)
           for (var i = 0; i < week[d].length; i++)
             if (week[d][i].group != mine && !has(day, week[d][i].group, at) && !has(d, mine, i))
               (day: d, at: i, group: week[d][i].group),
+    ];
+    int gap(({int day, int at, String group}) s) => (week[s.day][s.at].slots.length - size).abs();
+    return [
+      for (var g = 0; g < 9; g++)
+        for (final s in out)
+          if (gap(s) == g) s,
     ];
   }
 
