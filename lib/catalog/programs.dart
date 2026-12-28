@@ -1,4 +1,3 @@
-import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import 'essentials.dart';
 
@@ -126,7 +125,7 @@ const List<Program> kPrograms = [
   Program(
     'girls-muscle',
     'Girls',
-    'Muscle',
+    'Muscles',
     'Most of the work goes to the glutes and legs. The back, shoulders and arms get enough to grow too.',
     face: 'hip-thrust', // Hip Thrust
     usual: 4,
@@ -214,7 +213,7 @@ const List<Program> kPrograms = [
   Program(
     'boys-muscle',
     'Boys',
-    'Muscle',
+    'Muscles',
     'Every muscle gets its own day and plenty of sets: chest, back, legs, shoulders and arms.',
     face: 'EIeI8Vf', // Barbell Bench Press
     usual: 4,

@@ -260,7 +260,9 @@ void main() {
     await tap(find.text('Push-up').last);
     expect(fit.programDay(boys, 0).first.ex.name, 'Push-up');
 
-    await tap(find.byKey(const ValueKey('program-start')));
+    final top = find.byKey(const ValueKey('program-start'));
+    await tester.dragUntilVisible(top, find.byType(ProgramScreen), const Offset(0, 200));
+    await tap(top);
     expect(fit.programRuns(boys), isTrue);
     expectInStep(boys);
     await tap(find.byKey(const ValueKey('program-train')));
