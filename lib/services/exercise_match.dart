@@ -25,6 +25,27 @@ const _syn = {
   'rdl': 'romanian deadlift', 'sldl': 'stiff leg deadlift',
 };
 
+// Romanian names, with and without diacritics.
+const _roMuscles = {
+  'piept': ['chest'],
+  'umeri': ['shoulders'], 'umar': ['shoulders'],
+  'spate': ['back', 'lowerback', 'trapezius'],
+  'trapez': ['trapezius'],
+  'lombari': ['lowerback'],
+  'antebrat': ['forearm'], 'antebrate': ['forearm'],
+  'abdomen': ['abdomen'], 'abdomene': ['abdomen'], 'burta': ['abdomen'],
+  'oblici': ['obliques'],
+  'cvadriceps': ['quads'], 'coapse': ['quads', 'hamstrings'],
+  'femurali': ['hamstrings'], 'ischiogambieri': ['hamstrings'],
+  'fesieri': ['glutes'], 'fese': ['glutes'], 'fund': ['glutes'],
+  'gambe': ['calves'], 'gamba': ['calves'],
+  'picioare': ['quads', 'glutes', 'hamstrings', 'calves'],
+  'brate': ['biceps', 'triceps', 'forearm'],
+};
+
+String _plainRo(String s) =>
+    s.replaceAll(RegExp('[ăâ]'), 'a').replaceAll('î', 'i').replaceAll(RegExp('[șş]'), 's').replaceAll(RegExp('[țţ]'), 't');
+
 const _equipment = {
   'barbell', 'dumbbell', 'cable', 'machine', 'smith', 'kettlebell', 'band',
   'bodyweight', 'lever', 'sled', 'weighted', 'assisted', 'ez',
@@ -86,6 +107,9 @@ ExerciseFilter exerciseSearch(String query) {
   final muscles = {
     for (final m in kFilterMuscles)
       if (folded.length > 2 && (_fold(muscleLabel(m)).startsWith(folded) || _fold(m).startsWith(folded))) m,
+    if (plain.length > 3)
+      for (final e in _roMuscles.entries)
+        if (e.key.startsWith(_plainRo(plain))) ...e.value,
   };
 
   return (e) {

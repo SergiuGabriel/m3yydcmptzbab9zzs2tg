@@ -187,28 +187,15 @@ mixin LibraryState on FitCore {
       if (isArchived(ex.id) != exArchivedOnly) return false;
       if (exFavouritesOnly && favorites[ex.id] != true) return false;
       if (!matchesSearch(ex)) return false;
-      if (exMuscleFilter != null &&
-          ex.primary != exMuscleFilter &&
-          !ex.secondary.contains(exMuscleFilter)) {
-        return false;
-      }
+      if (exMuscleFilter != null && ex.primary != exMuscleFilter) return false;
       final zone = kBodyZones[exZoneFilter];
-      if (zone != null && !zone.contains(ex.primary) && !ex.secondary.any(zone.contains)) return false;
+      if (zone != null && !zone.contains(ex.primary)) return false;
       if (exDifficultyFilter != null && ex.difficulty != exDifficultyFilter) return false;
       if (exEquipmentFilter != null && ex.equipment != exEquipmentFilter) return false;
       if (exKindFilter != null && kindOf(ex) != exKindFilter) return false;
       return true;
     }).toList();
-    final zone = kBodyZones[exZoneFilter];
-    if (zone != null) {
-      final inside = _groupedByMuscle(list.where((ex) => zone.contains(ex.primary)).toList());
-      return [...inside, ..._groupedByMuscle(list.where((ex) => !zone.contains(ex.primary)).toList())];
-    }
-    final muscle = exMuscleFilter;
-    if (muscle == null) return _groupedByMuscle(list);
-    final primary = list.where((ex) => ex.primary == muscle);
-    final secondary = _groupedByMuscle(list.where((ex) => ex.primary != muscle).toList());
-    return [...primary, ...secondary];
+    return _groupedByMuscle(list);
   }
 
   List<Exercise> _groupedByMuscle(List<Exercise> list) {

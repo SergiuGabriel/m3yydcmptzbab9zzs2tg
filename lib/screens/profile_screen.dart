@@ -14,6 +14,7 @@ import '../services/media_store.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/scroll_still.dart';
 import '../widgets/fairy_lights.dart';
 import '../widgets/entrance.dart';
 import '../widgets/file_thumb.dart';
@@ -169,7 +170,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                     if (fit.gamification) ...[
                       Rise(
                         index: 1,
-                        child: _box(gc,
+                        child: _stillBox(gc,
                             title: t.awardsTitle,
                             count: '${fit.awardCount}',
                             onMore: fit.goAwards,
@@ -190,7 +191,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                               count: fit.momentCount > 0 ? '${fit.momentCount}' : null,
                               onMore: fit.momentCount > 0 ? fit.goMoments : null),
                           const SizedBox(height: 16),
-                          _photoCards(context, gc),
+                          ScrollStill(child: _photoCards(context, gc)),
                         ]),
                       ),
                     ),
@@ -198,7 +199,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                     if (fit.passOn) ...[
                       Rise(
                         index: 3,
-                        child: _box(gc,
+                        child: _stillBox(gc,
                             title: t.gymPass,
                             count: fit.gymPasses.length > 1 ? '${fit.gymPasses.length}' : null,
                             onMore: fit.goGymPasses,
@@ -213,7 +214,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                     ],
                     Rise(
                       index: 4,
-                      child: _box(gc,
+                      child: _stillBox(gc,
                           title: t.historyTitle,
                           count: fit.sessions.isEmpty ? null : '${fit.sessions.length}',
                           onMore: fit.sessions.isEmpty ? null : fit.goHistory,
@@ -269,6 +270,9 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
       ),
     );
   }
+
+  Widget _stillBox(GymColors gc, {required String title, String? count, VoidCallback? onMore, required Widget child}) =>
+      ScrollStill(child: _box(gc, title: title, count: count, onMore: onMore, child: child));
 
   Widget _photosTile(BuildContext context, Widget tile) =>
       DesktopScope.of(context) && fit.gamification && MediaQuery.sizeOf(context).width >= 1350
@@ -767,7 +771,15 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
             valueListenable: pull,
             builder: (_, v, child) {
               final p = (v / reach).clamp(0.0, 1.0);
-              if (p <= 0) return Opacity(opacity: 1 - gone, child: child);
+              // Fading to the page colour looks the same as fading out and needs no extra layer.
+              if (p <= 0) {
+                return gone <= 0
+                    ? child!
+                    : Stack(fit: StackFit.expand, children: [
+                        if (gone < 1) child!,
+                        IgnorePointer(child: ColoredBox(color: gc.bg.withValues(alpha: gone))),
+                      ]);
+              }
               final sigma = 14 * p;
               final zoomed = Transform.scale(scale: 1 + 0.35 * p, alignment: Alignment.topCenter, child: child);
               final edge = math.max(0.45 * Curves.easeOutCubic.transform(p), 0.001);

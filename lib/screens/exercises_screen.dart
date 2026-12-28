@@ -37,6 +37,8 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
   final ValueNotifier<bool> _deep = ValueNotifier(false);
   final _searchFocus = FocusNode();
 
+  bool _all = false;
+
   static const _span = 110.0;
   static const _btn = 40.0;
 
@@ -64,6 +66,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final list = fit.exercisesFiltered;
+    final groups = !_all && !_narrowed;
 
     final pad = MediaQuery.paddingOf(context).top;
     final searchTop = pad + 12 + 50 + 14;
@@ -71,12 +74,14 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
     final contentTop = chipsTop + 34 + 12;
 
     return Stack(children: [
-              if (DesktopScope.of(context) && list.isNotEmpty)
+              if (groups)
+                Positioned.fill(child: _groups(context, gc, contentTop))
+              else if (DesktopScope.of(context) && list.isNotEmpty)
                 Positioned.fill(child: _grid(gc, list, contentTop))
               else
               Positioned.fill(
                 child: ListView.builder(
-              key: const PageStorageKey('exercises'),
+              key: PageStorageKey('exercises-${fit.exMuscleFilter ?? fit.exZoneFilter ?? ''}'),
               controller: _scroll,
               padding: EdgeInsets.fromLTRB(20, contentTop, 20, 110),
               itemCount: list.isEmpty ? 1 : list.length,
@@ -162,7 +167,117 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
 
   void _clearAll() {
     _c.clear();
+    _all = false;
     fit.clearExFilters();
+  }
+
+  bool get _narrowed => fit.exSearch.trim().isNotEmpty || _activeFilters > 0 || fit.exFavouritesOnly;
+
+  void _pickGroup(String muscle) {
+    HapticFeedback.selectionClick();
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+    if (fit.exMuscleFilter != muscle) fit.setMuscleFilter(muscle);
+  }
+
+  /// One card per main muscle. Tapping it leaves only that muscle's exercises.
+  Widget _groups(BuildContext context, GymColors gc, double top) {
+    final by = <String, List<Exercise>>{};
+    for (final ex in fit.allExercises) {
+      if (!fit.isArchived(ex.id)) (by[ex.primary] ??= []).add(ex);
+    }
+    final order = [
+      for (final m in _groupOrder)
+        if (by[m] != null) m,
+      for (final m in by.keys)
+        if (!_groupOrder.contains(m)) m,
+    ];
+    return LayoutBuilder(builder: (context, box) {
+      final n = ((box.maxWidth - 40 + 10) / (190 + 10)).floor().clamp(2, 6);
+      return GridView.builder(
+        key: const PageStorageKey('exercise-groups'),
+        controller: _scroll,
+        padding: EdgeInsets.fromLTRB(20, top + 4, 20, 116),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: n,
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          mainAxisExtent: 104 + MediaQuery.textScalerOf(context).scale(24),
+        ),
+        itemCount: order.length + 1,
+        itemBuilder: (context, i) => i == order.length
+            ? _groupCard(gc, titleCase(t.allExercisesShort), fit.allExercises.length, null, () {
+                if (_scroll.hasClients) _scroll.jumpTo(0);
+                setState(() => _all = true);
+              })
+            : _groupCard(gc, muscleLabel(order[i]), by[order[i]]!.length, _faceOf(order[i], by[order[i]]!),
+                () => _pickGroup(order[i])),
+      );
+    });
+  }
+
+  static const _groupOrder = [
+    'chest', 'back', 'shoulders', 'biceps', 'triceps', 'forearm', 'abdomen', 'obliques',
+    'quads', 'hamstrings', 'glutes', 'calves', 'trapezius', 'lowerback',
+  ];
+
+  static const _faces = {
+    'chest': 'Barbell Bench Press',
+    'back': 'Pull-up',
+    'shoulders': 'Dumbbell Lateral Raise',
+    'biceps': 'Barbell Curl',
+    'triceps': 'Cable Pushdown',
+    'abdomen': 'Crunch Floor',
+    'quads': 'Barbell Squat',
+    'hamstrings': 'Barbell Romanian Deadlift',
+    'glutes': 'Hip Thrust',
+  };
+
+  static Exercise _faceOf(String muscle, List<Exercise> list) {
+    final want = _faces[muscle];
+    return list.where((e) => e.name == want).firstOrNull ??
+        list.where((e) => e.art.isNotEmpty).firstOrNull ??
+        list.first;
+  }
+
+  Widget _groupCard(GymColors gc, String name, int count, Exercise? face, VoidCallback onTap) {
+    return Pressable(
+      onTap: onTap,
+      scale: 0.97,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: face == null
+                  ? Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Icon(PhosphorIconsRegular.barbell, size: 34, color: gc.textSecondary),
+                    )
+                  : SizedBox(
+                      width: 78,
+                      child: LayoutBuilder(
+                        builder: (context, box) =>
+                            ExerciseMedia(ex: face, height: box.maxHeight, radius: 16, bordered: false),
+                      ),
+                    ),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Row(children: [
+            Expanded(
+              child: Text(name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.2)),
+            ),
+            const SizedBox(width: 6),
+            Text('$count', style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textTertiary)),
+          ]),
+        ]),
+      ),
+    );
   }
 
   Widget _header(BuildContext context, GymColors gc, int count, double pad, double searchTop, double chipsTop) {
@@ -343,6 +458,26 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
       scrollDirection: Axis.horizontal,
       clipBehavior: Clip.none,
       child: Row(children: [
+        if (_all || _narrowed) ...[
+          Semantics(
+            button: true,
+            label: t.back,
+            child: Pill(
+              label: '‹  ${t.exercises}',
+              bg: gc.bgRaised2,
+              fg: gc.text,
+              onTap: () {
+                HapticFeedback.selectionClick();
+                if (_scroll.hasClients) _scroll.jumpTo(0);
+                setState(_clearAll);
+              },
+              hPad: 14,
+              vPad: 7,
+              fontSize: 12.5,
+            ),
+          ),
+          const SizedBox(width: 8),
+        ],
         pill(
           fit.exZoneFilter != null
               ? t.muscleGroupName(fit.exZoneFilter!)

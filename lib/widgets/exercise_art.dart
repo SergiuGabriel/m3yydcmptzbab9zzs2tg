@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -9,7 +10,6 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/exercise_catalog.dart' show kSportIcons;
 import '../theme/app_colors.dart';
-import 'shimmer.dart';
 
 IconData? sportIcon(String id) => switch (kSportIcons[id]) {
       'soccerBall' => PhosphorIconsRegular.soccerBall,
@@ -54,9 +54,12 @@ Future<ExerciseArtData> loadExerciseArt(String slug, {bool still = false}) {
         for (final d in raw.split('\n'))
           if (d.trim().isNotEmpty) d.trim(),
       ];
-      final frames = [
-        for (final d in still ? lines.take(1) : lines) parseSvgPathData(d)..fillType = PathFillType.evenOdd,
-      ];
+      final frames = <Path>[];
+      for (final d in still ? lines.take(1) : lines) {
+        // One drawing at a time, so opening an exercise never holds up the screen.
+        if (frames.isNotEmpty) await Future<void>.delayed(Duration.zero);
+        frames.add(parseSvgPathData(d)..fillType = PathFillType.evenOdd);
+      }
       if (frames.isEmpty) throw StateError('sin frames');
       var bounds = frames.first.getBounds();
       for (final f in frames.skip(1)) {
@@ -72,18 +75,18 @@ Future<ExerciseArtData> loadExerciseArt(String slug, {bool still = false}) {
   });
 }
 
-const _stillLimit = 160;
-final _stills = <(ExerciseArtData, int, int, Color), ui.Image>{};
+const _stillLimit = 24;
+final _stills = <(ExerciseArtData, int, int, int, Color), ui.Image>{};
 
-ui.Image _still(ExerciseArtData art, Size size, double dpr, Color color) {
+ui.Image _still(ExerciseArtData art, int frame, Size size, double dpr, Color color) {
   final w = (size.width * dpr).round();
   final h = (size.height * dpr).round();
-  final key = (art, w, h, color);
+  final key = (art, frame, w, h, color);
   final hit = _stills.remove(key);
   if (hit != null) return _stills[key] = hit;
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder)..scale(dpr);
-  _ArtPainter(art, color, null).paint(canvas, size);
+  _paintFrame(canvas, size, art, frame, color);
   final picture = recorder.endRecording();
   final image = picture.toImageSync(w, h);
   picture.dispose();
@@ -116,36 +119,37 @@ class ExerciseArt extends StatefulWidget {
   State<ExerciseArt> createState() => _ExerciseArtState();
 }
 
-class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStateMixin {
+class _ExerciseArtState extends State<ExerciseArt> {
   static const _cycle = Duration(milliseconds: 1560);
 
-  AnimationController? _c;
   ExerciseArtData? _art;
   bool _failed = false;
+
+  // The drawing holds still between poses, so it is changed by a timer and drawn once per pose
+  // instead of on every frame.
+  Timer? _timer;
+  int _step = 0;
 
   @override
   void initState() {
     super.initState();
-    _fetch();
+    if (widget.live) _fetch();
   }
 
   @override
   void didUpdateWidget(ExerciseArt old) {
     super.didUpdateWidget(old);
-    if (old.slug != widget.slug || old.loops != widget.loops) {
-      _c?.reset();
-      _sync();
-    }
     if (old.slug != widget.slug) {
+      _stop();
       _art = null;
       _failed = false;
-      _fetch();
-    }
-    if (old.live != widget.live) {
-      if (widget.live && (_art?.frames.length ?? 0) < 2) {
+      if (widget.live) _fetch();
+    } else if (old.live != widget.live || old.loops != widget.loops) {
+      _stop();
+      if (widget.live && _art == null) {
         _fetch();
       } else {
-        _sync();
+        _play();
       }
     }
   }
@@ -154,29 +158,41 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
     if (widget.slug.isEmpty) return;
     final slug = widget.slug;
     try {
-      final data = await loadExerciseArt(slug, still: !widget.live);
+      final data = await loadExerciseArt(slug);
       if (!mounted || slug != widget.slug) return;
-      setState(() {
-        _art = data;
-        _sync();
-      });
+      setState(() => _art = data);
+      _play();
     } catch (_) {
       if (mounted && slug == widget.slug) setState(() => _failed = true);
     }
   }
 
-  void _sync() {
-    if (widget.live && (_art?.frames.length ?? 0) > 1) {
-      final c = _c ??= AnimationController(vsync: this, duration: _cycle);
-      if (!c.isAnimating && (widget.loops == null || c.value == 0)) c.repeat(count: widget.loops);
-    } else {
-      _c?.stop();
-    }
+  int get _steps => math.max(1, ((_art?.frames.length ?? 1) - 1) * 2);
+
+  int get _frame {
+    final n = _art?.frames.length ?? 1;
+    final at = _step % _steps;
+    return at < n ? at : _steps - at;
+  }
+
+  void _play() {
+    if (!widget.live || _steps < 2 || _timer != null) return;
+    _timer = Timer.periodic(_cycle ~/ _steps, (_) {
+      if (!mounted || !TickerMode.valuesOf(context).enabled) return;
+      setState(() => _step++);
+      if (widget.loops case final loops? when _step >= loops * _steps) _stop();
+    });
+  }
+
+  void _stop() {
+    _timer?.cancel();
+    _timer = null;
+    _step = 0;
   }
 
   @override
   void dispose() {
-    _c?.dispose();
+    _timer?.cancel();
     super.dispose();
   }
 
@@ -187,26 +203,29 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
     Widget child;
     if (widget.slug.isEmpty || _failed) {
       child = _fallback(gc, widget.height);
-    } else if (art == null) {
-      child = Shimmer(radius: widget.radius);
-    } else if (widget.live && art.frames.length > 1 && _c != null) {
-      final c = _c!;
-      child = RepaintBoundary(
-        child: CustomPaint(
-          painter: _ArtPainter(art, gc.text, c),
-          size: Size.infinite,
-        ),
+    } else if (art == null || !widget.live) {
+      child = Image.asset(
+        'assets/thumb/${widget.slug}.webp',
+        width: double.infinity,
+        height: widget.height,
+        fit: BoxFit.contain,
+        color: gc.text,
+        gaplessPlayback: true,
+        filterQuality: FilterQuality.medium,
+        errorBuilder: (_, _, _) => _fallback(gc, widget.height),
       );
     } else {
-      child = LayoutBuilder(builder: (context, box) {
-        final size = box.biggest;
-        if (!size.isFinite || size.isEmpty) return const SizedBox.shrink();
-        return RawImage(
-          image: _still(art, size, MediaQuery.devicePixelRatioOf(context), gc.text).clone(),
-          width: size.width,
-          height: size.height,
-        );
-      });
+      child = RepaintBoundary(
+        child: LayoutBuilder(builder: (context, box) {
+          final size = box.biggest;
+          if (!size.isFinite || size.isEmpty) return const SizedBox.shrink();
+          return RawImage(
+            image: _still(art, _frame, size, MediaQuery.devicePixelRatioOf(context), gc.text).clone(),
+            width: size.width,
+            height: size.height,
+          );
+        }),
+      );
     }
 
     return Container(
@@ -227,53 +246,17 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
       );
 }
 
-class _ArtPainter extends CustomPainter {
-  _ArtPainter(this.art, this.color, this.anim) : super(repaint: anim);
-
-  final ExerciseArtData art;
-  final Color color;
-  final Animation<double>? anim;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final b = art.bounds;
-    if (b.isEmpty || size.isEmpty) return;
-    final pad = size.shortestSide * 0.07;
-    final scale = math.min((size.width - pad * 2) / b.width, (size.height - pad * 2) / b.height);
-    if (scale <= 0) return;
-
-    canvas.save();
-    canvas.translate(size.width / 2, size.height / 2);
-    canvas.scale(scale);
-    canvas.translate(-b.center.dx, -b.center.dy);
-
-    final t = anim?.value ?? 0;
-    final n = art.frames.length;
-    if (n < 2) {
-      _draw(canvas, art.frames.first, 1);
-      canvas.restore();
-      return;
-    }
-    final steps = (n - 1) * 2;
-    final pos = t * steps;
-    final step = pos.floor() % steps;
-    final f = pos - pos.floor();
-    final ascending = step < n - 1;
-    final from = ascending ? step : steps - step;
-    final to = ascending ? from + 1 : from - 1;
-    final blend = f < 0.72 ? 0.0 : Curves.easeInOut.transform(((f - 0.72) / 0.28).clamp(0.0, 1.0));
-
-    _draw(canvas, art.frames[from], 1 - blend);
-    if (blend > 0) _draw(canvas, art.frames[to], blend);
-    canvas.restore();
-  }
-
-  void _draw(Canvas canvas, Path path, double opacity) {
-    if (opacity <= 0.01) return;
-    canvas.drawPath(path, Paint()..color = color.withValues(alpha: opacity));
-  }
-
-  @override
-  bool shouldRepaint(_ArtPainter old) =>
-      old.art != art || old.color != color || old.anim != anim;
+void _paintFrame(Canvas canvas, Size size, ExerciseArtData art, int frame, Color color) {
+  final b = art.bounds;
+  if (b.isEmpty || size.isEmpty) return;
+  final pad = size.shortestSide * 0.07;
+  final scale = math.min((size.width - pad * 2) / b.width, (size.height - pad * 2) / b.height);
+  if (scale <= 0) return;
+  canvas
+    ..save()
+    ..translate(size.width / 2, size.height / 2)
+    ..scale(scale)
+    ..translate(-b.center.dx, -b.center.dy)
+    ..drawPath(art.frames[frame], Paint()..color = color)
+    ..restore();
 }
