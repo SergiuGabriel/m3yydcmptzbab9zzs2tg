@@ -167,6 +167,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                 ),
               ),
               Positioned.fill(child: _header(context, gc, list.length, pad, searchTop, chipsTop)),
+              if (essentials == null)
               Positioned(
                 right: 20,
                 bottom: 112,
