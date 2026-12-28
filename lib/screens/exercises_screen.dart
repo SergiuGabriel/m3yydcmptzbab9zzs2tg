@@ -33,7 +33,9 @@ class ExercisesScreen extends StatefulWidget {
 
 class _ExercisesScreenState extends State<ExercisesScreen> {
   late final TextEditingController _c = TextEditingController(text: fit.exSearch);
-  final ScrollController _scroll = ScrollController();
+  // Each list has its own controller: two lists can't share one, not even for the frame in which they swap.
+  late ScrollController _scroll = ScrollController()..addListener(_track);
+  String _shown = '';
   final ValueNotifier<bool> _deep = ValueNotifier(false);
   final _searchFocus = FocusNode();
 
@@ -45,8 +47,20 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
   @override
   void initState() {
     super.initState();
-    _scroll.addListener(_track);
     WidgetsBinding.instance.addPostFrameCallback((_) => _track());
+  }
+
+  void _show(String view) {
+    if (view == _shown) return;
+    if (_shown.isNotEmpty) {
+      final old = _scroll;
+      _scroll = ScrollController()..addListener(_track);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        old.dispose();
+        if (mounted) _deep.value = false;
+      });
+    }
+    _shown = view;
   }
 
   void _track() {
@@ -67,6 +81,8 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
     final gc = context.gc;
     final list = fit.exercisesFiltered;
     final groups = !_all && !_narrowed;
+    final view = groups ? 'groups' : 'list-${fit.exMuscleFilter ?? fit.exZoneFilter ?? ''}';
+    _show(view);
 
     final pad = MediaQuery.paddingOf(context).top;
     final searchTop = pad + 12 + 50 + 14;
@@ -81,7 +97,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
               else
               Positioned.fill(
                 child: ListView.builder(
-              key: PageStorageKey('exercises-${fit.exMuscleFilter ?? fit.exZoneFilter ?? ''}'),
+              key: PageStorageKey('exercises-$view'),
               controller: _scroll,
               padding: EdgeInsets.fromLTRB(20, contentTop, 20, 110),
               itemCount: list.isEmpty ? 1 : list.length,
@@ -175,7 +191,6 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
 
   void _pickGroup(String muscle) {
     HapticFeedback.selectionClick();
-    if (_scroll.hasClients) _scroll.jumpTo(0);
     if (fit.exMuscleFilter != muscle) fit.setMuscleFilter(muscle);
   }
 
@@ -206,7 +221,6 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
         itemCount: order.length + 1,
         itemBuilder: (context, i) => i == order.length
             ? _groupCard(gc, titleCase(t.allExercisesShort), fit.allExercises.length, null, () {
-                if (_scroll.hasClients) _scroll.jumpTo(0);
                 setState(() => _all = true);
               })
             : _groupCard(gc, muscleLabel(order[i]), by[order[i]]!.length, _faceOf(order[i], by[order[i]]!),
@@ -227,7 +241,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
     'biceps': 'Barbell Curl',
     'triceps': 'Cable Pushdown',
     'abdomen': 'Crunch Floor',
-    'quads': 'Barbell Squat',
+    'quads': 'Barbell Full Squat',
     'hamstrings': 'Barbell Romanian Deadlift',
     'glutes': 'Hip Thrust',
   };
@@ -468,7 +482,6 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
               fg: gc.text,
               onTap: () {
                 HapticFeedback.selectionClick();
-                if (_scroll.hasClients) _scroll.jumpTo(0);
                 setState(_clearAll);
               },
               hPad: 14,
