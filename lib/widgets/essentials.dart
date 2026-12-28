@@ -81,7 +81,7 @@ class _EssentialsListState extends State<EssentialsList> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Expanded(
-            child: Text(done ? 'Your ${essentialGroupName(widget.group).toLowerCase()} workout' : 'Pick what you like',
+            child: Text(done ? EssentialText.ready(widget.group) : EssentialText.pick,
                 style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.2)),
           ),
           const SizedBox(width: 10),
@@ -90,8 +90,8 @@ class _EssentialsListState extends State<EssentialsList> {
         const SizedBox(height: 5),
         Text(
             done
-                ? 'All parts are covered. Tap another exercise any time to change it.'
-                : 'These $of parts make a complete workout. Choose one exercise for each. Not sure? Take the first one.',
+                ? EssentialText.readyHint
+                : EssentialText.pickHint(of),
             style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
         const SizedBox(height: 12),
         Row(children: [
@@ -130,7 +130,7 @@ class _EssentialsListState extends State<EssentialsList> {
         opacity: chosen == 0 ? 0.45 : 1,
         child: PrimaryButton(
           key: const ValueKey('essentials-start'),
-          label: chosen == 0 ? 'Choose at least one' : t.startWorkout,
+          label: chosen == 0 ? EssentialText.atLeastOne : t.startWorkout,
           icon: chosen == 0 ? null : Ic.play,
           onTap: chosen == 0 ? null : () => fit.startEssentials(group),
         ),
@@ -139,16 +139,16 @@ class _EssentialsListState extends State<EssentialsList> {
         const SizedBox(height: 10),
         Text(
             [
-              if (chosen < of) '${of - chosen} ${of - chosen == 1 ? 'part has' : 'parts have'} no exercise yet.',
+              if (chosen < of) EssentialText.missing(of - chosen),
               saved == null
-                  ? 'You will also find it in Routines, as “${essentialsName(group)}”.'
-                  : 'Saved in Routines as “${fit.routineTitle(saved)}”.',
+                  ? EssentialText.willSave(essentialsName(group))
+                  : EssentialText.saved(fit.routineTitle(saved)),
             ].join(' '),
             textAlign: TextAlign.center,
             style: muted),
       ],
       const SizedBox(height: 14),
-      Text('Try to train it twice a week. A muscle grows best with 10 or more sets a week.',
+      Text(EssentialText.often,
           textAlign: TextAlign.center, style: muted),
     ]);
   }
@@ -281,17 +281,19 @@ class EssentialsReview extends StatelessWidget {
   const EssentialsReview({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: fit, builder: (context, _) => _card(context, fit.essentialsToReview));
+
+  Widget _card(BuildContext context, List<({Essential part, Exercise done, Exercise? now})> items) {
     final gc = context.gc;
-    final items = fit.essentialsToReview;
     if (items.isEmpty) return const SizedBox.shrink();
     return SoftCard(
       radius: 22,
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const SectionLabel('Did you like them?'),
+        const SectionLabel(EssentialText.review),
         const SizedBox(height: 4),
-        Text('Change what you did not enjoy. The next workout will have the new one.',
+        Text(EssentialText.reviewHint,
             style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
         const SizedBox(height: 6),
         for (final it in items) _row(context, gc, it.part, it.done, it.now),
@@ -314,7 +316,7 @@ class EssentialsReview extends StatelessWidget {
                       weight: FontWeight.w700, color: now == null ? gc.text : gc.textTertiary, height: 1.25)),
               if (now != null) ...[
                 const SizedBox(height: 2),
-                Text('Next time: ${exerciseName(now)}',
+                Text(EssentialText.nextTime(exerciseName(now)),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.sage, height: 1.25)),
@@ -325,7 +327,7 @@ class EssentialsReview extends StatelessWidget {
           if (now == null) ...[
             RoundAction(
               size: 38,
-              label: 'I like it',
+              label: EssentialText.like,
               onTap: () {
                 HapticFeedback.selectionClick();
                 fit.likeEssential(done.id);
@@ -335,7 +337,7 @@ class EssentialsReview extends StatelessWidget {
             const SizedBox(width: 8),
           ],
           Pill(
-            label: 'Change',
+            label: EssentialText.change,
             bg: gc.bgRaised2,
             fg: gc.text,
             vPad: 10,
@@ -353,7 +355,7 @@ Future<void> showEssentialOptions(BuildContext context, Essential part, Exercise
     backgroundColor: gc.bgRaised,
     shape: sheetShape(gc),
     builder: (sheet) => AppSheet(children: [
-      SheetTitle(part.move, subtitle: 'They all train the same part. Pick the one for the next workout.'),
+      SheetTitle(part.move, subtitle: EssentialText.optionsHint),
       const SizedBox(height: 16),
       for (final ex in fit.essentialOptions(part)) _option(sheet, gc, part, ex, done),
     ]),
@@ -395,7 +397,7 @@ Widget _option(BuildContext sheet, GymColors gc, Essential part, Exercise ex, Ex
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text, height: 1.25)),
                 const SizedBox(height: 2),
-                Text([t.equipment(ex.equipment), if (ex.id == done.id) 'You just did this one'].join(' · '),
+                Text([t.equipment(ex.equipment), if (ex.id == done.id) EssentialText.justDone].join(' · '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textSecondary)),

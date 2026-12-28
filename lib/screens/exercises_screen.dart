@@ -555,7 +555,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
           const SizedBox(width: 8),
         ],
         if (_openZone ?? _openGroup case final group? when kEssentials.containsKey(group)) ...[
-          pill('Essentials', _showsEssentials, () {
+          pill(EssentialText.tab, _showsEssentials, () {
             _c.clear();
             fit.clearExFilters();
             _pickGroup(group);

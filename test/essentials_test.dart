@@ -48,6 +48,8 @@ void main() {
   Future<void> openGroup(WidgetTester tester, String label) async {
     await tester.dragUntilVisible(
         find.text(label), find.byKey(const PageStorageKey('exercise-groups')), const Offset(0, -120));
+    // Clear of the bar at the bottom, which lies over the page.
+    await Scrollable.ensureVisible(tester.element(find.text(label)), alignment: 0.5);
     await tester.pump();
     await tester.tap(find.text(label));
     await settle(tester);

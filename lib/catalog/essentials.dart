@@ -507,3 +507,25 @@ String essentialGroupName(String group) => switch (group) {
     };
 
 String essentialsName(String group) => '${essentialGroupName(group)} essentials';
+
+/// The words around the choices. Kept here with the rest of the texts on the subject.
+abstract final class EssentialText {
+  static const tab = 'Essentials';
+  static const pick = 'Pick what you like';
+  static String pickHint(int parts) =>
+      'These $parts parts make a complete workout. Choose one exercise for each. Not sure? Take the first one.';
+  static String ready(String group) => 'Your ${essentialGroupName(group).toLowerCase()} workout';
+  static const readyHint = 'All parts are covered. Tap another exercise any time to change it.';
+  static const atLeastOne = 'Choose at least one';
+  static String missing(int parts) => parts == 1 ? '1 part has no exercise yet.' : '$parts parts have no exercise yet.';
+  static String willSave(String name) => 'You will also find it in Routines, as “$name”.';
+  static String saved(String name) => 'Saved in Routines as “$name”.';
+  static const often = 'Try to train it twice a week. A muscle grows best with 10 or more sets a week.';
+  static const review = 'Did you like them?';
+  static const reviewHint = 'Change what you did not enjoy. The next workout will have the new one.';
+  static String nextTime(String name) => 'Next time: $name';
+  static const like = 'I like it';
+  static const change = 'Change';
+  static const optionsHint = 'They all train the same part. Pick the one for the next workout.';
+  static const justDone = 'You just did this one';
+}

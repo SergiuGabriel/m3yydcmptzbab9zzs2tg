@@ -26,7 +26,7 @@ mixin EssentialsState on RoutinesState, WorkoutState {
 
   List<Exercise> essentialOptions(Essential part) => [
         for (final id in part.options)
-          if (exerciseById(id) case final ex? when !isArchived(id) || essentialPicks[part.id] == id) ex,
+          if (!isArchived(id) || essentialPicks[part.id] == id) ?exerciseById(id),
       ];
 
   int essentialsChosen(String group) =>
