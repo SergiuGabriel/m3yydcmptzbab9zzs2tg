@@ -6,6 +6,7 @@
   var wasm = !iphone && chrome >= 119 && 'ImageDecoder' in window && !!(window.Intl && Intl.v8BreakIterator);
   var safari = !chrome && /AppleWebKit/.test(ua);
   var installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  var test = /[?&]test\b/.test(location.search);
   var zone = '';
   try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
   var ro = /^ro/i.test(navigator.language || '') || zone === 'Europe/Bucharest' || zone === 'Europe/Chisinau';
@@ -126,7 +127,7 @@
       window.gmConfig.hostElement = host;
       addEventListener('appinstalled', function () { b.textContent = T.done; b.disabled = true; });
     }
-    if (safari && mobile && window.devicePixelRatio > 2) {
+    if (mobile && window.devicePixelRatio > 2) {
       try { Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: function () { return 2; } }); } catch (e) {}
     }
     window.addEventListener('flutter-first-frame', function () { setTimeout(fill, 8000); });
@@ -145,7 +146,7 @@
     started = true;
     keep(local, 'gm-phone-ready', '1');
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
-    if (safari && mobile) tell('light', app); else app();
+    tell(mobile ? 'light' : 'name', app);
   }
   function start(run) {
     if (!sw) return stop(T.privat);
@@ -166,6 +167,33 @@
     });
   }
 
+  // Opened with ?test at the end of the link: shows what this phone uses and how smoothly it draws.
+  function measure() {
+    var real = window.devicePixelRatio, d = document.createElement('div'), from = 0, last = 0, n = 0, slow = 0, worst = 0, low = 999, all = 0, bad = 0, gpu = '?';
+    d.style.cssText = 'position:fixed;z-index:40;left:8px;bottom:110px;padding:10px 12px;border-radius:12px;background:#000d;color:#7CFC9A;font:600 12px/1.5 ui-monospace,monospace;white-space:pre-wrap;max-width:82vw;pointer-events:none';
+    document.body.appendChild(d);
+    try {
+      var g = document.createElement('canvas').getContext('webgl'), x = g.getExtension('WEBGL_debug_renderer_info');
+      gpu = g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER);
+      g.getExtension('WEBGL_lose_context').loseContext();
+    } catch (e) {}
+    var os = (/(Android [\d.]+; [^);]+|iPhone OS [\d_]+|Mac OS X [\d_]+)/.exec(ua) || ['?'])[0] + ' ' + ((/(Chrome|Version)\/\d+/.exec(ua) || [''])[0]);
+    requestAnimationFrame(function tick(t) {
+      requestAnimationFrame(tick);
+      if (document.getElementById('gm-loader')) { last = from = t; return; }
+      var gap = t - last;
+      last = t;
+      n++; all++;
+      if (gap > 34) { slow++; bad++; }
+      if (gap > worst) worst = gap;
+      if (t - from < 1000) return;
+      var fps = Math.round(n * 1000 / (t - from));
+      if (fps < low) low = fps;
+      d.textContent = 'fps ' + fps + '  min ' + low + '\nworst ' + Math.round(worst) + ' ms  slow ' + bad + '/' + all + '\n' + (wasm ? 'wasm' : 'js') + (window.crossOriginIsolated ? ' threads' : '') +
+        '  ' + innerWidth + 'x' + innerHeight + ' @' + real + '>' + window.devicePixelRatio + '\n' + gpu + '\n' + os + (installed ? ' app' : ' web');
+      from = t; n = slow = 0;
+    });
+  }
   function prompt() { ask.prompt(); ask = null; }
   function installPage(over) {
     var old = document.getElementById('gm-install');
@@ -197,7 +225,8 @@
 
   text.textContent = T.wait;
   setTimeout(function () { if (!started) return; if (document.getElementById('gm-loader')) text.textContent = T.slow; }, 6000);
-  if (mobile && !installed && !keep(session, 'gm-web')) {
+  if (test) measure();
+  if (mobile && !installed && !test && !keep(session, 'gm-web')) {
     installPage();
     if (!iphone) start(false);
   } else start(true);
