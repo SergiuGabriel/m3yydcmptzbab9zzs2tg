@@ -1,0 +1,216 @@
+Resolving dependencies...
+Downloading packages...
+  app_settings 8.0.3 (9.1.0 available)
+  archive 4.0.9 (4.8.3 available)
+  audioplayers 6.7.1 (6.8.1 available)
+  audioplayers_android 5.2.1 (5.3.0 available)
+  audioplayers_darwin 6.4.0 (6.5.0 available)
+  audioplayers_linux 4.2.1 (4.3.0 available)
+  audioplayers_platform_interface 7.1.1 (7.2.0 available)
+  audioplayers_web 5.2.1 (5.3.0 available)
+  audioplayers_windows 4.3.1 (4.4.1 available)
+  cli_util 0.4.2 (0.6.2 available)
+  clock 1.1.2 (1.1.3 available)
+  code_assets 1.2.1 (2.2.0 available)
+  cross_file 0.3.5+4 (0.4.1 available)
+  crypto 3.0.7 (3.0.8 available)
+  dbus 0.7.13 (0.8.1 available)
+  file_picker 8.3.7 (13.6.3 available)
+  file_selector_linux 0.9.4 (0.9.4+1 available)
+  file_selector_macos 0.9.5 (0.9.5+2 available)
+  file_selector_windows 0.9.3+5 (0.9.3+6 available)
+  flutter_local_notifications 22.0.1 (23.2.0 available)
+  flutter_local_notifications_linux 8.0.1 (9.0.0 available)
+  flutter_local_notifications_platform_interface 12.0.0 (13.0.0 available)
+  flutter_local_notifications_web 1.0.0 (2.1.1 available)
+  flutter_local_notifications_windows 3.1.1 (4.1.0 available)
+  home_widget 0.7.0+1 (0.11.0 available)
+  hooks 2.0.2 (2.2.0 available)
+  html 0.15.6 (0.15.8 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  image 4.9.1 (4.15.1 available)
+  image_picker 1.2.3 (1.2.4 available)
+  image_picker_android 0.8.13+17 (0.8.13+26 available)
+  image_picker_ios 0.8.13+6 (0.8.13+16 available)
+  image_picker_platform_interface 2.11.1 (2.11.2 available)
+  intl 0.20.2 (0.20.3 available)
+  jni 1.0.0 (1.3.0 available)
+  jni_flutter 1.0.1 (1.1.1 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.17.0 (1.19.0 available)
+  mime 2.0.0 (2.1.0 available)
+  objective_c 9.4.1 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  path_provider 2.1.6 (2.1.7 available)
+  path_provider_android 2.3.1 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.2 (2.2.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  petitparser 7.0.2 (7.4.0 available)
+  phosphoricons_flutter 1.0.0 (1.1.1 available)
+  platform 3.1.6 (3.2.0 available)
+  posix 6.5.0 (6.5.4 available)
+  pub_semver 2.2.0 (2.2.1 available)
+  qr 3.0.3 (4.0.1 available)
+  record_use 0.6.0 (1.1.1 available)
+  share_plus 12.0.2 (13.3.1 available)
+  share_plus_platform_interface 6.1.0 (7.2.0 available)
+  shared_preferences 2.5.5 (2.5.6 available)
+  shared_preferences_android 2.4.23 (2.5.5 available)
+  shared_preferences_foundation 2.5.6 (2.6.2 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  synchronized 3.4.0+1 (3.6.1+3 available)
+  test_api 0.7.10 (0.7.16 available)
+  timezone 0.11.1 (0.11.2 available)
+  url_launcher 6.3.2 (6.3.3 available)
+  url_launcher_android 6.3.30 (6.3.35 available)
+  url_launcher_ios 6.4.1 (6.4.2 available)
+  url_launcher_linux 3.2.2 (3.2.3 available)
+  url_launcher_macos 3.2.5 (3.2.6 available)
+  url_launcher_windows 3.1.5 (3.1.7 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_math 2.2.0 (2.4.4 available)
+  video_player 2.11.1 (2.14.1 available)
+  video_player_android 2.9.5 (2.13.0 available)
+  video_player_avfoundation 2.11.0 (2.12.6 available)
+  vm_service 15.2.0 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+  win32 5.15.0 (6.4.0 available)
+  xml 7.0.1 (7.4.0 available)
+  yaml 3.1.3 (3.1.4 available)
+Got dependencies!
+80 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+┌─ New feature ────────────────────────────────────────────────────────────────────────────┐
+│   WebAssembly compilation is new. Understand the details before deploying to production. │
+│   See https://flutter.dev/to/wasm for more information.                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────┘
+The --pwa-strategy option is deprecated and will be removed in a future Flutter release.
+For more information, see: https://github.com/flutter/flutter/issues/156910
+Compiling lib/main.dart for the Web...                          
+[app_ru.arb:recapWorkouts] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{тренировка} one{тренировка} few{тренировки} many{тренировок} other{тренировки}}
+                ^
+[app_ru.arb:recapDays] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{За один день} one{За {n} разный день} few{За {n} разных дня} many{За {n} разных дней} other{За {n} разных дня}}
+                ^
+[app_ru.arb:recapCars] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{Как поднять машину} one{Как поднять {count} машину} few{Как поднять {count} машины} many{Как поднять {count} машин} other{Как поднять {count} машины}}
+                ^
+[app_ru.arb:recapCardioTime] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {minutes} мин за {n, plural, =1{одну тренировку} one{{n} тренировку} few{{n} тренировки} many{{n} тренировок} other{{n} тренировки}}
+                                 ^
+[app_ru.arb:recapCardioCount] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{Одна кардиотренировка} one{{n} кардиотренировка} few{{n} кардиотренировки} many{{n} кардиотренировок} other{{n} кардиотренировки}}
+                ^
+[app_ru.arb:recapFresh] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{новое упражнение} one{новое упражнение} few{новых упражнения} many{новых упражнений} other{новых упражнения}}
+                ^
+[app_ru.arb:recapBestMonth] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    Лучший месяц: {month} — {n, plural, =1{1 тренировка} one{{n} тренировка} few{{n} тренировки} many{{n} тренировок} other{{n} тренировки}}
+                                        ^
+[app_ru.arb:recapYearAgo] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    Год назад: {n, plural, =1{1 тренировка} one{{n} тренировка} few{{n} тренировки} many{{n} тренировок} other{{n} тренировки}}
+                           ^
+[app_ru.arb:recapFoodStarDays] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{В тарелке 1 день} one{В тарелке {n} день} few{В тарелке {n} дня} many{В тарелке {n} дней} other{В тарелке {n} дня}}
+                ^
+[app_ru.arb:recapFoodTimes] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{1 день} one{{n} день} few{{n} дня} many{{n} дней} other{{n} дня}}
+                ^
+[app_ru.arb:routesAdded] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{Маршрут добавлен} one{Добавлен {n} маршрут} few{Добавлено {n} маршрута} many{Добавлено {n} маршрутов} other{Добавлено {n} маршрута}}
+                ^
+[app_uk.arb:lastDoneAgo] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =0{Зроблено сьогодні} =1{Зроблено вчора} one{{n} день тому} few{{n} дні тому} many{{n} днів тому} other{{n} дня тому}}
+                                      ^
+[app_uk.arb:trainedAgo] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =0{Сьогодні} =1{Учора} one{{n} день тому} few{{n} дні тому} many{{n} днів тому} other{{n} дня тому}}
+                             ^
+[app_uk.arb:recapWorkouts] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{тренування} one{тренування} few{тренування} many{тренувань} other{тренування}}
+                ^
+[app_uk.arb:recapDays] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{За один день} one{За {n} різний день} few{За {n} різні дні} many{За {n} різних днів} other{За {n} різних дня}}
+                ^
+[app_uk.arb:recapCardioTime] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {minutes} хв за {n, plural, =1{одне тренування} one{{n} тренування} few{{n} тренування} many{{n} тренувань} other{{n} тренування}}
+                                ^
+[app_uk.arb:recapCardioCount] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{Одне кардіотренування} one{{n} кардіотренування} few{{n} кардіотренування} many{{n} кардіотренувань} other{{n} кардіотренування}}
+                ^
+[app_uk.arb:recapFresh] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{нова вправа} one{нова вправа} few{нові вправи} many{нових вправ} other{нової вправи}}
+                ^
+[app_uk.arb:recapYearAgo] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    Рік тому: {n, plural, =1{1 тренування} one{{n} тренування} few{{n} тренування} many{{n} тренувань} other{{n} тренування}}
+                          ^
+[app_uk.arb:recapFoodStarDays] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{У тарілці 1 день} one{У тарілці {n} день} few{У тарілці {n} дні} many{У тарілці {n} днів} other{У тарілці {n} дня}}
+                ^
+[app_uk.arb:recapFoodTimes] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{1 день} one{{n} день} few{{n} дні} many{{n} днів} other{{n} дня}}
+                ^
+[app_uk.arb:webPhoneDevices] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =0{Жоден телефон ще не синхронізувався} =1{Синхронізовано {n} телефон} one{Синхронізовано {n} телефон} few{Синхронізовано {n} телефони} many{Синхронізовано {n} телефонів} other{Синхронізовано {n} телефону}}
+                                                        ^
+[app_uk.arb:ramadanFasted] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{1 період посту} one{{n} період посту} few{{n} періоди посту} many{{n} періодів посту} other{{n} періоду посту}}
+                ^
+[app_uk.arb:suppDaysN] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{1 день} one{{n} день} few{{n} дні} many{{n} днів} other{{n} дня}}
+                ^
+[app_uk.arb:routesAdded] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{Додано 1 маршрут} one{Додано {n} маршрут} few{Додано {n} маршрути} many{Додано {n} маршрутів} other{Додано {n} маршруту}}
+                ^
+[app_uk.arb:routesHomeDetail] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{1 маршрут} one{{n} маршрут} few{{n} маршрути} many{{n} маршрутів} other{{n} маршруту}} цього місяця · {distance}
+                ^
+[app_uk.arb:arrangePairDone] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {n, plural, =1{Створено 1 суперсет} one{Створено {n} суперсет} few{Створено {n} суперсети} many{Створено {n} суперсетів} other{Створено {n} суперсета}}
+                ^
+[app_uk.arb:suppHistoryBody] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {count, plural, =1{Позначає 1 день, коли потрібно було прийняти добавку, щоб статистика враховувала попередню історію.} one{Позначає {count} день, коли потрібно було прийняти добавку, щоб статистика враховувала попередню історію.} few{Позначає {count} дні, коли потрібно було прийняти добавку, щоб статистика враховувала попередню історію.} many{Позначає {count} днів, коли потрібно було прийняти добавку, щоб статистика враховувала попередню історію.} other{Позначає {count} дня, коли потрібно було прийняти добавку, щоб статистика враховувала попередню історію.}} Пізніше можна зняти позначку з будь-якого дня.
+                    ^
+[app_uk.arb:suppHistoryDone] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {count, plural, =1{Позначено 1 день} one{Позначено {count} день} few{Позначено {count} дні} many{Позначено {count} днів} other{Позначено {count} дня}}
+                    ^
+"ar": 19 untranslated message(s).
+"bn": 541 untranslated message(s).
+"de": 458 untranslated message(s).
+"es": 1 untranslated message(s).
+"fa": 541 untranslated message(s).
+"fr": 541 untranslated message(s).
+"hi": 541 untranslated message(s).
+"id": 541 untranslated message(s).
+"it": 541 untranslated message(s).
+"ja": 541 untranslated message(s).
+"ko": 541 untranslated message(s).
+"nl": 541 untranslated message(s).
+"pl": 541 untranslated message(s).
+"pt": 394 untranslated message(s).
+"ru": 19 untranslated message(s).
+"tr": 541 untranslated message(s).
+"uk": 271 untranslated message(s).
+"ur": 541 untranslated message(s).
+"vi": 508 untranslated message(s).
+"zh": 541 untranslated message(s).
+"zh_Hant": 541 untranslated message(s).
+To see a detailed report, use the untranslated-messages-file 
+option in the l10n.yaml file:
+untranslated-messages-file: desiredFileName.txt
+<other option>: <other selection> 
+
+
+This will generate a JSON format file containing all messages that 
+need to be translated.
+Expected to find fonts for (packages/phosphoricons_flutter/PhosphorFill, MaterialIcons, packages/phosphoricons_flutter/PhosphorRegular, packages/phosphoricons_flutter/PhosphorBold, packages/cupertino_icons/CupertinoIcons), but found (MaterialIcons, packages/phosphoricons_flutter/PhosphorRegular, packages/phosphoricons_flutter/PhosphorBold, packages/phosphoricons_flutter/PhosphorFill). This usually means you are referring to font families in an IconData class but not including them in the assets section of your pubspec.yaml, are missing the package that would include them, or are missing "uses-material-design: true".
+Font asset "Phosphor.ttf" was tree-shaken, reducing it from 488636 to 70976 bytes (85.5% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "Phosphor-Bold.ttf" was tree-shaken, reducing it from 495308 to 14668 bytes (97.0% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "Phosphor-Fill.ttf" was tree-shaken, reducing it from 449252 to 18836 bytes (95.8% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 8356 bytes (99.5% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Compiling lib/main.dart for the Web...                            159.9s
+✓ Built build/web
