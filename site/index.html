@@ -63,15 +63,19 @@
     <div id="gm-name">GymRookie</div>
     <div id="gm-bar"></div>
     <div id="gm-text"></div>
-    <div id="gm-v" style="position:fixed;bottom:calc(4px + env(safe-area-inset-bottom));padding:18px 40px;color:#6F6964;font-size:13px;font-weight:600">v9</div>
+    <div id="gm-v" style="position:fixed;bottom:calc(4px + env(safe-area-inset-bottom));padding:18px 40px;color:#6F6964;font-size:13px;font-weight:600">v10</div>
   </div>
   <script>
-    window.addEventListener('flutter-first-frame', function () {
-      var l = document.getElementById('gm-loader');
-      if (!l) return;
-      l.classList.add('gone');
-      setTimeout(function () { l.remove(); }, 500);
-    });
+    (function () {
+      function done() {
+        var l = document.getElementById('gm-loader');
+        if (!l || l.classList.contains('gone')) return;
+        l.classList.add('gone');
+        setTimeout(function () { l.remove(); }, 500);
+      }
+      window.addEventListener('gm-ready', done);
+      window.addEventListener('flutter-first-frame', function () { setTimeout(done, 7000); });
+    })();
   </script>
   <script src="boot.js"></script>
 </body>

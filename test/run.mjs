@@ -54,4 +54,19 @@ if (process.argv[2]) for (const reset of [false, true]) {
   await page.waitForSelector('#gm-install', { timeout: 30000 }); await page.tap('#gm-later'); await page.waitForTimeout(500); await ready(page);
   const s = await state(page); say('new version, data kept', s?.onboarded && s.blur === false && s.calm === true && (await page.title()) === 'GymRookie'); await ctx.close();
 }
+// The app has to fill the screen of every phone, whatever edges it leaves out.
+if (!process.argv[2]) { site = now; bump = ''; up = true; console.log('-- screens');
+  // screen, height of the page, what the phone reports at the top and bottom, what must stay free
+  for (const [name, ua, w, sh, h, t, b, top, bottom] of [
+    ['iPhone Pro Max, old icon', IPHONE, 440, 956, 894, 62, 34, 62, 0], ['iPhone Pro Max', IPHONE, 440, 956, 894, 0, 34, 0, 17], ['iPhone 17', IPHONE, 402, 874, 812, 0, 34, 0, 17],
+    ['iPhone mini', IPHONE, 375, 812, 762, 0, 34, 0, 17], ['iPhone SE', IPHONE, 375, 667, 647, 0, 0, 0, 0], ['iPhone 5', IPHONE, 320, 568, 548, 0, 0, 0, 0],
+    ['small Android', ANDROID, 360, 640, 616, 0, 0, 0, 0], ['Android, whole screen', ANDROID, 412, 915, 915, 28, 48, 28, 48], ['folded Android', ANDROID, 344, 882, 882, 24, 24, 24, 24]]) {
+    const ctx = await open(ua, { viewport: { width: w, height: h }, screen: { width: w, height: sh } });
+    await ctx.addInitScript(() => { const m = matchMedia; window.matchMedia = (q) => /standalone/.test(q) ? { matches: true, addEventListener() {}, addListener() {} } : m.call(window, q); Object.defineProperty(Navigator.prototype, 'standalone', { get: () => true }); });
+    const page = await ctx.newPage(), cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: t, bottom: b, left: 0, right: 0 } });
+    await page.goto(URL_); await ready(page);
+    const r = await page.evaluate(() => { const x = document.getElementById('gm-host').getBoundingClientRect(); return [x.top, innerHeight - x.bottom, x.left, innerWidth - x.right]; });
+    say(name, r.join() === [top, bottom, 0, 0].join(), r.join()); await ctx.close();
+  }
+}
 srv.close();

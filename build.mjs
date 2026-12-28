@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
-const VERSION = 9;
+const VERSION = 10;
 const here = import.meta.dirname, web = process.argv[2], out = join(here, 'site');
 const drop = /(\.symbols|flutter_service_worker\.js|flutter\.js|canvaskit\/wimp.*|canvaskit\/chromium\/.*|canvaskit\/chromium)$/;
 mkdirSync(out, { recursive: true });
@@ -28,12 +28,16 @@ edit('index.html', [
 {
   const p = join(out, 'index.html'), s = readFileSync(p, 'utf8');
   const cut = s.replace(/  <script>\s*\(function \(\) \{\s*var es[\s\S]*?<\/script>\n/, () => `  <script>
-    window.addEventListener('flutter-first-frame', function () {
-      var l = document.getElementById('gm-loader');
-      if (!l) return;
-      l.classList.add('gone');
-      setTimeout(function () { l.remove(); }, 500);
-    });
+    (function () {
+      function done() {
+        var l = document.getElementById('gm-loader');
+        if (!l || l.classList.contains('gone')) return;
+        l.classList.add('gone');
+        setTimeout(function () { l.remove(); }, 500);
+      }
+      window.addEventListener('gm-ready', done);
+      window.addEventListener('flutter-first-frame', function () { setTimeout(done, 7000); });
+    })();
   </script>\n`);
   if (cut === s) throw new Error('index.html: loader script not found');
   writeFileSync(p, cut);

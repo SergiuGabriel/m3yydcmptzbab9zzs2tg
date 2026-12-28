@@ -107,7 +107,8 @@ function mediaReply(name, buf, range) {
     { status: 206, headers: { ...headers, 'content-range': `bytes ${from}-${to}/${size}` } });
 }
 
-async function api(req, route) {
+const muted = new Set();
+async function api(req, route, client) {
   try {
     const m = req.method;
     if (route === 'health') return json({ ok: true });
@@ -124,6 +125,7 @@ async function api(req, route) {
       return new Response(s.text, { headers: { ...HEAD, 'content-type': 'application/json', ...more } });
     }
     if (route === 'state' && m === 'PUT') {
+      if (muted.has(client)) return json({ rev: (await get('kv', 'state'))?.rev ?? 0 });
       const text = await req.text();
       try {
         const v = JSON.parse(text);
@@ -225,6 +227,11 @@ self.addEventListener('activate', (e) => e.waitUntil((async () => {
   for (const c of await self.clients.matchAll({ type: 'window' })) c.navigate(c.url).catch(() => {});
 })()));
 self.addEventListener('message', (e) => {
+  if (e.data?.take) {
+    // Data pasted from another icon. The page that is still open must not write over it.
+    muted.add(e.source.id);
+    return e.waitUntil(writeState(e.data.take, null).then(() => e.ports[0]?.postMessage(true)));
+  }
   if (e.data === 'skip') return self.skipWaiting();
   if (e.data === 'stop') { stop = true; return; }
   if (e.data === 'light' || e.data === 'name') return e.waitUntil((e.data === 'light' ? light().then(named) : named()).finally(() => e.ports[0]?.postMessage(true)));
@@ -236,7 +243,7 @@ self.addEventListener('fetch', (e) => {
   if (!url.href.startsWith(BASE)) return;
   let path;
   try { path = decodeURIComponent(url.pathname.slice(new URL(BASE).pathname.length)); } catch { return; }
-  if (path.startsWith('api/')) return e.respondWith(api(e.request, url.pathname.slice(new URL(BASE).pathname.length + 4)));
+  if (path.startsWith('api/')) return e.respondWith(api(e.request, url.pathname.slice(new URL(BASE).pathname.length + 4), e.clientId));
   if (e.request.method !== 'GET') return;
   if (path === '') path = 'index.html';
   if (path in FILES) return e.respondWith(file(path).then(dressed));
