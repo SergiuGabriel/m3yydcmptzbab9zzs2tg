@@ -62,3 +62,23 @@ jobs:
           git add -A -f
           git -c user.name=build -c user.email=build@localhost commit -qm "Tests of $GITHUB_SHA"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" web-test
+  profile:
+    if: contains(github.event.head_commit.message, '[profile]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.41.9'
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: |
+          flutter build web --profile --no-web-resources-cdn --pwa-strategy=none
+          mkdir -p out/web && cp -r build/web/. out/web/ && rm -rf out/web/assets/assets
+          cd out
+          echo "$GITHUB_SHA" > SOURCE
+          git init -qb web-profile
+          git add -A -f
+          git -c user.name=build -c user.email=build@localhost commit -qm "Profile build of $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" web-profile
