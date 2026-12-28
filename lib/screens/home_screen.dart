@@ -23,6 +23,7 @@ import '../widgets/recovery_art.dart';
 import 'routes_screen.dart';
 import '../widgets/routine_folder.dart';
 import '../widgets/scroll_away.dart';
+import '../widgets/scroll_still.dart';
 import '../widgets/steps_card.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/ui_kit.dart';
@@ -56,7 +57,10 @@ class HomeScreen extends StatelessWidget {
             _topBar(gc),
             const SizedBox(height: 20),
             if (fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true) ...[
-              ScrollAway(radius: 26, child: _cap(_hero(context, gc), 9, radius: 26, from: 0.5, depth: 0.9)),
+              ScrollAway(
+                radius: 26,
+                child: ScrollStill(child: _cap(_hero(context, gc), 9, radius: 26, from: 0.5, depth: 0.9)),
+              ),
               const SizedBox(height: 14),
             ],
             if (fit.photoDue) ...[
@@ -345,7 +349,8 @@ class HomeScreen extends StatelessWidget {
     };
   }
 
-  Widget _away(Widget child, {double dim = 0.45}) => ScrollAway(radius: 22, dim: dim, child: child);
+  Widget _away(Widget child, {double dim = 0.45}) =>
+      ScrollAway(radius: 22, dim: dim, child: ScrollStill(child: child));
 
   Widget _section(GymColors gc, String title, VoidCallback? onMore, Widget child) => _away(
         Column(
