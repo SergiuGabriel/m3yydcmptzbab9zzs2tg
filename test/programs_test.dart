@@ -271,9 +271,11 @@ void main() {
     await tap(top);
     expect(fit.programRuns(boys), isTrue);
     expectInStep(boys);
-    // The message at the top lies over the page for a moment.
-    await settle(tester, 80);
-    await tap(find.byKey(const ValueKey('program-train')));
+    // Messages come down over the top of the page, so the button is pressed where the page starts.
+    await tester.drag(find.byType(ProgramScreen), const Offset(0, 500));
+    await settle(tester);
+    await tester.tap(find.byKey(const ValueKey('program-train')));
+    await settle(tester);
     expect(fit.route, 'session');
     fit.discardSession();
     await settle(tester, 30);
