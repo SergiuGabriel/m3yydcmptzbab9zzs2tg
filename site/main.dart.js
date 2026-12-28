@@ -36416,7 +36416,7 @@ n=A.a([],t.s)
 for(k=0;k<1;++k){m=a[k]
 J.cR(n,A.cWJ(m))}n=J.a4l(n,"\n\n")
 s=6
-return A.m(A.rg(A.a([new A.nx("gymmane-"+i+".json",l,"application/json")],t.kU),h,n),$async$cdt)
+return A.m(A.rg(A.a([new A.nx("gymrookie-"+i+".json",l,"application/json")],t.kU),h,n),$async$cdt)
 case 6:q=1
 s=5
 break
@@ -38245,7 +38245,7 @@ i=new Uint8Array(A.eB(B.cb.ct(j.cil(a))))
 j=j.cp5(a)
 h=$.b().xs(n)
 s=7
-return A.m(A.rg(A.a([new A.nx("gymmane-"+l+".json",i,"application/json")],t.kU),n,j+"\n\n"+h),$async$Mj)
+return A.m(A.rg(A.a([new A.nx("gymrookie-"+l+".json",i,"application/json")],t.kU),n,j+"\n\n"+h),$async$Mj)
 case 7:p=2
 s=6
 break
@@ -45175,7 +45175,7 @@ else{$.c()
 j=B.b.gM(a).b
 h=j.length===0?$.b().gcW():j}l=h
 s=8
-return A.m(A.rg(A.a([new A.nx("gymmane-"+A.P(J.bA(m)===0?"plan":m)+".pdf",n,"application/pdf")],t.kU),l,null),$async$a40)
+return A.m(A.rg(A.a([new A.nx("gymrookie-"+A.P(J.bA(m)===0?"plan":m)+".pdf",n,"application/pdf")],t.kU),l,null),$async$a40)
 case 8:p=2
 s=6
 break
@@ -45361,13 +45361,13 @@ break
 case 1:return A.t(q,r)}})
 return A.u($async$azG,r)},
 d02(a,b){var s,r=A.c75(a.a)+"_"+A.c75(a.b)
-switch(b.a){case 0:s="gymmane-report-"+r
+switch(b.a){case 0:s="gymrookie-report-"+r
 break
-case 1:s="gymmane-training-"+r
+case 1:s="gymrookie-training-"+r
 break
-case 2:s="gymmane-nutrition-"+r
+case 2:s="gymrookie-nutrition-"+r
 break
-case 3:s="gymmane-full-report-"+r
+case 3:s="gymrookie-full-report-"+r
 break
 default:s=null}return s},
 aAh(a,b,c,d){return A.d0l(a,b,c,d)},
@@ -45387,7 +45387,7 @@ return A.m(A.azG(a,c),$async$aAh)
 case 8:g.cR(f,new e.nx(d,a2,"application/pdf"))
 case 7:for(k=b.ga2(b);k.q();){m=k.gF()
 j=m===B.aav?"weigh-ins":m.b
-J.cR(n,new A.nx("gymmane-"+j+"-"+A.P(o)+".csv",new Uint8Array(A.eB(B.cb.ct($.c().cr0(a,m)))),"text/csv"))}l=n
+J.cR(n,new A.nx("gymrookie-"+j+"-"+A.P(o)+".csv",new Uint8Array(A.eB(B.cb.ct($.c().cr0(a,m)))),"text/csv"))}l=n
 s=9
 return A.m(A.rg(l,A.bP(A.cq7(c))+" \xb7 "+A.aAe(a),null),$async$aAh)
 case 9:q=1
@@ -145481,7 +145481,7 @@ gWV(){return"\u0648\u0635\u0644\u062a \u062a\u063a\u064a\u064a\u0631\u0627\u062a
 gvi(){return"\u0643\u0644 \u0634\u064a\u0621 \u064a\u0628\u0642\u0649 \u0639\u0644\u0649 \u062e\u0627\u062f\u0645\u0643 \u0627\u0644\u062e\u0627\u0635. \u0628\u0644\u0627 \u062d\u0633\u0627\u0628\u060c \u0628\u0644\u0627 \u0633\u062d\u0627\u0628\u0629\u060c \u0628\u0644\u0627 \u0623\u064a \u062f\u0641\u0639."},
 gnM(){return"\u062e\u0627\u062f\u0645\u0643\u060c \u0642\u0648\u0627\u0639\u062f\u0643"},
 gnN(){return"\u0628\u0644\u0627 \u062d\u0633\u0627\u0628\u0627\u062a \u0648\u0644\u0627 \u0633\u062d\u0627\u0628\u0629 \u0637\u0631\u0641 \u062b\u0627\u0644\u062b. \u0628\u064a\u0627\u0646\u0627\u062a\u0643 \u062a\u0639\u064a\u0634 \u062d\u064a\u062b \u062a\u0634\u063a\u0651\u0644\u0647."},
-gvh(){return"\u0645\u062d\u0641\u0648\u0638 \u0639\u0644\u0649 \u062e\u0627\u062f\u0645\u0643"},
+gvh(){return"Saved on this phone"},
 gl8(){return"\u062a\u0639\u0630\u0651\u0631 \u0627\u0644\u0648\u0635\u0648\u0644 \u0625\u0644\u0649 \u062e\u0627\u062f\u0645\u0643"},
 gWR(){return"\u0645\u062d\u0641\u0648\u0638 \u0641\u064a \u0647\u0630\u0627 \u0627\u0644\u0645\u062a\u0635\u0641\u062d"},
 gWS(){return"\u062e\u0627\u062f\u0645\u0643"},
@@ -145504,7 +145504,7 @@ gWz(){return"\u0632\u0627\u0645\u0650\u0646 \u0627\u0644\u0622\u0646"},
 gWv(){return"\u0639\u0644\u0649 \u0627\u0644\u0647\u0627\u062a\u0641\u060c \u0641\u0639\u0651\u0644 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u203a \u0633\u0627\u0639\u0629 Wear OS \u0648\u0627\u0641\u062a\u062d GymRookie \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632\u064a\u0646."},
 gnB(){return"\u0625\u0639\u0627\u062f\u0629 \u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0631\u0648\u062a\u064a\u0646\u0627\u062a"},
 gTz(){return"\u0627\u0633\u062d\u0628 \u0644\u062a\u063a\u064a\u064a\u0631 \u062a\u0631\u062a\u064a\u0628 \u0638\u0647\u0648\u0631\u0647\u0627."},
-gWO(){return"\u0645\u0632\u0627\u0645\u0646\u0629 \u0627\u0644\u0647\u0627\u062a\u0641 \u0645\u062a\u0648\u0642\u0641\u0629 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062e\u0627\u062f\u0645"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"\u0627\u0644\u062c\u0633\u0645"},
 gUx(){return"\u0627\u0644\u0628\u0631\u0648\u062a\u064a\u0646"},
 gUI(){return"\u0627\u0644\u0628\u0631\u0648\u062a\u064a\u0646 \u0627\u0644\u064a\u0648\u0645\u064a"},
@@ -145520,7 +145520,7 @@ gvf(){return"\u0627\u0644\u062a\u0645\u0631\u064a\u0646 \u064a\u0648\u0645\u064a
 gWp(){return"\u0646\u062d\u0648 35 \u0645\u0644 \u0644\u0643\u0644 \u0643\u064a\u0644\u0648\u063a\u0631\u0627\u0645 \u0645\u0646 \u0648\u0632\u0646 \u0627\u0644\u062c\u0633\u0645\u060c \u0645\u0639 \u0642\u0644\u064a\u0644 \u0625\u0636\u0627\u0641\u064a \u0644\u0643\u0644 \u062f\u0642\u064a\u0642\u0629 \u062a\u0645\u0631\u064a\u0646. \u0627\u0634\u0631\u0628 \u0623\u0643\u062b\u0631 \u0641\u064a \u0627\u0644\u0623\u064a\u0627\u0645 \u0627\u0644\u062d\u0627\u0631\u0629."},
 gWG(){return"\u0627\u0644\u0645\u062c\u0644\u062f \u0627\u0644\u0645\u0634\u062a\u0631\u0643"},
 gWH(){return"\u064a\u064f\u062e\u062a\u0627\u0631 \u0639\u0646\u062f \u062a\u062b\u0628\u064a\u062a \u0627\u0644\u062e\u0627\u062f\u0645. \u0644\u062a\u063a\u064a\u064a\u0631\u0647\u060c \u0627\u0636\u0628\u0637 GYMMANE_SYNC \u0641\u064a \u0645\u0644\u0641 \u200e.env \u0627\u0644\u062e\u0627\u0635 \u0628\u0627\u0644\u062e\u0627\u062f\u0645 \u0648\u0623\u0639\u062f \u062a\u0634\u063a\u064a\u0644\u0647."},
-gWP(){return"\u0644\u062a\u0641\u0639\u064a\u0644\u0647\u0627\u060c \u0627\u062d\u0630\u0641 GYMMANE_SYNC=off \u0645\u0646 \u0645\u0644\u0641 \u200e.env \u0627\u0644\u062e\u0627\u0635 \u0628\u0627\u0644\u062e\u0627\u062f\u0645 \u0648\u0623\u0639\u062f \u062a\u0634\u063a\u064a\u0644\u0647."},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){var s="\u062a\u0645\u062a \u0645\u0632\u0627\u0645\u0646\u0629 "+a
 return A.d(a,s+" \u0647\u0648\u0627\u062a\u0641",this.a,s+" \u0647\u0627\u062a\u0641\u064b\u0627","\u062a\u0645\u062a \u0645\u0632\u0627\u0645\u0646\u0629 \u0647\u0627\u062a\u0641 \u0648\u0627\u062d\u062f",s+" \u0647\u0627\u062a\u0641","\u062a\u0645\u062a \u0645\u0632\u0627\u0645\u0646\u0629 \u0647\u0627\u062a\u0641\u064a\u0646","\u0644\u0645 \u064a\u0632\u0627\u0645\u0646 \u0623\u064a \u0647\u0627\u062a\u0641 \u0628\u0639\u062f")},
 vg(a){return"\u062a\u0639\u0630\u0651\u0631\u062a \u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0645\u062c\u0644\u062f: "+a},
@@ -148473,7 +148473,7 @@ gWV(){return"\u09a4\u09cb\u09ae\u09be\u09b0 \u09ab\u09cb\u09a8\u09c7\u09b0 \u09a
 gvi(){return"\u09b8\u09ac\u0995\u09bf\u099b\u09c1 \u09a4\u09cb\u09ae\u09be\u09b0 \u09a8\u09bf\u099c\u09c7\u09b0 \u09b8\u09be\u09b0\u09cd\u09ad\u09be\u09b0\u09c7\u0987 \u09a5\u09be\u0995\u09c7\u0964 \u0995\u09cb\u09a8\u09cb \u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f \u09a8\u09c7\u0987, \u0995\u09cd\u09b2\u09be\u0989\u09a1 \u09a8\u09c7\u0987, \u0995\u09bf\u099b\u09c1 \u09a6\u09bf\u09a4\u09c7 \u09b9\u09af\u09bc \u09a8\u09be\u0964"},
 gnM(){return"\u09a4\u09cb\u09ae\u09be\u09b0 \u09b8\u09be\u09b0\u09cd\u09ad\u09be\u09b0, \u09a4\u09cb\u09ae\u09be\u09b0 \u09a8\u09bf\u09af\u09bc\u09ae"},
 gnN(){return"\u0995\u09cb\u09a8\u09cb \u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f \u09a8\u09c7\u0987 \u0986\u09b0 \u0985\u09a8\u09cd\u09af \u0995\u09be\u09b0\u09cb \u0995\u09cd\u09b2\u09be\u0989\u09a1 \u09a8\u09c7\u0987\u0964 \u09a4\u09c1\u09ae\u09bf \u09af\u09c7\u0996\u09be\u09a8\u09c7 \u099a\u09be\u09b2\u09be\u0993 \u09a4\u09cb\u09ae\u09be\u09b0 \u09a1\u09c7\u099f\u09be \u09b8\u09c7\u0996\u09be\u09a8\u09c7\u0987 \u09a5\u09be\u0995\u09c7\u0964"},
-gvh(){return"\u09a4\u09cb\u09ae\u09be\u09b0 \u09b8\u09be\u09b0\u09cd\u09ad\u09be\u09b0\u09c7 \u09b8\u09c7\u09ad \u09b9\u09af\u09bc\u09c7\u099b\u09c7"},
+gvh(){return"Saved on this phone"},
 gl8(){return"\u09a4\u09cb\u09ae\u09be\u09b0 \u09b8\u09be\u09b0\u09cd\u09ad\u09be\u09b0\u09c7 \u09aa\u09cc\u0981\u099b\u09be\u09a8\u09cb \u09af\u09be\u099a\u09cd\u099b\u09c7 \u09a8\u09be"},
 gWR(){return"\u098f\u0987 \u09ac\u09cd\u09b0\u09be\u0989\u099c\u09be\u09b0\u09c7 \u09b8\u09c7\u09ad \u09b9\u09af\u09bc\u09c7\u099b\u09c7"},
 gWS(){return"\u09a4\u09cb\u09ae\u09be\u09b0 \u09b8\u09be\u09b0\u09cd\u09ad\u09be\u09b0"},
@@ -148496,7 +148496,7 @@ gWz(){return"\u098f\u0996\u09a8\u0987 \u09b8\u09bf\u0999\u09cd\u0995 \u0995\u09b
 gWv(){return"\u09ab\u09cb\u09a8\u09c7 \u09b8\u09c7\u099f\u09bf\u0982\u09b8 \u203a Wear OS \u0998\u09a1\u09bc\u09bf \u099a\u09be\u09b2\u09c1 \u0995\u09b0\u09c1\u09a8 \u098f\u09ac\u0982 \u09a6\u09c1\u099f\u09cb\u09a4\u09c7\u0987 GymRookie \u0996\u09c1\u09b2\u09c1\u09a8\u0964"},
 gnB(){return"\u09b0\u09c1\u099f\u09bf\u09a8\u09c7\u09b0 \u0995\u09cd\u09b0\u09ae \u09ac\u09a6\u09b2\u09be\u09a8"},
 gTz(){return"\u09a6\u09c7\u0996\u09be\u09a8\u09cb\u09b0 \u0995\u09cd\u09b0\u09ae \u09ac\u09a6\u09b2\u09be\u09a4\u09c7 \u099f\u09c7\u09a8\u09c7 \u0986\u09a8\u09c1\u09a8\u0964"},
-gWO(){return"\u098f\u0987 \u09b8\u09be\u09b0\u09cd\u09ad\u09be\u09b0\u09c7 \u09ab\u09cb\u09a8 \u09b8\u09bf\u0999\u09cd\u0995 \u09ac\u09a8\u09cd\u09a7"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"\u09b6\u09b0\u09c0\u09b0"},
 gUx(){return"\u09aa\u09cd\u09b0\u09cb\u099f\u09bf\u09a8"},
 gUI(){return"\u09a6\u09c8\u09a8\u09bf\u0995 \u09aa\u09cd\u09b0\u09cb\u099f\u09bf\u09a8"},
@@ -148512,7 +148512,7 @@ gvf(){return"\u09a6\u09bf\u09a8\u09c7 \u099f\u09cd\u09b0\u09c7\u09a8\u09bf\u0982
 gWp(){return"\u09b6\u09b0\u09c0\u09b0\u09c7\u09b0 \u0993\u099c\u09a8\u09c7\u09b0 \u09aa\u09cd\u09b0\u09a4\u09bf \u0995\u09c7\u099c\u09bf\u09a4\u09c7 \u09aa\u09cd\u09b0\u09be\u09af\u09bc 35 \u09ae\u09bf\u09b2\u09bf, \u0986\u09b0 \u099f\u09cd\u09b0\u09c7\u09a8\u09bf\u0982\u09af\u09bc\u09c7\u09b0 \u09aa\u09cd\u09b0\u09a4\u09bf \u09ae\u09bf\u09a8\u09bf\u099f\u09c7 \u098f\u0995\u099f\u09c1 \u09ac\u09c7\u09b6\u09bf\u0964 \u0997\u09b0\u09ae\u09c7\u09b0 \u09a6\u09bf\u09a8\u09c7 \u09ac\u09c7\u09b6\u09bf \u0996\u09be\u0993\u0964"},
 gWG(){return"\u09b6\u09c7\u09af\u09bc\u09be\u09b0 \u0995\u09b0\u09be \u09ab\u09cb\u09b2\u09cd\u09a1\u09be\u09b0"},
 gWH(){return"\u09b8\u09be\u09b0\u09cd\u09ad\u09be\u09b0 \u0987\u09a8\u09b8\u09cd\u099f\u09b2 \u0995\u09b0\u09be\u09b0 \u09b8\u09ae\u09af\u09bc \u09ac\u09c7\u099b\u09c7 \u09a8\u09c7\u0993\u09af\u09bc\u09be \u09b9\u09af\u09bc\u0964 \u09ac\u09a6\u09b2\u09be\u09a4\u09c7 \u09b8\u09be\u09b0\u09cd\u09ad\u09be\u09b0\u09c7\u09b0 .env \u09ab\u09be\u0987\u09b2\u09c7 GYMMANE_SYNC \u09a6\u09be\u0993 \u0986\u09b0 \u09b0\u09bf\u09b8\u09cd\u099f\u09be\u09b0\u09cd\u099f \u0995\u09b0\u09cb\u0964"},
-gWP(){return"\u099a\u09be\u09b2\u09c1 \u0995\u09b0\u09a4\u09c7 \u09b8\u09be\u09b0\u09cd\u09ad\u09be\u09b0\u09c7\u09b0 .env \u09ab\u09be\u0987\u09b2 \u09a5\u09c7\u0995\u09c7 GYMMANE_SYNC=off \u09b8\u09b0\u09be\u0993 \u0986\u09b0 \u09b0\u09bf\u09b8\u09cd\u099f\u09be\u09b0\u09cd\u099f \u0995\u09b0\u09cb\u0964"},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){return A.d(a,null,this.a,null,"1\u099f\u09bf \u09ab\u09cb\u09a8 \u09b8\u09bf\u0999\u09cd\u0995 \u09b9\u09af\u09bc\u09c7\u099b\u09c7",""+a+"\u099f\u09bf \u09ab\u09cb\u09a8 \u09b8\u09bf\u0999\u09cd\u0995 \u09b9\u09af\u09bc\u09c7\u099b\u09c7",null,"\u098f\u0996\u09a8\u0993 \u0995\u09cb\u09a8\u09cb \u09ab\u09cb\u09a8 \u09b8\u09bf\u0999\u09cd\u0995 \u09b9\u09af\u09bc\u09a8\u09bf")},
 vg(a){return"\u09ab\u09cb\u09b2\u09cd\u09a1\u09be\u09b0 \u09aa\u09a1\u09bc\u09be \u0997\u09c7\u09b2 \u09a8\u09be: "+a},
 gEp(){return"\u09a1\u09c1\u09aa\u09cd\u09b2\u09bf\u0995\u09c7\u099f"},
@@ -151463,7 +151463,7 @@ gWV(){return"Die \xc4nderungen deines Handys sind da"},
 gvi(){return"Alles bleibt auf deinem eigenen Server. Kein Konto, keine Cloud, nichts zu bezahlen."},
 gnM(){return"Dein Server, deine Regeln"},
 gnN(){return"Keine Konten und keine fremde Cloud. Deine Daten liegen dort, wo du es betreibst."},
-gvh(){return"Auf deinem Server gespeichert"},
+gvh(){return"Saved on this phone"},
 gl8(){return"Dein Server ist nicht erreichbar"},
 gWR(){return"In diesem Browser gespeichert"},
 gWS(){return"Dein Server"},
@@ -151486,7 +151486,7 @@ gWz(){return"Jetzt synchronisieren"},
 gWv(){return"Schalte auf dem Handy Einstellungen \u203a Wear-OS-Uhr ein und \xf6ffne GymRookie auf beiden."},
 gnB(){return"Trainingspl\xe4ne sortieren"},
 gTz(){return"Ziehe sie, um die Reihenfolge zu \xe4ndern."},
-gWO(){return"Die Synchronisierung mit dem Handy ist auf diesem Server aus"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"K\xf6rper"},
 gUx(){return"Protein"},
 gUI(){return"Protein pro Tag"},
@@ -151502,7 +151502,7 @@ gvf(){return"Training pro Tag"},
 gWp(){return"Etwa 35 ml pro Kilo K\xf6rpergewicht, plus etwas extra f\xfcr jede Trainingsminute. An hei\xdfen Tagen mehr trinken."},
 gWG(){return"Geteilter Ordner"},
 gWH(){return"Wird bei der Installation des Servers festgelegt. Um ihn zu \xe4ndern, setze GYMMANE_SYNC in der .env-Datei des Servers und starte ihn neu."},
-gWP(){return"Zum Einschalten entferne GYMMANE_SYNC=off aus der .env-Datei des Servers und starte ihn neu."},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){return A.d(a,null,this.a,null,"1 Handy synchronisiert",""+a+" Handys synchronisiert",null,"Noch kein Handy synchronisiert")},
 vg(a){return"Ordner konnte nicht gelesen werden: "+a},
 gEp(){return"Duplizieren"},
@@ -157444,7 +157444,7 @@ gWV(){return"Ya tienes los cambios de tu m\xf3vil"},
 gvi(){return"Todo se queda en tu propio servidor. Sin cuenta, sin nube, sin pagar nada."},
 gnM(){return"Tu servidor, tus reglas"},
 gnN(){return"Sin cuentas ni nubes de terceros. Tus datos viven donde t\xfa lo montas."},
-gvh(){return"Guardado en tu servidor"},
+gvh(){return"Saved on this phone"},
 gl8(){return"Sin conexi\xf3n con tu servidor"},
 gWR(){return"Guardado en este navegador"},
 gWS(){return"Tu servidor"},
@@ -157467,7 +157467,7 @@ gWz(){return"Sincronizar ahora"},
 gWv(){return"En el m\xf3vil, activa Ajustes \u203a Reloj Wear OS y abre GymRookie en los dos."},
 gnB(){return"Ordenar rutinas"},
 gTz(){return"Arrastra para cambiar el orden en que salen."},
-gWO(){return"La sincronizaci\xf3n con el m\xf3vil est\xe1 apagada en este servidor"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"Cuerpo"},
 gUx(){return"Prote\xedna"},
 gUI(){return"Prote\xedna diaria"},
@@ -157483,7 +157483,7 @@ gvf(){return"Entreno al d\xeda"},
 gWp(){return"Unos 35 ml por kilo de peso, m\xe1s un extra por cada minuto que entrenas. Bebe m\xe1s los d\xedas de calor."},
 gWG(){return"Carpeta compartida"},
 gWH(){return"Se elige al instalar el servidor. Para cambiarla, pon GYMMANE_SYNC en el archivo .env del servidor y rein\xedcialo."},
-gWP(){return"Para encenderla, quita GYMMANE_SYNC=off del archivo .env del servidor y rein\xedcialo."},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){return A.d(a,null,this.a,null,"1 m\xf3vil sincronizado",""+a+" m\xf3viles sincronizados",null,"Ning\xfan m\xf3vil ha sincronizado a\xfan")},
 vg(a){return"No se pudo leer la carpeta: "+a},
 gEp(){return"Duplicar"},
@@ -160435,7 +160435,7 @@ gWV(){return"\u062a\u063a\u06cc\u06cc\u0631\u0627\u062a \u06af\u0648\u0634\u06cc
 gvi(){return"\u0647\u0645\u0647\u200c\u0686\u06cc\u0632 \u0631\u0648\u06cc \u0633\u0631\u0648\u0631 \u062e\u0648\u062f\u062a \u0645\u06cc\u200c\u0645\u0627\u0646\u062f. \u0628\u062f\u0648\u0646 \u062d\u0633\u0627\u0628\u060c \u0628\u062f\u0648\u0646 \u0627\u0628\u0631\u060c \u0628\u062f\u0648\u0646 \u067e\u0631\u062f\u0627\u062e\u062a."},
 gnM(){return"\u0633\u0631\u0648\u0631 \u062a\u0648\u060c \u0642\u0627\u0646\u0648\u0646 \u062a\u0648"},
 gnN(){return"\u0646\u0647 \u062d\u0633\u0627\u0628\u06cc\u060c \u0646\u0647 \u0627\u0628\u0631 \u0634\u062e\u0635 \u062b\u0627\u0644\u062b. \u062f\u0627\u062f\u0647\u200c\u0647\u0627\u06cc\u062a \u0647\u0645\u0627\u0646\u200c\u062c\u0627\u06cc\u06cc \u0627\u0633\u062a \u06a9\u0647 \u0627\u062c\u0631\u0627\u06cc\u0634 \u0645\u06cc\u200c\u06a9\u0646\u06cc."},
-gvh(){return"\u0631\u0648\u06cc \u0633\u0631\u0648\u0631\u062a \u0630\u062e\u06cc\u0631\u0647 \u0634\u062f"},
+gvh(){return"Saved on this phone"},
 gl8(){return"\u0628\u0647 \u0633\u0631\u0648\u0631\u062a \u062f\u0633\u062a\u0631\u0633\u06cc \u0646\u06cc\u0633\u062a"},
 gWR(){return"\u062f\u0631 \u0647\u0645\u06cc\u0646 \u0645\u0631\u0648\u0631\u06af\u0631 \u0630\u062e\u06cc\u0631\u0647 \u0634\u062f"},
 gWS(){return"\u0633\u0631\u0648\u0631 \u062a\u0648"},
@@ -160458,7 +160458,7 @@ gWz(){return"\u0647\u0645\u06af\u0627\u0645\u200c\u0633\u0627\u0632\u06cc \u06a9
 gWv(){return"\u062f\u0631 \u06af\u0648\u0634\u06cc\u060c \u062a\u0646\u0638\u06cc\u0645\u0627\u062a \u203a \u0633\u0627\u0639\u062a Wear OS \u0631\u0627 \u0631\u0648\u0634\u0646 \u06a9\u0646 \u0648 GymRookie \u0631\u0627 \u062f\u0631 \u0647\u0631 \u062f\u0648 \u0628\u0627\u0632 \u06a9\u0646."},
 gnB(){return"\u0645\u0631\u062a\u0628\u200c\u06a9\u0631\u062f\u0646 \u0631\u0648\u062a\u06cc\u0646\u200c\u0647\u0627"},
 gTz(){return"\u0628\u06a9\u0634 \u062a\u0627 \u062a\u0631\u062a\u06cc\u0628 \u0646\u0645\u0627\u06cc\u0634 \u0639\u0648\u0636 \u0634\u0648\u062f."},
-gWO(){return"\u0647\u0645\u06af\u0627\u0645\u200c\u0633\u0627\u0632\u06cc \u0628\u0627 \u06af\u0648\u0634\u06cc \u0631\u0648\u06cc \u0627\u06cc\u0646 \u0633\u0631\u0648\u0631 \u062e\u0627\u0645\u0648\u0634 \u0627\u0633\u062a"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"\u0628\u062f\u0646"},
 gUx(){return"\u067e\u0631\u0648\u062a\u0626\u06cc\u0646"},
 gUI(){return"\u067e\u0631\u0648\u062a\u0626\u06cc\u0646 \u0631\u0648\u0632\u0627\u0646\u0647"},
@@ -160474,7 +160474,7 @@ gvf(){return"\u062a\u0645\u0631\u06cc\u0646 \u062f\u0631 \u0631\u0648\u0632"},
 gWp(){return"\u062d\u062f\u0648\u062f \u06f3\u06f5 \u0645\u06cc\u0644\u06cc\u200c\u0644\u06cc\u062a\u0631 \u0628\u0631\u0627\u06cc \u0647\u0631 \u06a9\u06cc\u0644\u0648 \u0648\u0632\u0646 \u0628\u062f\u0646\u060c \u0628\u0647\u200c\u0639\u0644\u0627\u0648\u0647 \u06a9\u0645\u06cc \u0628\u06cc\u0634\u062a\u0631 \u0628\u0631\u0627\u06cc \u0647\u0631 \u062f\u0642\u06cc\u0642\u0647 \u062a\u0645\u0631\u06cc\u0646. \u0631\u0648\u0632\u0647\u0627\u06cc \u06af\u0631\u0645 \u0628\u06cc\u0634\u062a\u0631 \u0628\u0646\u0648\u0634."},
 gWG(){return"\u067e\u0648\u0634\u0647 \u0645\u0634\u062a\u0631\u06a9"},
 gWH(){return"\u0647\u0646\u06af\u0627\u0645 \u0646\u0635\u0628 \u0633\u0631\u0648\u0631 \u0627\u0646\u062a\u062e\u0627\u0628 \u0645\u06cc\u200c\u0634\u0648\u062f. \u0628\u0631\u0627\u06cc \u062a\u063a\u06cc\u06cc\u0631\u0634\u060c GYMMANE_SYNC \u0631\u0627 \u062f\u0631 \u0641\u0627\u06cc\u0644 \u200e.env \u0633\u0631\u0648\u0631 \u062a\u0646\u0638\u06cc\u0645 \u06a9\u0646 \u0648 \u062f\u0648\u0628\u0627\u0631\u0647 \u0631\u0627\u0647\u200c\u0627\u0646\u062f\u0627\u0632\u06cc\u200c\u0627\u0634 \u06a9\u0646."},
-gWP(){return"\u0628\u0631\u0627\u06cc \u0631\u0648\u0634\u0646 \u06a9\u0631\u062f\u0646\u0634\u060c GYMMANE_SYNC=off \u0631\u0627 \u0627\u0632 \u0641\u0627\u06cc\u0644 \u200e.env \u0633\u0631\u0648\u0631 \u062d\u0630\u0641 \u06a9\u0646 \u0648 \u062f\u0648\u0628\u0627\u0631\u0647 \u0631\u0627\u0647\u200c\u0627\u0646\u062f\u0627\u0632\u06cc\u200c\u0627\u0634 \u06a9\u0646."},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){var s=null
 return A.d(a,s,this.a,s,s,""+a+" \u06af\u0648\u0634\u06cc \u0647\u0645\u06af\u0627\u0645 \u0634\u062f\u0647",s,"\u0647\u0646\u0648\u0632 \u0647\u06cc\u0686 \u06af\u0648\u0634\u06cc\u200c\u0627\u06cc \u0647\u0645\u06af\u0627\u0645 \u0646\u0634\u062f\u0647")},
 vg(a){return"\u062e\u0648\u0627\u0646\u062f\u0646 \u067e\u0648\u0634\u0647 \u0645\u0645\u06a9\u0646 \u0646\u0634\u062f: "+a},
@@ -163426,7 +163426,7 @@ gWV(){return u.Gf},
 gvi(){return"Tout reste sur ton propre serveur. Pas de compte, pas de cloud, rien \xe0 payer."},
 gnM(){return"Ton serveur, tes r\xe8gles"},
 gnN(){return"Pas de compte ni de cloud tiers. Tes donn\xe9es vivent l\xe0 o\xf9 tu l\u2019h\xe9berges."},
-gvh(){return"Enregistr\xe9 sur ton serveur"},
+gvh(){return"Saved on this phone"},
 gl8(){return"Impossible de joindre ton serveur"},
 gWR(){return"Enregistr\xe9 dans ce navigateur"},
 gWS(){return"Ton serveur"},
@@ -163449,7 +163449,7 @@ gWz(){return"Synchroniser"},
 gWv(){return"Sur le t\xe9l\xe9phone, active Param\xe8tres \u203a Montre Wear OS et ouvre GymRookie sur les deux."},
 gnB(){return"R\xe9organiser les programmes"},
 gTz(){return"Fais glisser pour changer l\u2019ordre d\u2019affichage."},
-gWO(){return"La synchronisation avec le t\xe9l\xe9phone est d\xe9sactiv\xe9e sur ce serveur"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"Corps"},
 gUx(){return"Prot\xe9ines"},
 gUI(){return"Prot\xe9ines par jour"},
@@ -163465,7 +163465,7 @@ gvf(){return"Entra\xeenement par jour"},
 gWp(){return"Environ 35 ml par kilo de poids corporel, plus un peu pour chaque minute d\u2019entra\xeenement. Bois davantage les jours de chaleur."},
 gWG(){return"Dossier partag\xe9"},
 gWH(){return"Choisi \xe0 l\u2019installation du serveur. Pour le changer, d\xe9finis GYMMANE_SYNC dans le fichier .env du serveur et red\xe9marre-le."},
-gWP(){return"Pour l\u2019activer, retire GYMMANE_SYNC=off du fichier .env du serveur et red\xe9marre-le."},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){return A.d(a,null,this.a,null,"1 t\xe9l\xe9phone synchronis\xe9",""+a+" t\xe9l\xe9phones synchronis\xe9s",null,"Aucun t\xe9l\xe9phone synchronis\xe9 pour l\u2019instant")},
 vg(a){return"Impossible de lire le dossier : "+a},
 gEp(){return"Dupliquer"},
@@ -166416,7 +166416,7 @@ gWV(){return"\u0924\u0941\u092e\u094d\u0939\u093e\u0930\u0947 \u092b\u093c\u094b
 gvi(){return"\u0938\u092c \u0915\u0941\u091b \u0924\u0941\u092e\u094d\u0939\u093e\u0930\u0947 \u0905\u092a\u0928\u0947 \u0938\u0930\u094d\u0935\u0930 \u092a\u0930 \u0930\u0939\u0924\u093e \u0939\u0948\u0964 \u0928 \u0905\u0915\u093e\u0909\u0902\u091f, \u0928 \u0915\u094d\u0932\u093e\u0909\u0921, \u0928 \u0915\u094b\u0908 \u092a\u0948\u0938\u093e\u0964"},
 gnM(){return"\u0924\u0941\u092e\u094d\u0939\u093e\u0930\u093e \u0938\u0930\u094d\u0935\u0930, \u0924\u0941\u092e\u094d\u0939\u093e\u0930\u0947 \u0928\u093f\u092f\u092e"},
 gnN(){return"\u0928 \u0905\u0915\u093e\u0909\u0902\u091f, \u0928 \u0915\u093f\u0938\u0940 \u0914\u0930 \u0915\u093e \u0915\u094d\u0932\u093e\u0909\u0921\u0964 \u0924\u0941\u092e\u094d\u0939\u093e\u0930\u093e \u0921\u0947\u091f\u093e \u0935\u0939\u0940\u0902 \u0930\u0939\u0924\u093e \u0939\u0948 \u091c\u0939\u093e\u0901 \u0924\u0941\u092e \u0907\u0938\u0947 \u091a\u0932\u093e\u0924\u0947 \u0939\u094b\u0964"},
-gvh(){return"\u0924\u0941\u092e\u094d\u0939\u093e\u0930\u0947 \u0938\u0930\u094d\u0935\u0930 \u092a\u0930 \u0938\u0947\u0935"},
+gvh(){return"Saved on this phone"},
 gl8(){return"\u0924\u0941\u092e\u094d\u0939\u093e\u0930\u0947 \u0938\u0930\u094d\u0935\u0930 \u0924\u0915 \u0928\u0939\u0940\u0902 \u092a\u0939\u0941\u0901\u091a \u092a\u093e \u0930\u0939\u0947"},
 gWR(){return"\u0907\u0938 \u092c\u094d\u0930\u093e\u0909\u091c\u093c\u0930 \u092e\u0947\u0902 \u0938\u0947\u0935"},
 gWS(){return"\u0924\u0941\u092e\u094d\u0939\u093e\u0930\u093e \u0938\u0930\u094d\u0935\u0930"},
@@ -166439,7 +166439,7 @@ gWz(){return"\u0905\u092d\u0940 \u0938\u093f\u0902\u0915 \u0915\u0930\u0947\u090
 gWv(){return"\u092b\u093c\u094b\u0928 \u092a\u0930 \u0938\u0947\u091f\u093f\u0902\u0917\u094d\u0938 \u203a Wear OS \u0918\u0921\u093c\u0940 \u091a\u093e\u0932\u0942 \u0915\u0930\u0947\u0902 \u0914\u0930 \u0926\u094b\u0928\u094b\u0902 \u092a\u0930 GymRookie \u0916\u094b\u0932\u0947\u0902\u0964"},
 gnB(){return"\u0930\u0942\u091f\u0940\u0928 \u0915\u093e \u0915\u094d\u0930\u092e \u092c\u0926\u0932\u0947\u0902"},
 gTz(){return"\u0926\u093f\u0916\u0928\u0947 \u0915\u093e \u0915\u094d\u0930\u092e \u092c\u0926\u0932\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0916\u0940\u0902\u091a\u0947\u0902\u0964"},
-gWO(){return"\u0907\u0938 \u0938\u0930\u094d\u0935\u0930 \u092a\u0930 \u092b\u093c\u094b\u0928 \u0938\u093f\u0902\u0915 \u092c\u0902\u0926 \u0939\u0948"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"\u0936\u0930\u0940\u0930"},
 gUx(){return"\u092a\u094d\u0930\u094b\u091f\u0940\u0928"},
 gUI(){return"\u0930\u094b\u091c\u093c \u0915\u093e \u092a\u094d\u0930\u094b\u091f\u0940\u0928"},
@@ -166455,7 +166455,7 @@ gvf(){return"\u0930\u094b\u091c\u093c \u0915\u0940 \u091f\u094d\u0930\u0947\u092
 gWp(){return"\u0936\u0930\u0940\u0930 \u0915\u0947 \u0939\u0930 \u0915\u093f\u0932\u094b \u092a\u0930 \u0932\u0917\u092d\u0917 35 \u092e\u093f\u0932\u0940, \u0914\u0930 \u091f\u094d\u0930\u0947\u0928\u093f\u0902\u0917 \u0915\u0947 \u0939\u0930 \u092e\u093f\u0928\u091f \u0915\u0947 \u0932\u093f\u090f \u0925\u094b\u0921\u093c\u093e \u091c\u093c\u094d\u092f\u093e\u0926\u093e\u0964 \u0917\u0930\u094d\u092e \u0926\u093f\u0928\u094b\u0902 \u092e\u0947\u0902 \u091c\u093c\u094d\u092f\u093e\u0926\u093e \u092a\u093f\u092f\u094b\u0964"},
 gWG(){return"\u0938\u093e\u091d\u093e \u092b\u093c\u094b\u0932\u094d\u0921\u0930"},
 gWH(){return"\u0938\u0930\u094d\u0935\u0930 \u0907\u0902\u0938\u094d\u091f\u0949\u0932 \u0915\u0930\u0924\u0947 \u0938\u092e\u092f \u091a\u0941\u0928\u093e \u091c\u093e\u0924\u093e \u0939\u0948\u0964 \u092c\u0926\u0932\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0938\u0930\u094d\u0935\u0930 \u0915\u0940 .env \u092b\u093c\u093e\u0907\u0932 \u092e\u0947\u0902 GYMMANE_SYNC \u0938\u0947\u091f \u0915\u0930\u094b \u0914\u0930 \u0909\u0938\u0947 \u0930\u0940\u0938\u094d\u091f\u093e\u0930\u094d\u091f \u0915\u0930\u094b\u0964"},
-gWP(){return"\u091a\u093e\u0932\u0942 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0938\u0930\u094d\u0935\u0930 \u0915\u0940 .env \u092b\u093c\u093e\u0907\u0932 \u0938\u0947 GYMMANE_SYNC=off \u0939\u091f\u093e\u0913 \u0914\u0930 \u0909\u0938\u0947 \u0930\u0940\u0938\u094d\u091f\u093e\u0930\u094d\u091f \u0915\u0930\u094b\u0964"},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){return A.d(a,null,this.a,null,"1 \u092b\u093c\u094b\u0928 \u0938\u093f\u0902\u0915 \u0939\u0941\u0906",""+a+" \u092b\u093c\u094b\u0928 \u0938\u093f\u0902\u0915 \u0939\u0941\u090f",null,"\u0905\u092d\u0940 \u0915\u093f\u0938\u0940 \u092b\u093c\u094b\u0928 \u0928\u0947 \u0938\u093f\u0902\u0915 \u0928\u0939\u0940\u0902 \u0915\u093f\u092f\u093e")},
 vg(a){return"\u092b\u093c\u094b\u0932\u094d\u0921\u0930 \u0928\u0939\u0940\u0902 \u092a\u0922\u093c\u093e \u091c\u093e \u0938\u0915\u093e: "+a},
 gEp(){return"\u0921\u0941\u092a\u094d\u0932\u093f\u0915\u0947\u091f \u0915\u0930\u0947\u0902"},
@@ -169414,7 +169414,7 @@ gWV(){return"Perubahan dari ponselmu sudah masuk"},
 gvi(){return"Semuanya tetap di servermu sendiri. Tanpa akun, tanpa cloud, tanpa bayar."},
 gnM(){return"Servermu, aturanmu"},
 gnN(){return"Tanpa akun dan tanpa cloud pihak ketiga. Datamu ada di tempat kamu menjalankannya."},
-gvh(){return"Tersimpan di servermu"},
+gvh(){return"Saved on this phone"},
 gl8(){return"Tidak bisa menjangkau servermu"},
 gWR(){return"Tersimpan di browser ini"},
 gWS(){return"Servermu"},
@@ -169437,7 +169437,7 @@ gWz(){return"Sinkronkan sekarang"},
 gWv(){return"Di ponsel, aktifkan Pengaturan \u203a Jam Wear OS dan buka GymRookie di keduanya."},
 gnB(){return"Urutkan rutinitas"},
 gTz(){return"Seret untuk mengubah urutannya."},
-gWO(){return"Sinkronisasi ponsel mati di server ini"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"Tubuh"},
 gUx(){return"Protein"},
 gUI(){return"Protein harian"},
@@ -169453,7 +169453,7 @@ gvf(){return"Latihan per hari"},
 gWp(){return"Sekitar 35 ml per kilo berat badan, ditambah sedikit untuk tiap menit latihan. Minum lebih banyak saat cuaca panas."},
 gWG(){return"Folder bersama"},
 gWH(){return"Dipilih saat memasang server. Untuk mengubahnya, atur GYMMANE_SYNC di file .env server lalu mulai ulang."},
-gWP(){return"Untuk menyalakannya, hapus GYMMANE_SYNC=off dari file .env server lalu mulai ulang."},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){var s=null
 return A.d(a,s,this.a,s,s,""+a+" ponsel tersinkron",s,"Belum ada ponsel yang tersinkron")},
 vg(a){return"Folder tidak bisa dibaca: "+a},
@@ -172406,7 +172406,7 @@ gWV(){return u.hG},
 gvi(){return"Tutto resta sul tuo server. Niente account, niente cloud, niente da pagare."},
 gnM(){return"Il tuo server, le tue regole"},
 gnN(){return"Niente account n\xe9 cloud di terzi. I tuoi dati vivono dove lo fai girare."},
-gvh(){return"Salvato sul tuo server"},
+gvh(){return"Saved on this phone"},
 gl8(){return"Impossibile raggiungere il tuo server"},
 gWR(){return"Salvato in questo browser"},
 gWS(){return"Il tuo server"},
@@ -172429,7 +172429,7 @@ gWz(){return"Sincronizza ora"},
 gWv(){return"Sul telefono attiva Impostazioni \u203a Orologio Wear OS e apri GymRookie su entrambi."},
 gnB(){return"Riordina le routine"},
 gTz(){return"Trascina per cambiare l\u2019ordine in cui appaiono."},
-gWO(){return"La sincronizzazione con il telefono \xe8 disattivata su questo server"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"Corpo"},
 gUx(){return"Proteine"},
 gUI(){return"Proteine al giorno"},
@@ -172445,7 +172445,7 @@ gvf(){return"Allenamento al giorno"},
 gWp(){return"Circa 35 ml per chilo di peso corporeo, pi\xf9 un po' per ogni minuto di allenamento. Bevi di pi\xf9 nei giorni caldi."},
 gWG(){return"Cartella condivisa"},
 gWH(){return"Si sceglie quando installi il server. Per cambiarla, imposta GYMMANE_SYNC nel file .env del server e riavvialo."},
-gWP(){return"Per attivarla, togli GYMMANE_SYNC=off dal file .env del server e riavvialo."},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){return A.d(a,null,this.a,null,"1 telefono sincronizzato",""+a+" telefoni sincronizzati",null,"Nessun telefono ha ancora sincronizzato")},
 vg(a){return"Impossibile leggere la cartella: "+a},
 gEp(){return"Duplica"},
@@ -175398,7 +175398,7 @@ gWV(){return"\u30b9\u30de\u30db\u306e\u5909\u66f4\u304c\u5c4a\u304d\u307e\u3057\
 gvi(){return"\u3059\u3079\u3066\u3042\u306a\u305f\u81ea\u8eab\u306e\u30b5\u30fc\u30d0\u30fc\u306b\u6b8b\u308a\u307e\u3059\u3002\u30a2\u30ab\u30a6\u30f3\u30c8\u3082\u3001\u30af\u30e9\u30a6\u30c9\u3082\u3001\u652f\u6255\u3044\u3082\u3042\u308a\u307e\u305b\u3093\u3002"},
 gnM(){return"\u3042\u306a\u305f\u306e\u30b5\u30fc\u30d0\u30fc\u3001\u3042\u306a\u305f\u306e\u30eb\u30fc\u30eb"},
 gnN(){return"\u30a2\u30ab\u30a6\u30f3\u30c8\u3082\u7b2c\u4e09\u8005\u306e\u30af\u30e9\u30a6\u30c9\u3082\u3042\u308a\u307e\u305b\u3093\u3002\u30c7\u30fc\u30bf\u306f\u52d5\u304b\u3057\u3066\u3044\u308b\u5834\u6240\u306b\u3042\u308a\u307e\u3059\u3002"},
-gvh(){return"\u30b5\u30fc\u30d0\u30fc\u306b\u4fdd\u5b58\u3057\u307e\u3057\u305f"},
+gvh(){return"Saved on this phone"},
 gl8(){return"\u30b5\u30fc\u30d0\u30fc\u306b\u63a5\u7d9a\u3067\u304d\u307e\u305b\u3093"},
 gWR(){return"\u3053\u306e\u30d6\u30e9\u30a6\u30b6\u30fc\u306b\u4fdd\u5b58\u3057\u307e\u3057\u305f"},
 gWS(){return"\u3042\u306a\u305f\u306e\u30b5\u30fc\u30d0\u30fc"},
@@ -175421,7 +175421,7 @@ gWz(){return"\u4eca\u3059\u3050\u540c\u671f"},
 gWv(){return"\u30b9\u30de\u30db\u3067 \u8a2d\u5b9a \u203a Wear OS \u30a6\u30a9\u30c3\u30c1 \u3092\u30aa\u30f3\u306b\u3057\u3066\u3001\u4e21\u65b9\u3067 GymRookie \u3092\u958b\u3044\u3066\u304f\u3060\u3055\u3044\u3002"},
 gnB(){return"\u30eb\u30fc\u30c6\u30a3\u30f3\u306e\u4e26\u3079\u66ff\u3048"},
 gTz(){return"\u30c9\u30e9\u30c3\u30b0\u3057\u3066\u8868\u793a\u9806\u3092\u5909\u3048\u307e\u3059\u3002"},
-gWO(){return"\u3053\u306e\u30b5\u30fc\u30d0\u30fc\u3067\u306f\u30b9\u30de\u30db\u3068\u306e\u540c\u671f\u304c\u30aa\u30d5\u3067\u3059"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"\u4f53"},
 gUx(){return"\u305f\u3093\u3071\u304f\u8cea"},
 gUI(){return"1 \u65e5\u306e\u305f\u3093\u3071\u304f\u8cea"},
@@ -175437,7 +175437,7 @@ gvf(){return"1 \u65e5\u306e\u30c8\u30ec\u30fc\u30cb\u30f3\u30b0"},
 gWp(){return"\u4f53\u91cd 1 kg \u3042\u305f\u308a\u7d04 35 ml\u3001\u3055\u3089\u306b\u30c8\u30ec\u30fc\u30cb\u30f3\u30b0 1 \u5206\u3054\u3068\u306b\u5c11\u3057\u591a\u3081\u306b\u3002\u6691\u3044\u65e5\u306f\u3082\u3063\u3068\u98f2\u307f\u307e\u3057\u3087\u3046\u3002"},
 gWG(){return"\u5171\u6709\u30d5\u30a9\u30eb\u30c0\u30fc"},
 gWH(){return"\u30b5\u30fc\u30d0\u30fc\u306e\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb\u6642\u306b\u6c7a\u307e\u308a\u307e\u3059\u3002\u5909\u66f4\u3059\u308b\u306b\u306f\u3001\u30b5\u30fc\u30d0\u30fc\u306e .env \u30d5\u30a1\u30a4\u30eb\u3067 GYMMANE_SYNC \u3092\u8a2d\u5b9a\u3057\u3066\u518d\u8d77\u52d5\u3057\u3066\u304f\u3060\u3055\u3044\u3002"},
-gWP(){return"\u30aa\u30f3\u306b\u3059\u308b\u306b\u306f\u3001\u30b5\u30fc\u30d0\u30fc\u306e .env \u30d5\u30a1\u30a4\u30eb\u304b\u3089 GYMMANE_SYNC=off \u3092\u6d88\u3057\u3066\u518d\u8d77\u52d5\u3057\u3066\u304f\u3060\u3055\u3044\u3002"},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){var s=null
 return A.d(a,s,this.a,s,s,""+a+" \u53f0\u306e\u30b9\u30de\u30db\u304c\u540c\u671f\u6e08\u307f",s,"\u307e\u3060\u540c\u671f\u3057\u305f\u30b9\u30de\u30db\u306f\u3042\u308a\u307e\u305b\u3093")},
 vg(a){return"\u30d5\u30a9\u30eb\u30c0\u30fc\u3092\u8aad\u307f\u8fbc\u3081\u307e\u305b\u3093\u3067\u3057\u305f\uff1a"+a},
@@ -178391,7 +178391,7 @@ gWV(){return"\ud734\ub300\ud3f0\uc758 \ubcc0\uacbd \uc0ac\ud56d\uc774 \ub4e4\uc5
 gvi(){return"\ubaa8\ub4e0 \uac8c \ub0b4 \uc11c\ubc84\uc5d0 \ub0a8\uc544\uc694. \uacc4\uc815\ub3c4, \ud074\ub77c\uc6b0\ub4dc\ub3c4, \uacb0\uc81c\ub3c4 \uc5c6\uc5b4\uc694."},
 gnM(){return"\ub0b4 \uc11c\ubc84, \ub0b4 \uaddc\uce59"},
 gnN(){return"\uacc4\uc815\ub3c4 \uc81c3\uc790 \ud074\ub77c\uc6b0\ub4dc\ub3c4 \uc5c6\uc5b4\uc694. \ub370\uc774\ud130\ub294 \uc9c1\uc811 \ub3cc\ub9ac\ub294 \uacf3\uc5d0 \uc788\uc5b4\uc694."},
-gvh(){return"\ub0b4 \uc11c\ubc84\uc5d0 \uc800\uc7a5\ub428"},
+gvh(){return"Saved on this phone"},
 gl8(){return"\uc11c\ubc84\uc5d0 \uc5f0\uacb0\ud560 \uc218 \uc5c6\uc5b4\uc694"},
 gWR(){return"\uc774 \ube0c\ub77c\uc6b0\uc800\uc5d0 \uc800\uc7a5\ub428"},
 gWS(){return"\ub0b4 \uc11c\ubc84"},
@@ -178414,7 +178414,7 @@ gWz(){return"\uc9c0\uae08 \ub3d9\uae30\ud654"},
 gWv(){return"\ud734\ub300\ud3f0\uc5d0\uc11c \uc124\uc815 \u203a Wear OS \uc6cc\uce58\ub97c \ucf1c\uace0 \ub450 \uae30\uae30\uc5d0\uc11c GymRookie\uc744 \uc5ec\uc138\uc694."},
 gnB(){return"\ub8e8\ud2f4 \uc21c\uc11c \ubc14\uafb8\uae30"},
 gTz(){return"\ub04c\uc5b4\uc11c \ud45c\uc2dc \uc21c\uc11c\ub97c \ubc14\uafb8\uc138\uc694."},
-gWO(){return"\uc774 \uc11c\ubc84\uc5d0\uc11c\ub294 \ud734\ub300\ud3f0 \ub3d9\uae30\ud654\uac00 \uaebc\uc838 \uc788\uc5b4\uc694"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"\uc2e0\uccb4"},
 gUx(){return"\ub2e8\ubc31\uc9c8"},
 gUI(){return"\ud558\ub8e8 \ub2e8\ubc31\uc9c8"},
@@ -178430,7 +178430,7 @@ gvf(){return"\ud558\ub8e8 \uc6b4\ub3d9 \uc2dc\uac04"},
 gWp(){return"\uccb4\uc911 1 kg\ub2f9 \uc57d 35 ml, \uc5ec\uae30\uc5d0 \uc6b4\ub3d9 1\ubd84\ub9c8\ub2e4 \uc870\uae08\uc529 \ub354. \ub354\uc6b4 \ub0a0\uc5d4 \ub354 \ub9c8\uc2dc\uc138\uc694."},
 gWG(){return"\uacf5\uc720 \ud3f4\ub354"},
 gWH(){return"\uc11c\ubc84\ub97c \uc124\uce58\ud560 \ub54c \uc815\ud574\uc838\uc694. \ubc14\uafb8\ub824\uba74 \uc11c\ubc84\uc758 .env \ud30c\uc77c\uc5d0 GYMMANE_SYNC\ub97c \uc9c0\uc815\ud558\uace0 \ub2e4\uc2dc \uc2dc\uc791\ud558\uc138\uc694."},
-gWP(){return"\ucf1c\ub824\uba74 \uc11c\ubc84\uc758 .env \ud30c\uc77c\uc5d0\uc11c GYMMANE_SYNC=off\ub97c \uc9c0\uc6b0\uace0 \ub2e4\uc2dc \uc2dc\uc791\ud558\uc138\uc694."},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){var s=null
 return A.d(a,s,this.a,s,s,"\ud734\ub300\ud3f0 "+a+"\ub300 \ub3d9\uae30\ud654\ub428",s,"\uc544\uc9c1 \ub3d9\uae30\ud654\ud55c \ud734\ub300\ud3f0\uc774 \uc5c6\uc5b4\uc694")},
 vg(a){return"\ud3f4\ub354\ub97c \uc77d\uc9c0 \ubabb\ud588\uc5b4\uc694: "+a},
@@ -181382,7 +181382,7 @@ gWV(){return u.Nx},
 gvi(){return"Alles blijft op je eigen server. Geen account, geen cloud, niets te betalen."},
 gnM(){return"Jouw server, jouw regels"},
 gnN(){return"Geen accounts en geen cloud van derden. Je gegevens staan waar jij het draait."},
-gvh(){return"Opgeslagen op je server"},
+gvh(){return"Saved on this phone"},
 gl8(){return"Je server is niet bereikbaar"},
 gWR(){return"Opgeslagen in deze browser"},
 gWS(){return"Jouw server"},
@@ -181405,7 +181405,7 @@ gWz(){return"Nu synchroniseren"},
 gWv(){return"Zet op je telefoon Instellingen \u203a Wear OS-horloge aan en open GymRookie op allebei."},
 gnB(){return"Routines ordenen"},
 gTz(){return"Sleep om de volgorde te veranderen."},
-gWO(){return"Synchronisatie met de telefoon staat uit op deze server"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"Lichaam"},
 gUx(){return"Eiwit"},
 gUI(){return"Eiwit per dag"},
@@ -181421,7 +181421,7 @@ gvf(){return"Training per dag"},
 gWp(){return"Ongeveer 35 ml per kilo lichaamsgewicht, plus wat extra voor elke minuut training. Drink meer op warme dagen."},
 gWG(){return"Gedeelde map"},
 gWH(){return"Wordt gekozen bij het installeren van de server. Om hem te wijzigen, zet je GYMMANE_SYNC in het .env-bestand van de server en herstart je hem."},
-gWP(){return"Om het aan te zetten, haal je GYMMANE_SYNC=off uit het .env-bestand van de server en herstart je hem."},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){return A.d(a,null,this.a,null,"1 telefoon gesynchroniseerd",""+a+" telefoons gesynchroniseerd",null,"Nog geen telefoon gesynchroniseerd")},
 vg(a){return"Kon de map niet lezen: "+a},
 gEp(){return"Dupliceren"},
@@ -184370,7 +184370,7 @@ gWV(){return"Zmiany z telefonu ju\u017c s\u0105"},
 gvi(){return"Wszystko zostaje na twoim w\u0142asnym serwerze. Bez konta, bez chmury, nic do zap\u0142acenia."},
 gnM(){return"Tw\xf3j serwer, twoje zasady"},
 gnN(){return"Bez kont i bez cudzej chmury. Twoje dane s\u0105 tam, gdzie to uruchomisz."},
-gvh(){return"Zapisano na twoim serwerze"},
+gvh(){return"Saved on this phone"},
 gl8(){return"Brak po\u0142\u0105czenia z twoim serwerem"},
 gWR(){return"Zapisano w tej przegl\u0105darce"},
 gWS(){return"Tw\xf3j serwer"},
@@ -184393,7 +184393,7 @@ gWz(){return"Synchronizuj teraz"},
 gWv(){return"Na telefonie w\u0142\u0105cz Ustawienia \u203a Zegarek Wear OS i otw\xf3rz GymRookie na obu."},
 gnB(){return"Zmie\u0144 kolejno\u015b\u0107 plan\xf3w"},
 gTz(){return"Przeci\u0105gnij, aby zmieni\u0107 kolejno\u015b\u0107."},
-gWO(){return"Synchronizacja z telefonem jest wy\u0142\u0105czona na tym serwerze"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"Cia\u0142o"},
 gUx(){return"Bia\u0142ko"},
 gUI(){return"Bia\u0142ko dziennie"},
@@ -184409,7 +184409,7 @@ gvf(){return"Trening dziennie"},
 gWp(){return"Oko\u0142o 35 ml na kilogram masy cia\u0142a, plus troch\u0119 za ka\u017cd\u0105 minut\u0119 treningu. W upalne dni pij wi\u0119cej."},
 gWG(){return"Wsp\xf3lny folder"},
 gWH(){return"Wybierany przy instalacji serwera. Aby go zmieni\u0107, ustaw GYMMANE_SYNC w pliku .env serwera i uruchom go ponownie."},
-gWP(){return"Aby j\u0105 w\u0142\u0105czy\u0107, usu\u0144 GYMMANE_SYNC=off z pliku .env serwera i uruchom go ponownie."},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){var s="Zsynchronizowano "+a
 return A.d(a,s+" telefony",this.a,s+" telefon\xf3w","Zsynchronizowano 1 telefon",s+" telefonu",null,"\u017baden telefon jeszcze si\u0119 nie zsynchronizowa\u0142")},
 vg(a){return"Nie uda\u0142o si\u0119 odczyta\u0107 folderu: "+a},
@@ -187365,7 +187365,7 @@ gWV(){return"As mudan\xe7as do seu celular chegaram"},
 gvi(){return"Tudo fica no seu pr\xf3prio servidor. Sem conta, sem nuvem, nada para pagar."},
 gnM(){return"Seu servidor, suas regras"},
 gnN(){return"Sem contas e sem nuvem de terceiros. Seus dados ficam onde voc\xea roda."},
-gvh(){return"Salvo no seu servidor"},
+gvh(){return"Saved on this phone"},
 gl8(){return"N\xe3o foi poss\xedvel conectar ao seu servidor"},
 gWR(){return"Salvo neste navegador"},
 gWS(){return"Seu servidor"},
@@ -187388,7 +187388,7 @@ gWz(){return"Sincronizar agora"},
 gWv(){return"No celular, ative Configura\xe7\xf5es \u203a Rel\xf3gio Wear OS e abra o GymRookie nos dois."},
 gnB(){return"Reordenar rotinas"},
 gTz(){return"Arraste para mudar a ordem em que aparecem."},
-gWO(){return"A sincroniza\xe7\xe3o com o celular est\xe1 desligada neste servidor"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"Corpo"},
 gUx(){return"Prote\xedna"},
 gUI(){return"Prote\xedna por dia"},
@@ -187404,7 +187404,7 @@ gvf(){return"Treino por dia"},
 gWp(){return"Cerca de 35 ml por quilo de peso corporal, mais um pouco para cada minuto de treino. Beba mais em dias quentes."},
 gWG(){return"Pasta compartilhada"},
 gWH(){return"Escolhida ao instalar o servidor. Para mudar, defina GYMMANE_SYNC no arquivo .env do servidor e reinicie."},
-gWP(){return"Para ativar, remova GYMMANE_SYNC=off do arquivo .env do servidor e reinicie."},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){return A.d(a,null,this.a,null,"1 celular sincronizado",""+a+" celulares sincronizados",null,"Nenhum celular sincronizou ainda")},
 vg(a){return"N\xe3o foi poss\xedvel ler a pasta: "+a},
 gEp(){return"Duplicar"},
@@ -190360,7 +190360,7 @@ gWV(){return"\u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f \u0441 \u044
 gvi(){return"\u0412\u0441\u0451 \u043e\u0441\u0442\u0430\u0451\u0442\u0441\u044f \u043d\u0430 \u0442\u0432\u043e\u0451\u043c \u0441\u043e\u0431\u0441\u0442\u0432\u0435\u043d\u043d\u043e\u043c \u0441\u0435\u0440\u0432\u0435\u0440\u0435. \u0411\u0435\u0437 \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0430, \u0431\u0435\u0437 \u043e\u0431\u043b\u0430\u043a\u0430, \u0431\u0435\u0437 \u043e\u043f\u043b\u0430\u0442\u044b."},
 gnM(){return"\u0422\u0432\u043e\u0439 \u0441\u0435\u0440\u0432\u0435\u0440, \u0442\u0432\u043e\u0438 \u043f\u0440\u0430\u0432\u0438\u043b\u0430"},
 gnN(){return"\u0411\u0435\u0437 \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u043e\u0432 \u0438 \u0447\u0443\u0436\u043e\u0433\u043e \u043e\u0431\u043b\u0430\u043a\u0430. \u0422\u0432\u043e\u0438 \u0434\u0430\u043d\u043d\u044b\u0435 \u0436\u0438\u0432\u0443\u0442 \u0442\u0430\u043c, \u0433\u0434\u0435 \u0442\u044b \u044d\u0442\u043e \u0437\u0430\u043f\u0443\u0441\u043a\u0430\u0435\u0448\u044c."},
-gvh(){return"\u0421\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u043e \u043d\u0430 \u0442\u0432\u043e\u0451\u043c \u0441\u0435\u0440\u0432\u0435\u0440\u0435"},
+gvh(){return"Saved on this phone"},
 gl8(){return"\u041d\u0435\u0442 \u0441\u0432\u044f\u0437\u0438 \u0441 \u0442\u0432\u043e\u0438\u043c \u0441\u0435\u0440\u0432\u0435\u0440\u043e\u043c"},
 gWR(){return"\u0421\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u043e \u0432 \u044d\u0442\u043e\u043c \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435"},
 gWS(){return"\u0422\u0432\u043e\u0439 \u0441\u0435\u0440\u0432\u0435\u0440"},
@@ -190383,7 +190383,7 @@ gWz(){return"\u0421\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0438\u0440\
 gWv(){return"\u041d\u0430 \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0435 \u0432\u043a\u043b\u044e\u0447\u0438 \u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 \u203a \u0427\u0430\u0441\u044b Wear OS \u0438 \u043e\u0442\u043a\u0440\u043e\u0439 GymRookie \u043d\u0430 \u043e\u0431\u043e\u0438\u0445."},
 gnB(){return"\u0418\u0437\u043c\u0435\u043d\u0438\u0442\u044c \u043f\u043e\u0440\u044f\u0434\u043e\u043a \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c"},
 gTz(){return"\u041f\u0435\u0440\u0435\u0442\u0430\u0441\u043a\u0438\u0432\u0430\u0439, \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u043c\u0435\u043d\u044f\u0442\u044c \u043f\u043e\u0440\u044f\u0434\u043e\u043a."},
-gWO(){return"\u0421\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0430\u0446\u0438\u044f \u0441 \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u043e\u043c \u043d\u0430 \u044d\u0442\u043e\u043c \u0441\u0435\u0440\u0432\u0435\u0440\u0435 \u0432\u044b\u043a\u043b\u044e\u0447\u0435\u043d\u0430"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"\u0422\u0435\u043b\u043e"},
 gUx(){return"\u0411\u0435\u043b\u043e\u043a"},
 gUI(){return"\u0411\u0435\u043b\u043e\u043a \u0432 \u0434\u0435\u043d\u044c"},
@@ -190399,7 +190399,7 @@ gvf(){return"\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 \u0432
 gWp(){return"\u041e\u043a\u043e\u043b\u043e 35 \u043c\u043b \u043d\u0430 \u043a\u0438\u043b\u043e\u0433\u0440\u0430\u043c\u043c \u0432\u0435\u0441\u0430 \u0442\u0435\u043b\u0430, \u043f\u043b\u044e\u0441 \u043d\u0435\u043c\u043d\u043e\u0433\u043e \u0437\u0430 \u043a\u0430\u0436\u0434\u0443\u044e \u043c\u0438\u043d\u0443\u0442\u0443 \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0438. \u0412 \u0436\u0430\u0440\u0443 \u043f\u0435\u0439 \u0431\u043e\u043b\u044c\u0448\u0435."},
 gWG(){return"\u041e\u0431\u0449\u0430\u044f \u043f\u0430\u043f\u043a\u0430"},
 gWH(){return"\u0412\u044b\u0431\u0438\u0440\u0430\u0435\u0442\u0441\u044f \u043f\u0440\u0438 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0435 \u0441\u0435\u0440\u0432\u0435\u0440\u0430. \u0427\u0442\u043e\u0431\u044b \u0438\u0437\u043c\u0435\u043d\u0438\u0442\u044c, \u0437\u0430\u0434\u0430\u0439 GYMMANE_SYNC \u0432 \u0444\u0430\u0439\u043b\u0435 .env \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u0438 \u043f\u0435\u0440\u0435\u0437\u0430\u043f\u0443\u0441\u0442\u0438 \u0435\u0433\u043e."},
-gWP(){return"\u0427\u0442\u043e\u0431\u044b \u0432\u043a\u043b\u044e\u0447\u0438\u0442\u044c, \u0443\u0431\u0435\u0440\u0438 GYMMANE_SYNC=off \u0438\u0437 \u0444\u0430\u0439\u043b\u0430 .env \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u0438 \u043f\u0435\u0440\u0435\u0437\u0430\u043f\u0443\u0441\u0442\u0438 \u0435\u0433\u043e."},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){var s=""+a,r="\u0421\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0438\u0440\u043e\u0432\u0430\u043d\u043e "+s,q=r+" \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0430"
 return A.d(a,q,this.a,r+" \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u043e\u0432","\u0421\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0438\u0440\u043e\u0432\u0430\u043d "+s+" \u0442\u0435\u043b\u0435\u0444\u043e\u043d",q,null,"\u041d\u0438 \u043e\u0434\u0438\u043d \u0442\u0435\u043b\u0435\u0444\u043e\u043d \u0435\u0449\u0451 \u043d\u0435 \u0441\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0438\u0440\u043e\u0432\u0430\u043b\u0441\u044f")},
 vg(a){return"\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043f\u0440\u043e\u0447\u0438\u0442\u0430\u0442\u044c \u043f\u0430\u043f\u043a\u0443: "+a},
@@ -193352,7 +193352,7 @@ gWV(){return"Telefonundaki de\u011fi\u015fiklikler geldi"},
 gvi(){return"Her \u015fey kendi sunucunda kal\u0131r. Hesap yok, bulut yok, \xf6denecek bir \u015fey yok."},
 gnM(){return"Senin sunucun, senin kurallar\u0131n"},
 gnN(){return"Hesap yok, \xfc\xe7\xfcnc\xfc taraf bulut yok. Verilerin onu nerede \xe7al\u0131\u015ft\u0131r\u0131rsan orada ya\u015far."},
-gvh(){return"Sunucuna kaydedildi"},
+gvh(){return"Saved on this phone"},
 gl8(){return"Sunucuna ula\u015f\u0131lam\u0131yor"},
 gWR(){return"Bu taray\u0131c\u0131ya kaydedildi"},
 gWS(){return"Sunucun"},
@@ -193375,7 +193375,7 @@ gWz(){return"\u015eimdi e\u015fitle"},
 gWv(){return"Telefonda Ayarlar \u203a Wear OS saat se\xe7ene\u011fini a\xe7 ve GymRookie'i ikisinde de a\xe7."},
 gnB(){return"Programlar\u0131 s\u0131rala"},
 gTz(){return"S\u0131ras\u0131n\u0131 de\u011fi\u015ftirmek i\xe7in s\xfcr\xfckle."},
-gWO(){return"Bu sunucuda telefon e\u015fitlemesi kapal\u0131"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"V\xfccut"},
 gUx(){return"Protein"},
 gUI(){return"G\xfcnl\xfck protein"},
@@ -193391,7 +193391,7 @@ gvf(){return"G\xfcnl\xfck antrenman"},
 gWp(){return"V\xfccut a\u011f\u0131rl\u0131\u011f\u0131n\u0131n kilosu ba\u015f\u0131na yakla\u015f\u0131k 35 ml, art\u0131 antrenman\u0131n her dakikas\u0131 i\xe7in biraz daha. S\u0131cak g\xfcnlerde daha fazla i\xe7."},
 gWG(){return"Payla\u015f\u0131lan klas\xf6r"},
 gWH(){return"Sunucuyu kurarken se\xe7ilir. De\u011fi\u015ftirmek i\xe7in sunucunun .env dosyas\u0131nda GYMMANE_SYNC de\u011ferini ayarla ve yeniden ba\u015flat."},
-gWP(){return"A\xe7mak i\xe7in sunucunun .env dosyas\u0131ndan GYMMANE_SYNC=off sat\u0131r\u0131n\u0131 kald\u0131r ve yeniden ba\u015flat."},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){return A.d(a,null,this.a,null,"1 telefon e\u015fitlendi",""+a+" telefon e\u015fitlendi",null,"Hen\xfcz hi\xe7bir telefon e\u015fitlenmedi")},
 vg(a){return"Klas\xf6r okunamad\u0131: "+a},
 gEp(){return"\xc7o\u011falt"},
@@ -196341,7 +196341,7 @@ gWV(){return"\u0417\u043c\u0456\u043d\u0438 \u0437 \u0442\u0435\u043b\u0435\u044
 gvi(){return"\u0423\u0441\u0435 \u0437\u0430\u043b\u0438\u0448\u0430\u0454\u0442\u044c\u0441\u044f \u043d\u0430 \u0442\u0432\u043e\u0454\u043c\u0443 \u0432\u043b\u0430\u0441\u043d\u043e\u043c\u0443 \u0441\u0435\u0440\u0432\u0435\u0440\u0456. \u0411\u0435\u0437 \u0430\u043a\u0430\u0443\u043d\u0442\u0430, \u0431\u0435\u0437 \u0445\u043c\u0430\u0440\u0438, \u0431\u0435\u0437 \u043e\u043f\u043b\u0430\u0442\u0438."},
 gnM(){return"\u0422\u0432\u0456\u0439 \u0441\u0435\u0440\u0432\u0435\u0440, \u0442\u0432\u043e\u0457 \u043f\u0440\u0430\u0432\u0438\u043b\u0430"},
 gnN(){return"\u0411\u0435\u0437 \u0430\u043a\u0430\u0443\u043d\u0442\u0456\u0432 \u0456 \u0431\u0435\u0437 \u0447\u0443\u0436\u043e\u0457 \u0445\u043c\u0430\u0440\u0438. \u0422\u0432\u043e\u0457 \u0434\u0430\u043d\u0456 \u0436\u0438\u0432\u0443\u0442\u044c \u0442\u0430\u043c, \u0434\u0435 \u0442\u0438 \u0446\u0435 \u0437\u0430\u043f\u0443\u0441\u043a\u0430\u0454\u0448."},
-gvh(){return"\u0417\u0431\u0435\u0440\u0435\u0436\u0435\u043d\u043e \u043d\u0430 \u0442\u0432\u043e\u0454\u043c\u0443 \u0441\u0435\u0440\u0432\u0435\u0440\u0456"},
+gvh(){return"Saved on this phone"},
 gl8(){return"\u041d\u0435\u043c\u0430\u0454 \u0437\u0432'\u044f\u0437\u043a\u0443 \u0437 \u0442\u0432\u043e\u0457\u043c \u0441\u0435\u0440\u0432\u0435\u0440\u043e\u043c"},
 gWR(){return"\u0417\u0431\u0435\u0440\u0435\u0436\u0435\u043d\u043e \u0432 \u0446\u044c\u043e\u043c\u0443 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0456"},
 gWS(){return"\u0422\u0432\u0456\u0439 \u0441\u0435\u0440\u0432\u0435\u0440"},
@@ -196364,7 +196364,7 @@ gWz(){return"\u0421\u0438\u043d\u0445\u0440\u043e\u043d\u0456\u0437\u0443\u0432\
 gWv(){return"\u041d\u0430 \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0456 \u0443\u0432\u0456\u043c\u043a\u043d\u0438 \u041d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u203a \u0413\u043e\u0434\u0438\u043d\u043d\u0438\u043a Wear OS \u0456 \u0432\u0456\u0434\u043a\u0440\u0438\u0439 GymRookie \u043d\u0430 \u043e\u0431\u043e\u0445."},
 gnB(){return"\u0417\u043c\u0456\u043d\u0438\u0442\u0438 \u043f\u043e\u0440\u044f\u0434\u043e\u043a \u043f\u0440\u043e\u0433\u0440\u0430\u043c"},
 gTz(){return"\u041f\u0435\u0440\u0435\u0442\u044f\u0433\u0443\u0439, \u0449\u043e\u0431 \u0437\u043c\u0456\u043d\u0438\u0442\u0438 \u043f\u043e\u0440\u044f\u0434\u043e\u043a."},
-gWO(){return"\u0421\u0438\u043d\u0445\u0440\u043e\u043d\u0456\u0437\u0430\u0446\u0456\u044e \u0437 \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u043e\u043c \u043d\u0430 \u0446\u044c\u043e\u043c\u0443 \u0441\u0435\u0440\u0432\u0435\u0440\u0456 \u0432\u0438\u043c\u043a\u043d\u0435\u043d\u043e"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"\u0422\u0456\u043b\u043e"},
 gUx(){return"\u0411\u0456\u043b\u043e\u043a"},
 gUI(){return"\u0411\u0456\u043b\u043e\u043a \u043d\u0430 \u0434\u0435\u043d\u044c"},
@@ -196380,7 +196380,7 @@ gvf(){return"\u0422\u0440\u0435\u043d\u0443\u0432\u0430\u043d\u043d\u044f \u043d
 gWp(){return"\u0411\u043b\u0438\u0437\u044c\u043a\u043e 35 \u043c\u043b \u043d\u0430 \u043a\u0456\u043b\u043e\u0433\u0440\u0430\u043c \u0432\u0430\u0433\u0438 \u0442\u0456\u043b\u0430, \u043f\u043b\u044e\u0441 \u0442\u0440\u043e\u0445\u0438 \u0437\u0430 \u043a\u043e\u0436\u043d\u0443 \u0445\u0432\u0438\u043b\u0438\u043d\u0443 \u0442\u0440\u0435\u043d\u0443\u0432\u0430\u043d\u043d\u044f. \u0423 \u0441\u043f\u0435\u043a\u0443 \u043f\u0438\u0439 \u0431\u0456\u043b\u044c\u0448\u0435."},
 gWG(){return"\u0421\u043f\u0456\u043b\u044c\u043d\u0430 \u043f\u0430\u043f\u043a\u0430"},
 gWH(){return"\u041e\u0431\u0438\u0440\u0430\u0454\u0442\u044c\u0441\u044f \u043f\u0456\u0434 \u0447\u0430\u0441 \u0432\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043d\u044f \u0441\u0435\u0440\u0432\u0435\u0440\u0430. \u0429\u043e\u0431 \u0437\u043c\u0456\u043d\u0438\u0442\u0438, \u0437\u0430\u0434\u0430\u0439 GYMMANE_SYNC \u0443 \u0444\u0430\u0439\u043b\u0456 .env \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u0439 \u043f\u0435\u0440\u0435\u0437\u0430\u043f\u0443\u0441\u0442\u0438 \u0439\u043e\u0433\u043e."},
-gWP(){return"\u0429\u043e\u0431 \u0443\u0432\u0456\u043c\u043a\u043d\u0443\u0442\u0438, \u043f\u0440\u0438\u0431\u0435\u0440\u0438 GYMMANE_SYNC=off \u0437 \u0444\u0430\u0439\u043b\u0443 .env \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u0439 \u043f\u0435\u0440\u0435\u0437\u0430\u043f\u0443\u0441\u0442\u0438 \u0439\u043e\u0433\u043e."},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){var s="\u0421\u0438\u043d\u0445\u0440\u043e\u043d\u0456\u0437\u043e\u0432\u0430\u043d\u043e "+a
 return A.d(a,s+" \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0438",this.a,s+" \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0456\u0432",s+" \u0442\u0435\u043b\u0435\u0444\u043e\u043d",s+" \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0443",null,"\u0416\u043e\u0434\u0435\u043d \u0442\u0435\u043b\u0435\u0444\u043e\u043d \u0449\u0435 \u043d\u0435 \u0441\u0438\u043d\u0445\u0440\u043e\u043d\u0456\u0437\u0443\u0432\u0430\u0432\u0441\u044f")},
 vg(a){return"\u041d\u0435 \u0432\u0434\u0430\u043b\u043e\u0441\u044f \u043f\u0440\u043e\u0447\u0438\u0442\u0430\u0442\u0438 \u043f\u0430\u043f\u043a\u0443: "+a},
@@ -199333,7 +199333,7 @@ gWV(){return"\u062a\u0645\u06c1\u0627\u0631\u06d2 \u0641\u0648\u0646 \u06a9\u06c
 gvi(){return"\u0633\u0628 \u06a9\u0686\u06be \u062a\u0645\u06c1\u0627\u0631\u06d2 \u0627\u067e\u0646\u06d2 \u0633\u0631\u0648\u0631 \u067e\u0631 \u0631\u06c1\u062a\u0627 \u06c1\u06d2\u06d4 \u06a9\u0648\u0626\u06cc \u0627\u06a9\u0627\u0624\u0646\u0679 \u0646\u06c1\u06cc\u06ba\u060c \u06a9\u0644\u0627\u0624\u0688 \u0646\u06c1\u06cc\u06ba\u060c \u06a9\u0686\u06be \u062f\u06cc\u0646\u0627 \u0646\u06c1\u06cc\u06ba\u06d4"},
 gnM(){return"\u062a\u0645\u06c1\u0627\u0631\u0627 \u0633\u0631\u0648\u0631\u060c \u062a\u0645\u06c1\u0627\u0631\u06d2 \u0627\u0635\u0648\u0644"},
 gnN(){return"\u06a9\u0648\u0626\u06cc \u0627\u06a9\u0627\u0624\u0646\u0679 \u0646\u06c1\u06cc\u06ba \u0627\u0648\u0631 \u06a9\u0633\u06cc \u0627\u0648\u0631 \u06a9\u0627 \u06a9\u0644\u0627\u0624\u0688 \u0646\u06c1\u06cc\u06ba\u06d4 \u062a\u0645\u06c1\u0627\u0631\u0627 \u0688\u06cc\u0679\u0627 \u0648\u06c1\u06cc\u06ba \u0631\u06c1\u062a\u0627 \u06c1\u06d2 \u062c\u06c1\u0627\u06ba \u0627\u0633\u06d2 \u0686\u0644\u0627\u06cc\u0627 \u062c\u0627\u0626\u06d2\u06d4"},
-gvh(){return"\u062a\u0645\u06c1\u0627\u0631\u06d2 \u0633\u0631\u0648\u0631 \u067e\u0631 \u0645\u062d\u0641\u0648\u0638"},
+gvh(){return"Saved on this phone"},
 gl8(){return"\u062a\u0645\u06c1\u0627\u0631\u06d2 \u0633\u0631\u0648\u0631 \u062a\u06a9 \u0631\u0633\u0627\u0626\u06cc \u0646\u06c1\u06cc\u06ba \u06c1\u0648 \u0631\u06c1\u06cc"},
 gWR(){return"\u0627\u0633 \u0628\u0631\u0627\u0624\u0632\u0631 \u0645\u06cc\u06ba \u0645\u062d\u0641\u0648\u0638"},
 gWS(){return"\u062a\u0645\u06c1\u0627\u0631\u0627 \u0633\u0631\u0648\u0631"},
@@ -199356,7 +199356,7 @@ gWz(){return"\u0627\u0628\u06be\u06cc \u06c1\u0645 \u0622\u06c1\u0646\u06af \u06
 gWv(){return"\u0641\u0648\u0646 \u067e\u0631 \u062a\u0631\u062a\u06cc\u0628\u0627\u062a \u203a Wear OS \u06af\u06be\u0691\u06cc \u0622\u0646 \u06a9\u0631\u06cc\u06ba \u0627\u0648\u0631 \u062f\u0648\u0646\u0648\u06ba \u067e\u0631 GymRookie \u06a9\u06be\u0648\u0644\u06cc\u06ba\u06d4"},
 gnB(){return"\u0631\u0648\u0679\u06cc\u0646\u0632 \u06a9\u06cc \u062a\u0631\u062a\u06cc\u0628 \u0628\u062f\u0644\u06cc\u06ba"},
 gTz(){return"\u062a\u0631\u062a\u06cc\u0628 \u0628\u062f\u0644\u0646\u06d2 \u06a9\u06d2 \u0644\u06cc\u06d2 \u06af\u06be\u0633\u06cc\u0679\u06cc\u06ba\u06d4"},
-gWO(){return"\u0627\u0633 \u0633\u0631\u0648\u0631 \u067e\u0631 \u0641\u0648\u0646 \u0633\u0646\u06a9 \u0628\u0646\u062f \u06c1\u06d2"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"\u062c\u0633\u0645"},
 gUx(){return"\u067e\u0631\u0648\u0679\u06cc\u0646"},
 gUI(){return"\u0631\u0648\u0632\u0627\u0646\u06c1 \u067e\u0631\u0648\u0679\u06cc\u0646"},
@@ -199372,7 +199372,7 @@ gvf(){return"\u0631\u0648\u0632\u0627\u0646\u06c1 \u0679\u0631\u06cc\u0646\u0646
 gWp(){return"\u062c\u0633\u0645\u0627\u0646\u06cc \u0648\u0632\u0646 \u06a9\u06d2 \u06c1\u0631 \u06a9\u0644\u0648 \u067e\u0631 \u062a\u0642\u0631\u06cc\u0628\u0627\u064b 35 \u0645\u0644\u06cc \u0644\u06cc\u0679\u0631\u060c \u0627\u0648\u0631 \u0679\u0631\u06cc\u0646\u0646\u06af \u06a9\u06d2 \u06c1\u0631 \u0645\u0646\u0679 \u06a9\u06d2 \u0644\u06cc\u06d2 \u062a\u06be\u0648\u0691\u0627 \u0627\u0636\u0627\u0641\u06cc\u06d4 \u06af\u0631\u0645 \u062f\u0646\u0648\u06ba \u0645\u06cc\u06ba \u0632\u06cc\u0627\u062f\u06c1 \u067e\u06cc\u0648\u06d4"},
 gWG(){return"\u0634\u06cc\u0626\u0631 \u0641\u0648\u0644\u0688\u0631"},
 gWH(){return"\u0633\u0631\u0648\u0631 \u0627\u0646\u0633\u0679\u0627\u0644 \u06a9\u0631\u062a\u06d2 \u0648\u0642\u062a \u0686\u0646\u0627 \u062c\u0627\u062a\u0627 \u06c1\u06d2\u06d4 \u0628\u062f\u0644\u0646\u06d2 \u06a9\u06d2 \u0644\u06cc\u06d2 \u0633\u0631\u0648\u0631 \u06a9\u06cc \u200e.env \u0641\u0627\u0626\u0644 \u0645\u06cc\u06ba GYMMANE_SYNC \u0645\u0642\u0631\u0631 \u06a9\u0631\u0648 \u0627\u0648\u0631 \u0627\u0633\u06d2 \u062f\u0648\u0628\u0627\u0631\u06c1 \u0634\u0631\u0648\u0639 \u06a9\u0631\u0648\u06d4"},
-gWP(){return"\u0622\u0646 \u06a9\u0631\u0646\u06d2 \u06a9\u06d2 \u0644\u06cc\u06d2 \u0633\u0631\u0648\u0631 \u06a9\u06cc \u200e.env \u0641\u0627\u0626\u0644 \u0633\u06d2 GYMMANE_SYNC=off \u06c1\u0679\u0627\u0624 \u0627\u0648\u0631 \u0627\u0633\u06d2 \u062f\u0648\u0628\u0627\u0631\u06c1 \u0634\u0631\u0648\u0639 \u06a9\u0631\u0648\u06d4"},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){return A.d(a,null,this.a,null,"1 \u0641\u0648\u0646 \u0633\u0646\u06a9 \u06c1\u0648\u0627",""+a+" \u0641\u0648\u0646 \u0633\u0646\u06a9 \u06c1\u0648\u0626\u06d2",null,"\u0627\u0628\u06be\u06cc \u06a9\u0648\u0626\u06cc \u0641\u0648\u0646 \u0633\u0646\u06a9 \u0646\u06c1\u06cc\u06ba \u06c1\u0648\u0627")},
 vg(a){return"\u0641\u0648\u0644\u0688\u0631 \u0646\u06c1\u06cc\u06ba \u067e\u0691\u06be\u0627 \u062c\u0627 \u0633\u06a9\u0627: "+a},
 gEp(){return"\u0688\u067e\u0644\u06cc\u06a9\u06cc\u0679 \u06a9\u0631\u06cc\u06ba"},
@@ -202331,7 +202331,7 @@ gWV(){return"\u0110\xe3 c\xf3 thay \u0111\u1ed5i t\u1eeb \u0111i\u1ec7n tho\u1ea
 gvi(){return"M\u1ecdi th\u1ee9 n\u1eb1m tr\xean m\xe1y ch\u1ee7 c\u1ee7a ri\xeang b\u1ea1n. Kh\xf4ng t\xe0i kho\u1ea3n, kh\xf4ng \u0111\xe1m m\xe2y, kh\xf4ng ph\u1ea3i tr\u1ea3 ti\u1ec1n."},
 gnM(){return"M\xe1y ch\u1ee7 c\u1ee7a b\u1ea1n, lu\u1eadt c\u1ee7a b\u1ea1n"},
 gnN(){return"Kh\xf4ng t\xe0i kho\u1ea3n, kh\xf4ng \u0111\xe1m m\xe2y b\xean th\u1ee9 ba. D\u1eef li\u1ec7u n\u1eb1m \u1edf n\u01a1i b\u1ea1n ch\u1ea1y n\xf3."},
-gvh(){return"\u0110\xe3 l\u01b0u tr\xean m\xe1y ch\u1ee7 c\u1ee7a b\u1ea1n"},
+gvh(){return"Saved on this phone"},
 gl8(){return"Kh\xf4ng k\u1ebft n\u1ed1i \u0111\u01b0\u1ee3c m\xe1y ch\u1ee7 c\u1ee7a b\u1ea1n"},
 gWR(){return"\u0110\xe3 l\u01b0u trong tr\xecnh duy\u1ec7t n\xe0y"},
 gWS(){return"M\xe1y ch\u1ee7 c\u1ee7a b\u1ea1n"},
@@ -202354,7 +202354,7 @@ gWz(){return"\u0110\u1ed3ng b\u1ed9 ngay"},
 gWv(){return"Tr\xean \u0111i\u1ec7n tho\u1ea1i, b\u1eadt C\xe0i \u0111\u1eb7t \u203a \u0110\u1ed3ng h\u1ed3 Wear OS v\xe0 m\u1edf GymRookie tr\xean c\u1ea3 hai."},
 gnB(){return"S\u1eafp x\u1ebfp gi\xe1o \xe1n"},
 gTz(){return"K\xe9o \u0111\u1ec3 \u0111\u1ed5i th\u1ee9 t\u1ef1 hi\u1ec3n th\u1ecb."},
-gWO(){return"\u0110\u1ed3ng b\u1ed9 \u0111i\u1ec7n tho\u1ea1i \u0111ang t\u1eaft tr\xean m\xe1y ch\u1ee7 n\xe0y"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"C\u01a1 th\u1ec3"},
 gUx(){return"\u0110\u1ea1m"},
 gUI(){return"\u0110\u1ea1m m\u1ed7i ng\xe0y"},
@@ -202370,7 +202370,7 @@ gvf(){return"Th\u1eddi gian t\u1eadp m\u1ed7i ng\xe0y"},
 gWp(){return"Kho\u1ea3ng 35 ml cho m\u1ed7i kg c\xe2n n\u1eb7ng, c\u1ed9ng th\xeam m\u1ed9t ch\xfat cho m\u1ed7i ph\xfat t\u1eadp. U\u1ed1ng nhi\u1ec1u h\u01a1n v\xe0o ng\xe0y n\xf3ng."},
 gWG(){return"Th\u01b0 m\u1ee5c chung"},
 gWH(){return"\u0110\u01b0\u1ee3c ch\u1ecdn khi c\xe0i m\xe1y ch\u1ee7. \u0110\u1ec3 \u0111\u1ed5i, \u0111\u1eb7t GYMMANE_SYNC trong t\u1ec7p .env c\u1ee7a m\xe1y ch\u1ee7 r\u1ed3i kh\u1edfi \u0111\u1ed9ng l\u1ea1i."},
-gWP(){return"\u0110\u1ec3 b\u1eadt, x\xf3a GYMMANE_SYNC=off kh\u1ecfi t\u1ec7p .env c\u1ee7a m\xe1y ch\u1ee7 r\u1ed3i kh\u1edfi \u0111\u1ed9ng l\u1ea1i."},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){var s=null
 return A.d(a,s,this.a,s,s,"\u0110\xe3 \u0111\u1ed3ng b\u1ed9 "+a+" \u0111i\u1ec7n tho\u1ea1i",s,"Ch\u01b0a c\xf3 \u0111i\u1ec7n tho\u1ea1i n\xe0o \u0111\u1ed3ng b\u1ed9")},
 vg(a){return"Kh\xf4ng \u0111\u1ecdc \u0111\u01b0\u1ee3c th\u01b0 m\u1ee5c: "+a},
@@ -205318,7 +205318,7 @@ gWV(){return"\u624b\u673a\u4e0a\u7684\u66f4\u6539\u5df2\u540c\u6b65"},
 gvi(){return"\u6240\u6709\u5185\u5bb9\u90fd\u7559\u5728\u4f60\u81ea\u5df1\u7684\u670d\u52a1\u5668\u4e0a\u3002\u6ca1\u6709\u8d26\u53f7\uff0c\u6ca1\u6709\u4e91\uff0c\u4e0d\u7528\u4ed8\u8d39\u3002"},
 gnM(){return"\u4f60\u7684\u670d\u52a1\u5668\uff0c\u4f60\u8bf4\u4e86\u7b97"},
 gnN(){return"\u6ca1\u6709\u8d26\u53f7\uff0c\u4e5f\u6ca1\u6709\u7b2c\u4e09\u65b9\u4e91\u3002\u4f60\u7684\u6570\u636e\u5c31\u5728\u4f60\u8fd0\u884c\u5b83\u7684\u5730\u65b9\u3002"},
-gvh(){return"\u5df2\u4fdd\u5b58\u5230\u4f60\u7684\u670d\u52a1\u5668"},
+gvh(){return"Saved on this phone"},
 gl8(){return"\u65e0\u6cd5\u8fde\u63a5\u5230\u4f60\u7684\u670d\u52a1\u5668"},
 gWR(){return"\u5df2\u4fdd\u5b58\u5728\u6b64\u6d4f\u89c8\u5668"},
 gWS(){return"\u4f60\u7684\u670d\u52a1\u5668"},
@@ -205341,7 +205341,7 @@ gWz(){return"\u7acb\u5373\u540c\u6b65"},
 gWv(){return"\u5728\u624b\u673a\u4e0a\u5f00\u542f \u8bbe\u7f6e \u203a Wear OS \u624b\u8868\uff0c\u5e76\u5728\u4e24\u8fb9\u90fd\u6253\u5f00 GymRookie\u3002"},
 gnB(){return"\u8c03\u6574\u8bad\u7ec3\u8ba1\u5212\u987a\u5e8f"},
 gTz(){return"\u62d6\u52a8\u4ee5\u66f4\u6539\u663e\u793a\u987a\u5e8f\u3002"},
-gWO(){return"\u8fd9\u53f0\u670d\u52a1\u5668\u5173\u95ed\u4e86\u624b\u673a\u540c\u6b65"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"\u8eab\u4f53"},
 gUx(){return"\u86cb\u767d\u8d28"},
 gUI(){return"\u6bcf\u65e5\u86cb\u767d\u8d28"},
@@ -205357,7 +205357,7 @@ gvf(){return"\u6bcf\u5929\u8bad\u7ec3\u65f6\u957f"},
 gWp(){return"\u6bcf\u516c\u65a4\u4f53\u91cd\u7ea6 35 ml\uff0c\u6bcf\u8bad\u7ec3\u4e00\u5206\u949f\u518d\u591a\u559d\u4e00\u70b9\u3002\u5929\u70ed\u65f6\u591a\u559d\u3002"},
 gWG(){return"\u5171\u4eab\u6587\u4ef6\u5939"},
 gWH(){return"\u5728\u5b89\u88c5\u670d\u52a1\u5668\u65f6\u9009\u5b9a\u3002\u8981\u66f4\u6539\uff0c\u8bf7\u5728\u670d\u52a1\u5668\u7684 .env \u6587\u4ef6\u4e2d\u8bbe\u7f6e GYMMANE_SYNC \u5e76\u91cd\u542f\u3002"},
-gWP(){return"\u8981\u5f00\u542f\uff0c\u8bf7\u4ece\u670d\u52a1\u5668\u7684 .env \u6587\u4ef6\u4e2d\u5220\u9664 GYMMANE_SYNC=off \u5e76\u91cd\u542f\u3002"},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){var s=null
 return A.d(a,s,this.a,s,s,"\u5df2\u540c\u6b65 "+a+" \u53f0\u624b\u673a",s,"\u8fd8\u6ca1\u6709\u624b\u673a\u540c\u6b65\u8fc7")},
 vg(a){return"\u65e0\u6cd5\u8bfb\u53d6\u6587\u4ef6\u5939\uff1a"+a},
@@ -208212,7 +208212,7 @@ gWV(){return"\u624b\u6a5f\u4e0a\u7684\u8b8a\u66f4\u5df2\u540c\u6b65"},
 gvi(){return"\u6240\u6709\u5167\u5bb9\u90fd\u7559\u5728\u4f60\u81ea\u5df1\u7684\u4f3a\u670d\u5668\u4e0a\u3002\u6c92\u6709\u5e33\u865f\uff0c\u6c92\u6709\u96f2\u7aef\uff0c\u4e0d\u7528\u4ed8\u8cbb\u3002"},
 gnM(){return"\u4f60\u7684\u4f3a\u670d\u5668\uff0c\u4f60\u8aaa\u4e86\u7b97"},
 gnN(){return"\u6c92\u6709\u5e33\u865f\uff0c\u4e5f\u6c92\u6709\u7b2c\u4e09\u65b9\u96f2\u7aef\u3002\u4f60\u7684\u8cc7\u6599\u5c31\u5728\u4f60\u57f7\u884c\u5b83\u7684\u5730\u65b9\u3002"},
-gvh(){return"\u5df2\u5132\u5b58\u5230\u4f60\u7684\u4f3a\u670d\u5668"},
+gvh(){return"Saved on this phone"},
 gl8(){return"\u7121\u6cd5\u9023\u4e0a\u4f60\u7684\u4f3a\u670d\u5668"},
 gWR(){return"\u5df2\u5132\u5b58\u5728\u9019\u500b\u700f\u89bd\u5668"},
 gWS(){return"\u4f60\u7684\u4f3a\u670d\u5668"},
@@ -208235,7 +208235,7 @@ gWz(){return"\u7acb\u5373\u540c\u6b65"},
 gWv(){return"\u5728\u624b\u6a5f\u4e0a\u958b\u555f \u8a2d\u5b9a \u203a Wear OS \u624b\u9336\uff0c\u4e26\u5728\u5169\u908a\u90fd\u958b\u555f GymRookie\u3002"},
 gnB(){return"\u8abf\u6574\u8ab2\u8868\u9806\u5e8f"},
 gTz(){return"\u62d6\u66f3\u4ee5\u8b8a\u66f4\u986f\u793a\u9806\u5e8f\u3002"},
-gWO(){return"\u9019\u53f0\u4f3a\u670d\u5668\u95dc\u9589\u4e86\u624b\u6a5f\u540c\u6b65"},
+gWO(){return"Your data is only on this phone"},
 gUk(){return"\u8eab\u9ad4"},
 gUx(){return"\u86cb\u767d\u8cea"},
 gUI(){return"\u6bcf\u65e5\u86cb\u767d\u8cea"},
@@ -208251,7 +208251,7 @@ gvf(){return"\u6bcf\u5929\u8a13\u7df4\u6642\u9593"},
 gWp(){return"\u6bcf\u516c\u65a4\u9ad4\u91cd\u7d04 35 ml\uff0c\u6bcf\u8a13\u7df4\u4e00\u5206\u9418\u518d\u591a\u559d\u4e00\u9ede\u3002\u5929\u6c23\u71b1\u6642\u591a\u559d\u3002"},
 gWG(){return"\u5171\u7528\u8cc7\u6599\u593e"},
 gWH(){return"\u5728\u5b89\u88dd\u4f3a\u670d\u5668\u6642\u9078\u5b9a\u3002\u8981\u66f4\u6539\uff0c\u8acb\u5728\u4f3a\u670d\u5668\u7684 .env \u6a94\u6848\u4e2d\u8a2d\u5b9a GYMMANE_SYNC \u4e26\u91cd\u65b0\u555f\u52d5\u3002"},
-gWP(){return"\u8981\u958b\u555f\uff0c\u8acb\u5f9e\u4f3a\u670d\u5668\u7684 .env \u6a94\u6848\u4e2d\u522a\u9664 GYMMANE_SYNC=off \u4e26\u91cd\u65b0\u555f\u52d5\u3002"},
+gWP(){return"Export a ZIP backup now and then. If you delete the app, your data goes with it."},
 WD(a){var s=null
 return A.d(a,s,this.a,s,s,"\u5df2\u540c\u6b65 "+a+" \u652f\u624b\u6a5f",s,"\u9084\u6c92\u6709\u624b\u6a5f\u540c\u6b65\u904e")},
 vg(a){return"\u7121\u6cd5\u8b80\u53d6\u8cc7\u6599\u593e\uff1a"+a},
@@ -210043,7 +210043,7 @@ aAM(){var s=0,r=A.v(t.H),q=1,p=[],o,n
 var $async$aAM=A.w(function(a,b){if(a===1){p.push(b)
 s=q}for(;;)switch(s){case 0:q=3
 s=6
-return A.m(A.rg(A.a([new A.nx("gymmane-exercises.txt",new Uint8Array(A.eB(B.cb.ct($.c().bpR()))),"text/plain")],t.kU),"GymRookie exercises",null),$async$aAM)
+return A.m(A.rg(A.a([new A.nx("gymrookie-exercises.txt",new Uint8Array(A.eB(B.cb.ct($.c().bpR()))),"text/plain")],t.kU),"GymRookie exercises",null),$async$aAM)
 case 6:q=1
 s=5
 break
@@ -226636,7 +226636,7 @@ break}i=m.giT()
 h=i.a
 i=i.b?"":"-"+A.aU(h)
 s=9
-return A.m(A.rg(A.a([new A.nx("gymmane-"+A.aQ(h)+i+"-"+m.as+".png",J.hY(B.bI.gbN(j)),"image/png")],t.kU),"GymRookie",null),$async$ao1)
+return A.m(A.rg(A.a([new A.nx("gymrookie-"+A.aQ(h)+i+"-"+m.as+".png",J.hY(B.bI.gbN(j)),"image/png")],t.kU),"GymRookie",null),$async$ao1)
 case 9:n.push(6)
 s=5
 break
@@ -233064,7 +233064,7 @@ for(;;)switch(s){case 0:p=$.c().e
 if(p.length===0){A.bY(a,$.b().gLQ(),t.K.a(A.C(a).c.h(0,A.L(t.X))).CW,null,null,B.bV,null,!0,null)
 s=1
 break}s=3
-return A.m(A.rg(A.a([new A.nx("gymmane-workouts-"+B.b.gM(new A.K(Date.now(),0,!1).fl().split("T"))+".csv",new Uint8Array(A.eB(B.cb.ct($.nP().blI(p)))),"text/csv")],t.kU),"GymRookie workouts",null),$async$aAN)
+return A.m(A.rg(A.a([new A.nx("gymrookie-workouts-"+B.b.gM(new A.K(Date.now(),0,!1).fl().split("T"))+".csv",new Uint8Array(A.eB(B.cb.ct($.nP().blI(p)))),"text/csv")],t.kU),"GymRookie workouts",null),$async$aAN)
 case 3:case 1:return A.t(q,r)}})
 return A.u($async$aAN,r)},
 aAa(a){return this.bHD(a)},
@@ -233269,7 +233269,7 @@ return A.m(A.tU(null),$async$asL)
 case 3:o=c
 if(a.e==null){s=1
 break}s=4
-return A.m(A.rg(A.a([new A.nx("gymmane-backup-"+p+".zip",o,"application/zip")],t.kU),"GymRookie backup",null),$async$asL)
+return A.m(A.rg(A.a([new A.nx("gymrookie-backup-"+p+".zip",o,"application/zip")],t.kU),"GymRookie backup",null),$async$asL)
 case 4:case 1:return A.t(q,r)}})
 return A.u($async$asL,r)},
 ajm(a){return this.bTp(a)},
@@ -234702,7 +234702,7 @@ s=5
 break}if(m.c==null){n=[1]
 s=5
 break}s=9
-return A.m(A.rg(A.a([new A.nx("gymmane-"+m.gaDF().b+".png",J.hY(B.bI.gbN(j)),"image/png")],t.kU),"GymRookie",null),$async$aoo)
+return A.m(A.rg(A.a([new A.nx("gymrookie-"+m.gaDF().b+".png",J.hY(B.bI.gbN(j)),"image/png")],t.kU),"GymRookie",null),$async$aoo)
 case 9:n.push(6)
 s=5
 break
@@ -235531,7 +235531,7 @@ $1(a){return this.bsJ(a)},
 bsJ(a){var s=0,r=A.v(t.H),q=this,p,o,n
 var $async$$1=A.w(function(b,c){if(b===1)return A.r(c,r)
 for(;;)switch(s){case 0:s=2
-return A.m(A.cdn(a,"gymmane-"+Date.now()+".mp4"),$async$$1)
+return A.m(A.cdn(a,"gymrookie-"+Date.now()+".mp4"),$async$$1)
 case 2:if(!c)throw A.F(A.bo("save"))
 A.dX()
 p=q.a
@@ -235547,7 +235547,7 @@ $1(a){return this.bsI(a)},
 bsI(a){var s=0,r=A.v(t.H),q=this,p,o,n
 var $async$$1=A.w(function(b,c){if(b===1)return A.r(c,r)
 for(;;)switch(s){case 0:s=2
-return A.m(A.aAf(a,"gymmane-"+Date.now()+".png"),$async$$1)
+return A.m(A.aAf(a,"gymrookie-"+Date.now()+".png"),$async$$1)
 case 2:if(!c)throw A.F(A.bo("save"))
 A.dX()
 p=q.a
@@ -245300,7 +245300,7 @@ o=a.a
 n=o.ga8()
 l=o.aL(A.b8(0,0,0,0,0,a.b))
 k=p.bn9(a)
-q=A.clJ(o,"gymmane-"+n,p.ckp(a),p.ckq(a),l,m,k)
+q=A.clJ(o,"gymrookie-"+n,p.ckp(a),p.ckq(a),l,m,k)
 s=1
 break
 case 1:return A.t(q,r)}})
@@ -251087,7 +251087,7 @@ r=B.d.t(b.a[4]/s*100)/100
 return r>=0.05?r:p},
 ch7(a){var s,r=this
 B.b.J(r.e,a)
-if(r.a8N$)A.aMr("gymmane-"+a.a.ga8())
+if(r.a8N$)A.aMr("gymrookie-"+a.a.ga8())
 s=a.c
 r.bct(a,new A.a8(s,new A.bet(),A.U(s).i("a8<1,i>")))
 r.dP()
@@ -251102,7 +251102,7 @@ s.A()},
 bkW(a,b){var s=this,r=a.c
 B.b.J(r,b)
 if(r.length===0){B.b.J(s.e,a)
-if(s.a8N$)A.aMr("gymmane-"+a.a.ga8())}else if(s.a8N$)s.agS(a)
+if(s.a8N$)A.aMr("gymrookie-"+a.a.ga8())}else if(s.a8N$)s.agS(a)
 s.bct(a,A.a([b.a],t.s))
 s.dP()
 s.A()},
@@ -258218,7 +258218,7 @@ s=k!=null?12:13
 break
 case 12:j=Date.now()
 s=14
-return A.m(A.aAf(J.hY(B.bI.gbN(k)),"gymmane-"+n.a.c.b+"-"+A.P(j)+".png"),$async$agc)
+return A.m(A.aAf(J.hY(B.bI.gbN(k)),"gymrookie-"+n.a.c.b+"-"+A.P(j)+".png"),$async$agc)
 case 14:i=b
 if(i)f.a=$.b().gAy()
 case 13:case 9:p=2
@@ -281292,7 +281292,7 @@ B.aj_=new A.a0(1,0.1411764705882353,0.1411764705882353,0.1411764705882353,B.y)
 B.po=new A.eF(B.ajD,B.Md,B.ai3,B.aje,B.ajE,B.ahR,B.F,B.Mf,B.MN,B.F,B.MM,B.Md,B.Mx,B.MV,B.MZ,B.MC,B.DJ,B.E2,B.MW,B.ajn,B.aj_,B.MX,B.Mk,B.Mc)
 B.azS=new A.PM(null)
 B.kv=new A.ko(0,"qr")
-B.azU=new A.j2("demo","GymRookie Fit","GYMMANE-2026-0042",B.kv,0,"")
+B.azU=new A.j2("demo","GymRookie Fit","GYMROOKIE-2026-0042",B.kv,0,"")
 B.azT=new A.xa(B.azU,!1,null)
 B.hn=new A.PP(0,"unsupported")
 B.PW=new A.PP(2,"granted")

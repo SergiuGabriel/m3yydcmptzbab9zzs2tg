@@ -21,7 +21,6 @@ edit('flutter_bootstrap.js', [
 edit('index.html', [
   ['<base href="/">', '<base href="./">'],
   ['<script src="flutter_bootstrap.js" async></script>', '<script src="boot.js"></script>'],
-  ['<div id="gm-text"></div>', '<div id="gm-text"></div>\n    <a id="gm-credit" href="license.html" style="position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));color:#6F6964;font-size:12px;font-weight:600;text-decoration:none">Based on GymMane by InlitX</a>'],
   ['Your workouts, routines, progress and nutrition on your own server.', 'Your workouts, routines, progress and nutrition on your phone.'],
 ]);
 {
@@ -41,7 +40,10 @@ edit('manifest.json', [['on your own server.', 'on your phone.']]);
 const NAME = 'GymRookie';
 const text = JSON.parse(readFileSync(join(here, 'src/text.json'), 'utf8'));
 // The author's repository and the separate Scanner app keep their real names.
-const rename = (s) => s.replace(/(?<!InlitX\/|KingMezzo\/)GymMane(?!-Scanner| Scanner|[A-Z])/g, NAME);
+const rename = (s) => s.replace(/(?<!InlitX\/|KingMezzo\/)GymMane(?!-Scanner| Scanner|[A-Z])/g, NAME).replace(/GYMMANE-2026/g, 'GYMROOKIE-2026');
+// Names of exported files. The other "gymmane-" words are markers the app looks for when it reads a file.
+const FILE = 'gymmane-(?!meal|food|person|auto)';
+const other = JSON.parse(readFileSync(join(here, 'src/text-other.json'), 'utf8'));
 // "Made with love by InlitX" becomes the credit the license asks for, in every language.
 const credit = JSON.parse(readFileSync(join(here, 'src/credit.json'), 'utf8'));
 const escaped = (s) => s.replace(/[^\x20-\x7e]/g, (c) => { const n = c.charCodeAt(0); return n < 256 ? '\\x' + n.toString(16).padStart(2, '0') : '\\u' + n.toString(16).padStart(4, '0'); });
@@ -55,7 +57,8 @@ edit('main.dart.js', text);
     s = parts.join(`${q}BASED ON GYMMANE BY${q}`);
   }
   if (n < credit.length) throw new Error(`credit: ${n} of ${credit.length}`);
-  writeFileSync(p, rename(s));
+  for (const [a, b] of Object.entries(other)) for (const v of new Set([a, escaped(a)])) for (const q of ['"', "'"]) s = s.split(q + v + q).join(JSON.stringify(b));
+  writeFileSync(p, rename(s).replace(new RegExp(`(["'\`])${FILE}`, 'g'), '$1gymrookie-'));
 }
 {
   // In the WASM file the texts are import names, so that section is written again.
@@ -88,7 +91,8 @@ edit('main.dart.js', text);
         let v = old;
         if (left.has(v)) { v = left.get(v); left.delete(old); }
         else if (credits.has(v)) { v = 'BASED ON GYMMANE BY'; credited++; }
-        else v = rename(v);
+        else if (other[v]) v = other[v];
+        else v = rename(v).replace(new RegExp(`^${FILE}`), 'gymrookie-');
         if (v !== old) { name = Buffer.from(v); named++; }
       }
       parts.push(enc(mod.length), mod, enc(name.length), name, w.subarray(from, q));
@@ -106,6 +110,7 @@ for (const f of ['index.html', 'manifest.json']) {
   const p = join(out, f);
   writeFileSync(p, readFileSync(p, 'utf8').replace(/GymMane(?!Loader| by InlitX)/g, NAME));
 }
+cpSync(join(here, 'src/img'), join(out, 'assets/assets/img'), { recursive: true });
 for (const f of ['boot.js', 'license.html', 'qr.svg']) cpSync(join(here, 'src', f), join(out, f));
 cpSync(join(here, 'LICENSE'), join(out, 'LICENSE.txt'));
 const files = {};

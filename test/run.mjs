@@ -29,9 +29,9 @@ for (const [name, ua] of [['android', ANDROID], ['iphone', IPHONE]]) {
   await page.goto(URL_); await page.waitForSelector('#gm-install'); await page.waitForTimeout(500); await page.screenshot({ path: `/tmp/t-${name}-install.png` }); say('install page', true);
   await page.tap('#gm-later'); await page.waitForTimeout(500); await ready(page); await page.tap('#gm-bar-top button'); await page.waitForSelector('#gm-install'); await page.tap('#gm-later'); say('install button in the app', !(await page.$('#gm-install')));
   const cfg = await page.evaluate(() => [gmConfig.renderer, crossOriginIsolated, devicePixelRatio]);
-  say('engine', name === 'android' ? cfg[0] === 'skwasm' && cfg[1] : cfg[0] === 'canvaskit' && cfg[2] === 2, JSON.stringify(cfg)); await page.screenshot({ path: `/tmp/t-${name}-1.png` });
-  let s = await state(page); say('light effects', name === 'iphone' ? s?.blur === false && s.festiveOff === true && s.calm === true : !s, JSON.stringify(s)?.slice(0, 60));
-  await tap(page, 360, 88, 5000); await tap(page, 196, 762, 3000); await page.screenshot({ path: `/tmp/t-${name}-home.png` }); s = await state(page); say('set up and saved', s?.onboarded === true, `blur ${s.blur} festiveOff ${s.festiveOff}`);
+  say('engine', name === 'android' ? cfg[0] === 'skwasm' && cfg[1] && cfg[2] === 2 : cfg[0] === 'canvaskit' && cfg[2] === 2, JSON.stringify(cfg)); await page.screenshot({ path: `/tmp/t-${name}-1.png` });
+  let s = await state(page); say('light effects', s?.blur === false && s.festiveOff === true && s.calm === true && s.profile.name === 'Rookie', JSON.stringify(s)?.slice(0, 90));
+  await tap(page, 360, 88, 5000); await tap(page, 196, 762, 3000); await page.screenshot({ path: `/tmp/t-${name}-home.png` }); s = await state(page); say('set up and saved', s?.onboarded === true && s.profile.name === 'Rookie', `blur ${s.blur} festiveOff ${s.festiveOff}`);
   let n; for (let i = 0; i < 40; i++) { await page.waitForTimeout(1000); const c = await cached(page); if (c.length === n && i > 14) break; n = c.length; }
   const c = await cached(page); say('offline files', !c.some((u) => (name === 'android' ? /main\.dart\.js|canvaskit\.wasm/ : /main\.dart\.wasm|skwasm/).test(u)) && c.length > 1530, `${c.length} files, ${await page.evaluate(async () => ((await navigator.storage.estimate()).usage / 1e6).toFixed(0))} MB`);
   // new version, while the app is open
@@ -42,6 +42,7 @@ for (const [name, ua] of [['android', ANDROID], ['iphone', IPHONE]]) {
   bump = '{"v":3}'; await page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); while (!r.waiting) await new Promise((k) => setTimeout(k, 100)); });
   up = false; await page.evaluate(() => { window.__old = 1; }); await page.reload().catch(() => {}); await page.waitForTimeout(1500); await ready(page);
   say('update on reopening, offline', (await page.evaluate(async () => (await fetch('version.json')).text())) === '{"v":3}' && (await state(page)).onboarded);
+  up = true; await page.goto(URL_ + '?test'); await ready(page); await page.waitForTimeout(2500); await page.screenshot({ path: `/tmp/t-${name}-test.png` });
   await ctx.close();
 }
 if (process.argv[2]) {

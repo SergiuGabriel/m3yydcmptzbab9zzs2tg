@@ -59,7 +59,7 @@ function writeState(text, baseRev) {
   });
 }
 
-// Once per phone: start without falling snow, blur and sliding screens, which Safari can't draw smoothly.
+// Once per phone: start without falling snow, blur and sliding screens, which phones struggle to draw in a browser.
 // All stay in the app's settings, and a choice made there is never touched again.
 function light() {
   return tx('kv', 'readwrite', (s) => {
@@ -72,6 +72,19 @@ function light() {
         s.put({ rev: now.rev + 1, text: JSON.stringify(v), savedAt: new Date().toISOString() }, 'state');
         s.put(2, 'light');
       };
+    };
+  });
+}
+
+// The app fills an empty profile with its author's name. Use a neutral one until the person types theirs.
+function named() {
+  return tx('kv', 'readwrite', (s) => {
+    s.get('state').onsuccess = (e) => {
+      const now = e.target.result ?? { rev: 0, text: '{}' };
+      const v = JSON.parse(now.text), p = v.profile ?? {};
+      if ((p.name && p.name !== 'InlitX') || p.handle) return;
+      v.profile = { ...p, name: 'Rookie' };
+      s.put({ rev: now.rev + 1, text: JSON.stringify(v), savedAt: new Date().toISOString() }, 'state');
     };
   });
 }
@@ -196,7 +209,7 @@ self.addEventListener('activate', (e) => e.waitUntil((async () => {
 })()));
 self.addEventListener('message', (e) => {
   if (e.data === 'skip') return self.skipWaiting();
-  if (e.data === 'light') return e.waitUntil(light().finally(() => e.ports[0]?.postMessage(true)));
+  if (e.data === 'light' || e.data === 'name') return e.waitUntil((e.data === 'light' ? light().then(named) : named()).finally(() => e.ports[0]?.postMessage(true)));
   if (e.data !== 'fill') return;
   e.waitUntil(fill().then((ok) => e.ports[0]?.postMessage(ok)));
 });
