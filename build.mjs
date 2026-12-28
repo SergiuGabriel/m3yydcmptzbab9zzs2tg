@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
-const VERSION = 11;
+const VERSION = 12;
 const here = import.meta.dirname, web = process.argv[2], out = join(here, 'site');
 const drop = /(\.symbols|flutter_service_worker\.js|flutter\.js|canvaskit\/wimp.*|canvaskit\/chromium\/.*|canvaskit\/chromium)$/;
 mkdirSync(out, { recursive: true });
