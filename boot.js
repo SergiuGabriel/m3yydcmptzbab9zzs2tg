@@ -86,9 +86,10 @@
     if (leaving || !reg || !reg.waiting) return;
     leaving = true;
     sw.addEventListener('controllerchange', function () { location.reload(); });
+    if (sw.controller) sw.controller.postMessage('stop');
     reg.waiting.postMessage('skip');
     // If the switch never comes, carry on with the version at hand.
-    setTimeout(function () { leaving = false; if (!started) go(); }, 6000);
+    setTimeout(function () { leaving = false; if (started) location.reload(); else go(); }, 6000);
   }
   function training(done) {
     fetch('api/state').then(function (r) { return r.status === 200 ? r.json() : {}; })
@@ -103,7 +104,7 @@
       d.textContent = T.fresh;
       b.className = 'gm-btn';
       b.textContent = T.update;
-      b.onclick = apply;
+      b.onclick = function () { b.textContent = '…'; apply(); };
       d.appendChild(b);
       document.body.appendChild(d);
     });
