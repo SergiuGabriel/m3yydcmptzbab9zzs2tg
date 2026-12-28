@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
 
 /// While the page around it scrolls, [child] is moved as one finished picture instead of being
 /// drawn again on every frame. The picture is made ahead of time, once the page is at rest, and
@@ -97,8 +98,7 @@ class RenderScrollStill extends RenderProxyBox {
   List<(ContainerLayer, Layer?, Layer?, Offset?)> _parts = const [];
   Timer? _timer;
   bool _shown = false;
-  bool _make = false;
-  bool _changed = false;
+  int _tries = 0;
   DateTime _made = DateTime(0);
   Duration _wait = _rest;
 
@@ -108,10 +108,12 @@ class RenderScrollStill extends RenderProxyBox {
 
   bool get _busy => _scrolling?.value ?? false;
 
+  // Reached whenever something in the child looks different, also while it is out of sight.
   @override
   void markNeedsPaint() {
-    _changed = true;
+    _drop();
     super.markNeedsPaint();
+    if (attached && !_busy) _plan();
   }
 
   // The child is as it was, only the way it is drawn differs.
@@ -135,8 +137,7 @@ class RenderScrollStill extends RenderProxyBox {
 
   bool get _outdated => _parts.any((part) {
         final (layer, first, last, offset) = part;
-        return !layer.attached ||
-            layer.firstChild != first ||
+        return layer.firstChild != first ||
             layer.lastChild != last ||
             (layer is OffsetLayer && layer.offset != offset);
       });
@@ -148,17 +149,17 @@ class RenderScrollStill extends RenderProxyBox {
     return MatrixUtils.transformRect(getTransformTo(view), _area).overlaps(seen);
   }
 
-  void _plan() {
+  void _plan([Duration? after]) {
     _timer?.cancel();
     if (!_active) return;
-    final now = DateTime.now();
-    final earliest = now.add(_wait);
-    final at = _nextTurn.isAfter(earliest) ? _nextTurn : earliest;
-    if (_wait == _rest) _nextTurn = at.add(const Duration(milliseconds: 90));
-    _timer = Timer(at.difference(now), () {
-      if (!attached || !_active || _busy || _picture != null) return;
-      _make = true;
-      _redraw();
+    _timer = Timer(after ?? _wait, () {
+      final now = DateTime.now();
+      if (now.isBefore(_nextTurn)) return _plan(_nextTurn.difference(now));
+      _nextTurn = now.add(const Duration(milliseconds: 90));
+      // Right after a frame everything has its place, so blocks further down can be made ready too.
+      SchedulerBinding.instance
+        ..addPostFrameCallback((_) => _take())
+        ..ensureVisualUpdate();
     });
   }
 
@@ -181,6 +182,7 @@ class RenderScrollStill extends RenderProxyBox {
   void attach(PipelineOwner owner) {
     super.attach(owner);
     _scrolling?.addListener(_moved);
+    _plan();
   }
 
   @override
@@ -201,6 +203,12 @@ class RenderScrollStill extends RenderProxyBox {
   Rect get _area => (Offset.zero & size).inflate(_margin);
 
   void _take() {
+    if (!attached || !_active || _busy || _picture != null || !hasSize || size.isEmpty) return;
+    if (_tries < 6 && _loading) {
+      _tries++;
+      return _plan();
+    }
+    _tries = 0;
     final layer = OffsetLayer();
     final context = PaintingContext(layer, _area);
     super.paint(context, Offset.zero);
@@ -209,8 +217,23 @@ class RenderScrollStill extends RenderProxyBox {
     if (layer.supportsRasterization()) {
       _picture = layer.toImageSync(_area, pixelRatio: _pixelRatio);
       _made = DateTime.now();
+      _note();
     }
     layer.dispose();
+    // The picture borrowed layers of the child. Painting again puts them back on screen.
+    _redraw();
+  }
+
+  bool get _loading {
+    var found = false;
+    void visit(RenderObject object) {
+      if (found) return;
+      if (object is RenderImage && object.image == null) found = true;
+      object.visitChildren(visit);
+    }
+
+    visitChildren(visit);
+    return found;
   }
 
   void _note() {
@@ -230,16 +253,8 @@ class RenderScrollStill extends RenderProxyBox {
 
   @override
   void paint(PaintingContext context, Offset offset) {
-    final changed = _changed, make = _make;
-    _changed = _make = false;
-    if (size.isEmpty) return;
-    if (changed) _drop();
-    var fresh = false;
-    if (make && _picture == null) {
-      _take();
-      fresh = _picture != null;
-    }
     final picture = _picture;
+    if (size.isEmpty) return;
     if (picture != null && _shown) {
       paintImage(
         canvas: context.canvas,
@@ -250,9 +265,6 @@ class RenderScrollStill extends RenderProxyBox {
       );
       return;
     }
-    _shown = false;
     super.paint(context, offset);
-    if (fresh) _note();
-    if (picture == null) _plan();
   }
 }
