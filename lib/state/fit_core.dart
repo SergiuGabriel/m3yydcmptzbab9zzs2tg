@@ -274,6 +274,9 @@ abstract class FitCore extends ChangeNotifier {
 
   List<LoggedSession> _sessionsOnDay(DateTime day) => _sessionDays[_dayKey(day)] ?? const [];
 
+  /// Goes up whenever saved data changes.
+  int get dataRev => _dataRev;
+
   void _persist() {
     _dataRev++;
     if (_loading) return;

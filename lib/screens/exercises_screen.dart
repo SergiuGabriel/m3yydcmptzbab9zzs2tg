@@ -27,6 +27,13 @@ import '../widgets/local_image.dart';
 
 class ExercisesScreen extends StatefulWidget {
   const ExercisesScreen({super.key});
+
+  /// Opens the page on its muscle groups, whatever list was left open last time.
+  static void open() {
+    _ExercisesScreenState._all = false;
+    fit.clearExFilters();
+    fit.goExercises();
+  }
   @override
   State<ExercisesScreen> createState() => _ExercisesScreenState();
 }
@@ -64,6 +71,14 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
     _shown = view;
   }
 
+  // The page stays alive in the background, where the search can be cleared without it.
+  void _syncSearch() {
+    if (_c.text == fit.exSearch) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _c.text != fit.exSearch && !_searchFocus.hasFocus) _c.text = fit.exSearch;
+    });
+  }
+
   void _track() {
     if (_scroll.hasClients) _deep.value = _scroll.offset > 900;
   }
@@ -80,6 +95,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
+    _syncSearch();
     final list = fit.exercisesFiltered;
     final groups = !_all && !_narrowed;
     final view = groups ? 'groups' : 'list-${fit.exMuscleFilter ?? fit.exZoneFilter ?? ''}';
@@ -92,7 +108,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
 
     return Stack(children: [
               if (groups)
-                Positioned.fill(child: _groups(context, gc, contentTop))
+                Positioned.fill(child: _groups(context, gc, list, contentTop))
               else if (DesktopScope.of(context) && list.isNotEmpty)
                 Positioned.fill(child: _grid(gc, list, contentTop))
               else
@@ -188,27 +204,45 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
     fit.clearExFilters();
   }
 
-  bool get _narrowed => fit.exSearch.trim().isNotEmpty || _activeFilters > 0 || fit.exFavouritesOnly;
+  // The gym in use is not a choice made on this page: the groups are shown for it like for any other.
+  bool get _narrowed =>
+      fit.exSearch.trim().isNotEmpty ||
+      _activeFilters > (fit.activePlaceId.isEmpty ? 0 : 1) ||
+      fit.exFavouritesOnly;
 
-  void _pickGroup(String muscle) {
+  // The group a list belongs to, when it is more than one muscle.
+  static String? get _openZone {
+    if (fit.exZoneFilter != null) return fit.exZoneFilter;
+    final muscle = fit.exMuscleFilter;
+    if (muscle == null) return null;
+    for (final z in _groupList) {
+      if (kBodyZones[z] case final muscles? when muscles.length > 1 && muscles.contains(muscle)) return z;
+    }
+    return null;
+  }
+
+  void _pickGroup(String group) {
     HapticFeedback.selectionClick();
+    kBodyZones.containsKey(group) ? fit.setZoneFilter(group) : _pickMuscle(group);
+  }
+
+  void _pickMuscle(String muscle) {
     if (fit.exMuscleFilter != muscle) fit.setMuscleFilter(muscle);
   }
 
-  /// One card per main muscle. Tapping it leaves only that muscle's exercises.
-  Widget _groups(BuildContext context, GymColors gc, double top) {
-    final by = <String, List<Exercise>>{};
-    for (final ex in fit.allExercises) {
-      if (!fit.isArchived(ex.id)) (by[ex.primary] ??= []).add(ex);
-    }
-    final order = [
-      for (final m in _groupOrder)
-        if (by[m] != null) m,
-      for (final m in by.keys)
-        if (!_groupOrder.contains(m)) m,
-    ];
+  static List<String> _musclesOf(String group) => kBodyZones[group] ?? [group];
+
+  static String _groupName(String group) =>
+      kBodyZones.containsKey(group) ? t.muscleGroupName(group) : muscleLabel(group);
+
+  /// One card per part of the body. Tapping it leaves only the exercises whose main muscle is there.
+  Widget _groups(BuildContext context, GymColors gc, List<Exercise> list, double top) {
+    final by = {
+      for (final g in _groupList) g: [for (final ex in list) if (_musclesOf(g).contains(ex.primary)) ex],
+    }..removeWhere((_, exercises) => exercises.isEmpty);
+    final names = by.keys.toList();
     return LayoutBuilder(builder: (context, box) {
-      final n = ((box.maxWidth - 40 + 10) / (190 + 10)).floor().clamp(2, 6);
+      final n = ((box.maxWidth - 40 + 10) / (190 + 10)).floor().clamp(2, 5);
       return GridView.builder(
         key: const PageStorageKey('exercise-groups'),
         controller: _scroll,
@@ -219,36 +253,30 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
           crossAxisSpacing: 10,
           mainAxisExtent: 104 + MediaQuery.textScalerOf(context).scale(24),
         ),
-        itemCount: order.length + 1,
-        itemBuilder: (context, i) => i == order.length
-            ? _groupCard(gc, titleCase(t.allExercisesShort), fit.allExercises.length, null, () {
-                setState(() => _all = true);
-              })
-            : _groupCard(gc, muscleLabel(order[i]), by[order[i]]!.length, _faceOf(order[i], by[order[i]]!),
-                () => _pickGroup(order[i])),
+        itemCount: names.length + 1,
+        itemBuilder: (context, i) => i == names.length
+            ? _groupCard(gc, titleCase(t.allExercisesShort), list.length, null, () => setState(() => _all = true))
+            : _groupCard(gc, _groupName(names[i]), by[names[i]]!.length, _faceOf(names[i], by[names[i]]!),
+                () => _pickGroup(names[i])),
       );
     });
   }
 
-  static const _groupOrder = [
-    'chest', 'back', 'shoulders', 'biceps', 'triceps', 'forearm', 'abdomen', 'obliques',
-    'quads', 'hamstrings', 'glutes', 'calves', 'trapezius', 'lowerback',
-  ];
+  // Zones of the body, except the arms, which are looked for muscle by muscle.
+  static const _groupList = ['Chest', 'Back', 'Shoulders', 'biceps', 'triceps', 'forearm', 'Core', 'Legs'];
 
   static const _faces = {
-    'chest': 'Barbell Bench Press',
-    'back': 'Pull-up',
-    'shoulders': 'Dumbbell Lateral Raise',
+    'Chest': 'Barbell Bench Press',
+    'Back': 'Pull-up',
+    'Shoulders': 'Dumbbell Lateral Raise',
     'biceps': 'Barbell Curl',
     'triceps': 'Cable Pushdown',
-    'abdomen': 'Crunch Floor',
-    'quads': 'Barbell Full Squat',
-    'hamstrings': 'Barbell Romanian Deadlift',
-    'glutes': 'Hip Thrust',
+    'Core': 'Crunch Floor',
+    'Legs': 'Barbell Full Squat',
   };
 
-  static Exercise _faceOf(String muscle, List<Exercise> list) {
-    final want = _faces[muscle];
+  static Exercise _faceOf(String group, List<Exercise> list) {
+    final want = _faces[group];
     return list.where((e) => e.name == want).firstOrNull ??
         list.where((e) => e.art.isNotEmpty).firstOrNull ??
         list.first;
@@ -341,7 +369,11 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                       Transform.scale(
                         scale: 1 - 0.2 * p,
                         alignment: Alignment.topLeft,
-                        child: ScreenTitle(fit.exMuscleFilter == null ? t.exercises : muscleLabel(fit.exMuscleFilter!)),
+                        child: ScreenTitle(fit.exMuscleFilter != null
+                            ? muscleLabel(fit.exMuscleFilter!)
+                            : fit.exZoneFilter != null
+                                ? t.muscleGroupName(fit.exZoneFilter!)
+                                : t.exercises),
                       ),
                       Opacity(
                         opacity: (1 - p * 2).clamp(0.0, 1.0),
@@ -492,6 +524,14 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
           ),
           const SizedBox(width: 8),
         ],
+        if (_openZone case final zone? when _musclesOf(zone).length > 1) ...[
+          pill(titleCase(t.allExercisesShort), fit.exZoneFilter != null, () => fit.setZoneFilter(zone)),
+          const SizedBox(width: 8),
+          for (final m in _musclesOf(zone)) ...[
+            pill(muscleLabel(m), fit.exMuscleFilter == m, () => _pickMuscle(m)),
+            const SizedBox(width: 8),
+          ],
+        ] else ...[
         pill(
           fit.exZoneFilter != null
               ? t.muscleGroupName(fit.exZoneFilter!)
@@ -502,6 +542,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
           () => showBodyZones(context),
         ),
         const SizedBox(width: 8),
+        ],
         pill(_hiddenFilters > 0 ? '${t.filters} · $_hiddenFilters' : t.filters, false,
             () => showExerciseFilters(context, onClear: _c.clear)),
         for (final (label, off) in active) ...[

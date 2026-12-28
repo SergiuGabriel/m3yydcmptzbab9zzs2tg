@@ -48,6 +48,8 @@ class HomeScreen extends StatelessWidget {
       bottom: false,
       child: ListView(
         key: const PageStorageKey('home'),
+        // Few blocks but heavy ones: all of them stay built, so none has to be made during a swipe.
+        cacheExtent: MediaQuery.disableAnimationsOf(context) ? 6000 : null,
         clipBehavior: Clip.none,
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 116),
         children: riseAll([

@@ -61,6 +61,7 @@ import '../widgets/medal.dart' show prepareMedalSpin;
 import '../widgets/dialogs.dart';
 import '../widgets/rest_glow.dart';
 import '../widgets/steps_card.dart';
+import '../services/loader.dart';
 import '../widgets/glass.dart';
 import '../widgets/health_cards.dart';
 import '../widgets/liquid_notch.dart';
@@ -137,6 +138,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     HealthSteps.listen(_showStepsInfo);
     fit.refreshSteps();
     fit.refreshHealth();
+    if (kIsWeb) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _warmUp());
+      _startBuildAhead();
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       _resumeRecovery();
       final text = await IncomingShare.take();
@@ -269,6 +274,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   }
 
   bool _onScroll(ScrollNotification n) {
+    _lastScroll = DateTime.now();
     if (n.depth != 0 || n.metrics.axis != Axis.vertical) return false;
     final y = n.metrics.pixels;
     final next = y > 44 ? true : (y < 16 ? false : _collapsed);
@@ -280,6 +286,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   }
 
   void _fitChanged() {
+    // Moving to another page changes nothing on the pages that stay behind.
+    if (fit.route == _lastRoute) _notices++;
     if (_snap.allowSnapshotting) _changedUnder = true;
     _syncSnap();
     if (_blurred != null) {
@@ -370,6 +378,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
 
   @override
   void dispose() {
+    _buildAhead?.cancel();
     sheetRecede.removeListener(_syncBlurSnap);
     _blurAgain?.cancel();
     _snapLater?.cancel();
@@ -648,11 +657,127 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         danger: true,
       );
 
+  // With calm motion the four main pages stay built once visited, so going back and forth between
+  // them only shows and hides them. Each is built again only if something changed meanwhile.
+  static const _tabs = ['home', 'progress', 'exercises', 'settings'];
+  final _kept = <String, Widget>{};
+  final _keptRev = <String, int>{};
+  final _keptKeys = {for (final t in _tabs) t: GlobalKey()};
+  final _keptCollapsed = <String, bool>{};
+  String? _shownTab;
+  int _notices = 0;
+  String? _warming;
+
+  int get _stamp => Object.hash(fit.dataRev, _notices);
+
+  Widget _keptScreens() {
+    final route = _warming ?? fit.route;
+    final tab = _tabs.contains(route);
+    if (tab && (_kept[route] == null || route == _shownTab || _keptRev[route] != _stamp)) {
+      _kept[route] = _DesktopPage(route: route, child: _screen(route));
+      _keptRev[route] = _stamp;
+    }
+    _shownTab = tab ? route : null;
+    return Stack(children: [
+      for (final t in _tabs)
+        if (_kept[t] case final page?)
+          Positioned.fill(
+            key: ValueKey('tab-$t'),
+            child: Offstage(
+              offstage: t != route,
+              child: TickerMode(
+                enabled: t == route,
+                child: RepaintBoundary(child: KeyedSubtree(key: _keptKeys[t], child: page)),
+              ),
+            ),
+          ),
+      if (!tab)
+        Positioned.fill(
+          key: ValueKey('page-$route'),
+          child: _DesktopPage(route: route, child: _screen(route)),
+        ),
+    ]);
+  }
+
+  // Behind the loading screen, every main page is built and scrolled through once. The graphics
+  // work that a phone does the first time it meets something then never lands in the middle of a swipe.
+  Future<void> _warmUp() async {
+    final frame = WidgetsBinding.instance;
+    if (!MediaQuery.disableAnimationsOf(context) || !fit.onboarded || !_tabs.contains(fit.route)) {
+      await frame.endOfFrame;
+      return appReady();
+    }
+    final clock = Stopwatch()..start();
+    const enough = Duration(milliseconds: 3200);
+    try {
+      for (final route in [...{fit.route, 'exercises', 'settings', 'progress'}, 'exercise-detail', fit.route]) {
+        if (!mounted || clock.elapsed > enough) break;
+        setState(() => _warming = route);
+        await frame.endOfFrame;
+        final list = _scrollerOf(_keptKeys[route]?.currentContext);
+        if (list == null || !list.hasContentDimensions) continue;
+        final start = list.pixels;
+        for (var y = list.viewportDimension * 0.7; clock.elapsed < enough; y += list.viewportDimension * 0.7) {
+          list.jumpTo(y.clamp(0, list.maxScrollExtent));
+          await frame.endOfFrame;
+          if (!mounted || y >= list.maxScrollExtent || y > 4000) break;
+        }
+        if (mounted) list.jumpTo(start);
+        await frame.endOfFrame;
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _warming = null);
+        _collapsed = false;
+        _collapse.value = 0;
+        await frame.endOfFrame;
+      }
+      appReady();
+    }
+  }
+
+  // Someone who has just finished the set-up skips the warm-up, so the other pages are built one
+  // by one while Home is at rest.
+  Timer? _buildAhead;
+  DateTime _lastScroll = DateTime(0);
+
+  void _startBuildAhead() => _buildAhead = Timer.periodic(const Duration(milliseconds: 700), (timer) {
+        if (!mounted || _warming != null || !fit.onboarded || !_tabs.contains(fit.route)) return;
+        if (!MediaQuery.disableAnimationsOf(context)) return;
+        if (DateTime.now().difference(_lastScroll).inMilliseconds < 900) return;
+        final next = _tabs.where((t) => _kept[t] == null).firstOrNull;
+        if (next == null) return timer.cancel();
+        setState(() {
+          _kept[next] = _DesktopPage(route: next, child: _screen(next));
+          _keptRev[next] = _stamp;
+        });
+      });
+
+  static ScrollPosition? _scrollerOf(BuildContext? context) {
+    ScrollPosition? found;
+    void look(Element e) {
+      if (found != null) return;
+      if (e is StatefulElement && e.state is ScrollableState) {
+        final s = e.state as ScrollableState;
+        if (s.position.axis == Axis.vertical) {
+          found = s.position;
+          return;
+        }
+      }
+      e.visitChildren(look);
+    }
+
+    context?.visitChildElements(look);
+    return found;
+  }
+
   Widget _animatedScreen() {
     final route = fit.route;
+    final calm = MediaQuery.disableAnimationsOf(context);
     if (route != _lastRoute) {
-      _collapsed = false;
-      _collapse.value = 0;
+      if (_tabs.contains(_lastRoute)) _keptCollapsed[_lastRoute] = _collapsed;
+      _collapsed = calm && (_keptCollapsed[route] ?? false);
+      _collapse.value = _collapsed ? 1 : 0;
       final from = _NavBarState._routes.indexOf(_lastRoute);
       final to = _NavBarState._routes.indexOf(route);
       _sideways = from >= 0 && to >= 0;
@@ -660,6 +785,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       _lastRoute = route;
       _lastDepth = fit.routeDepth;
     }
+    if (calm) return _keptScreens();
+    _kept.clear();
     final sideways = _sideways;
     final dir = _forward ? 1.0 : -1.0;
 
@@ -697,7 +824,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
           if (currentChild != null) Positioned.fill(key: currentChild.key, child: currentChild),
         ],
       ),
-      child: KeyedSubtree(key: ValueKey(fit.route), child: _DesktopPage(route: fit.route, child: _screen())),
+      child: KeyedSubtree(key: ValueKey(fit.route), child: _DesktopPage(route: fit.route, child: _screen(fit.route))),
     );
   }
 
@@ -719,8 +846,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         _ => null,
       };
 
-  Widget _screen() {
-    switch (fit.route) {
+  Widget _screen(String route) {
+    switch (route) {
       case 'progress':
         return ProgressScreen();
       case 'train':
@@ -779,8 +906,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return NoteEditScreen(key: ValueKey(fit.editingNoteId ?? 'new'));
       case 'home':
       default:
-        if (fit.route.startsWith('preferences/')) {
-          return SettingsScreen(key: ValueKey(fit.route), section: fit.route.substring(12));
+        if (route.startsWith('preferences/')) {
+          return SettingsScreen(key: ValueKey(route), section: route.substring(12));
         }
         return HomeScreen();
     }
@@ -1002,7 +1129,7 @@ class _NavBarState extends State<_NavBar> {
         _ => 3 * _iw + 4 * _gap + _fabW,
       };
 
-  void _go(int i) => [fit.goHome, fit.goProgress, fit.goExercises, fit.goSettings][i]();
+  void _go(int i) => [fit.goHome, fit.goProgress, ExercisesScreen.open, fit.goSettings][i]();
 
   int _nearest(double x) {
     var best = 0;
@@ -1110,7 +1237,7 @@ class _NavBarState extends State<_NavBar> {
                           fit.goProgress),
                       _fab(context),
                       _item(context, 2, PhosphorIconsRegular.barbell, PhosphorIconsFill.barbell, t.exercises,
-                          fit.goExercises),
+                          ExercisesScreen.open),
                       _item(context, 3, PhosphorIconsRegular.userCircle, PhosphorIconsFill.userCircle, t.profile.toUpperCase(),
                           fit.goSettings),
                     ],
