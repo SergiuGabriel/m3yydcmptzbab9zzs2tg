@@ -102,7 +102,7 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 80));
     }
-    showCreateExerciseSheet(tester.element(find.byKey(const PageStorageKey('exercises'))));
+    showCreateExerciseSheet(tester.element(find.byKey(const PageStorageKey('exercise-groups'))));
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 80));
     }

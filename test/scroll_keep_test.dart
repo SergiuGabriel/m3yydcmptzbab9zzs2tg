@@ -15,17 +15,18 @@ void main() {
     fit.onboarded = true;
     fit.pendingAwards.clear();
     fit.goExercises();
+    fit.setMuscleFilter('chest');
     await tester.pumpWidget(const GymManeApp());
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 80));
     }
 
-    final list = find.byKey(const PageStorageKey('exercises'));
+    final list = find.byKey(const PageStorageKey('exercises-list-chest'));
     double offset() => tester
-        .state<ScrollableState>(find.descendant(of: find.byKey(const PageStorageKey('exercises')), matching: find.byType(Scrollable)))
+        .state<ScrollableState>(find.descendant(of: find.byKey(const PageStorageKey('exercises-list-chest')), matching: find.byType(Scrollable)))
         .position
         .pixels;
-    await tester.drag(list, const Offset(0, -2500));
+    await tester.drag(list, const Offset(0, -2000));
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 80));
     }

@@ -1053,10 +1053,11 @@ class _NavBarState extends State<_NavBar> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(h / 2),
                     boxShadow: [
-                      BoxShadow(
-                          color: fit.dark ? const Color(0x66000000) : const Color(0x2E5A4632),
-                          blurRadius: 28,
-                          offset: const Offset(0, 10)),
+                      if (blurEffects)
+                        BoxShadow(
+                            color: fit.dark ? const Color(0x66000000) : const Color(0x2E5A4632),
+                            blurRadius: 28,
+                            offset: const Offset(0, 10)),
                     ],
                   ),
                   child: GlassSurface(
@@ -1190,7 +1191,8 @@ class _NavBarState extends State<_NavBar> {
           ),
           shape: BoxShape.circle,
           boxShadow: [
-            BoxShadow(color: gc.accent.withValues(alpha: 0.45), blurRadius: 18, offset: const Offset(0, 6)),
+            if (blurEffects)
+              BoxShadow(color: gc.accent.withValues(alpha: 0.45), blurRadius: 18, offset: const Offset(0, 6)),
           ],
         ),
         child: Icon(PhosphorIconsFill.play, size: 21, color: gc.bg),

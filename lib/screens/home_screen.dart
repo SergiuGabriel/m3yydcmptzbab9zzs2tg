@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'history_screen.dart';
-import '../widgets/scroll_still.dart';
 import '../widgets/body_map.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
@@ -55,7 +54,7 @@ class HomeScreen extends StatelessWidget {
             _topBar(gc),
             const SizedBox(height: 20),
             if (fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true) ...[
-              ScrollAway(radius: 26, child: ScrollStill(child: _cap(_hero(context, gc), 9, radius: 26, from: 0.5, depth: 0.9))),
+              ScrollAway(radius: 26, child: _cap(_hero(context, gc), 9, radius: 26, from: 0.5, depth: 0.9)),
               const SizedBox(height: 14),
             ],
             if (fit.photoDue) ...[
@@ -212,7 +211,7 @@ class HomeScreen extends StatelessWidget {
       ],
       'week': [
             if (fit.showWeekStats) ...[
-              _section(gc, t.thisWeek, null, ScrollStill(child: _weekStats(context, gc))),
+              _section(gc, t.thisWeek, null, _weekStats(context, gc)),
             ],
       ],
       'routines': [
@@ -240,7 +239,7 @@ class HomeScreen extends StatelessWidget {
             ],
       ],
       'activity': [
-            _section(gc, t.activityLabel, fit.goProgress, ScrollStill(child: SoftCard(
+            _section(gc, t.activityLabel, fit.goProgress, SoftCard(
               radius: 22,
               borderColor: Colors.transparent,
               padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
@@ -257,7 +256,7 @@ class HomeScreen extends StatelessWidget {
                       labels: fit.heatmapLabels,
                       onTapDay: (i) => showDaySheet(context, fit.heatmapWeekDate(i)),
                     ),
-            ))),
+            )),
       ],
       'recommended': [
             if (fit.showRecommended && recommended.isNotEmpty) ...[
@@ -344,7 +343,7 @@ class HomeScreen extends StatelessWidget {
     };
   }
 
-  Widget _away(Widget child, {double dim = 0.45}) => ScrollAway(radius: 22, dim: dim, child: ScrollStill(child: child));
+  Widget _away(Widget child, {double dim = 0.45}) => ScrollAway(radius: 22, dim: dim, child: child);
 
   Widget _section(GymColors gc, String title, VoidCallback? onMore, Widget child) => _away(
         Column(

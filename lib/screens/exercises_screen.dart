@@ -39,7 +39,8 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
   final ValueNotifier<bool> _deep = ValueNotifier(false);
   final _searchFocus = FocusNode();
 
-  bool _all = false;
+  // Kept while an exercise is open, so coming back lands on the same list.
+  static bool _all = false;
 
   static const _span = 110.0;
   static const _btn = 40.0;
@@ -340,7 +341,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                       Transform.scale(
                         scale: 1 - 0.2 * p,
                         alignment: Alignment.topLeft,
-                        child: ScreenTitle(t.exercises),
+                        child: ScreenTitle(fit.exMuscleFilter == null ? t.exercises : muscleLabel(fit.exMuscleFilter!)),
                       ),
                       Opacity(
                         opacity: (1 - p * 2).clamp(0.0, 1.0),
@@ -477,7 +478,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
             button: true,
             label: t.back,
             child: Pill(
-              label: '‹  ${t.exercises}',
+              label: '‹  ${titleCase(t.exercises)}',
               bg: gc.bgRaised2,
               fg: gc.text,
               onTap: () {

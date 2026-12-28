@@ -24,7 +24,7 @@ void main() {
       fit.setSecondary(ex.id, [...before, 'shoulders']);
       expect(fit.exerciseById(ex.id)!.secondary, containsAll([...before, 'shoulders']));
       fit.setMuscleFilter('shoulders');
-      expect(fit.exercisesFiltered.map((e) => e.id), contains(ex.id));
+      expect(fit.exercisesFiltered.map((e) => e.id), isNot(contains(ex.id)));
       fit.setMuscleFilter('shoulders');
       fit.persistNow();
       fit.loadFromStore();
@@ -32,6 +32,20 @@ void main() {
       fit.resetSecondary(ex.id);
       expect(fit.exerciseById(ex.id)!.secondary, before);
       expect(fit.hasSecondaryOverride(ex.id), isFalse);
+    });
+
+    test('a muscle group lists only the exercises whose main muscle it is', () {
+      for (final m in ['triceps', 'chest', 'back']) {
+        fit.clearExFilters();
+        fit.setMuscleFilter(m);
+        expect(fit.exercisesFiltered, isNotEmpty);
+        expect(fit.exercisesFiltered.every((e) => e.primary == m), isTrue);
+      }
+      fit.clearExFilters();
+      fit.setExSearch('piept');
+      expect(fit.exercisesFiltered.any((e) => e.primary == 'chest'), isTrue);
+      expect(fit.exercisesFiltered.every((e) => e.primary == 'chest'), isTrue);
+      fit.clearExFilters();
     });
 
     test('volver a lo de siempre no deja nada guardado y el primario no cuenta', () {
