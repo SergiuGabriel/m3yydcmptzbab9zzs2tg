@@ -1,9 +1,9 @@
 [
  ["Saved on your server", "Saved on this phone"],
- ["Can't reach your server", "Couldn't save, trying again"],
+ ["Can't reach your server", "Not saved, retrying"],
  ["Everything stays on your own server. No account, no cloud, nothing to pay.", "Everything stays on your phone. No account, no cloud, nothing to pay."],
  ["Your server, your rules", "Your phone, your rules"],
  ["No accounts and no third-party cloud. Your data lives where you run it.", "No accounts and no cloud. Your data lives on this phone."],
  ["Phone sync is off on this server", "Your data is only on this phone"],
- ["To turn it on, remove GYMMANE_SYNC=off from the server's .env file and restart it.", "Export a ZIP backup now and then, and keep it somewhere safe. If you delete the app, its data goes too."]
+ ["To turn it on, remove GYMMANE_SYNC=off from the server's .env file and restart it.", "Export a ZIP backup now and then. If you delete the app, your data goes with it."]
 ]

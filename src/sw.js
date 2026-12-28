@@ -3,6 +3,10 @@
 const FILES = __FILES__;
 const CACHE = 'gymmane-files';
 const BASE = new URL('./', self.location).href;
+// Chrome draws with WASM off the main thread; Safari needs the JavaScript build.
+const WASM = new URL(self.location).searchParams.get('e') === 'wasm';
+const OTHER = WASM ? /^(main\.dart\.js|canvaskit\/canvaskit\..*)$/ : /^(main\.dart\.(wasm|mjs)|canvaskit\/skwasm\..*)$/;
+const MINE = Object.keys(FILES).filter((p) => !OTHER.test(p));
 const keyOf = (p) => `${BASE}${p}?h=${FILES[p]}`;
 
 let dbp;
@@ -51,6 +55,22 @@ function writeState(text, baseRev) {
       const rev = now.rev + 1;
       s.put({ rev, text, savedAt: new Date().toISOString() }, 'state');
       set({ rev });
+    };
+  });
+}
+
+// Once per phone: start without falling snow and blur, which Safari can't draw smoothly.
+// Both stay in the app's settings, and a choice made there is never touched again.
+function light() {
+  return tx('kv', 'readwrite', (s) => {
+    s.get('light').onsuccess = (d) => {
+      if (d.target.result) return;
+      s.get('state').onsuccess = (e) => {
+        const now = e.target.result ?? { rev: 0, text: '{}' };
+        const v = { ...JSON.parse(now.text), blur: false, festiveOff: true };
+        s.put({ rev: now.rev + 1, text: JSON.stringify(v), savedAt: new Date().toISOString() }, 'state');
+        s.put(true, 'light');
+      };
     };
   });
 }
@@ -123,6 +143,16 @@ async function api(req, route) {
   }
 }
 
+// These two headers let Chrome draw in a separate thread. GitHub Pages can't send them.
+function dressed(res) {
+  if (!res.ok) return res;
+  const h = new Headers(res.headers);
+  h.set('cross-origin-opener-policy', 'same-origin');
+  h.set('cross-origin-embedder-policy', 'require-corp');
+  h.set('cross-origin-resource-policy', 'same-origin');
+  return new Response(res.body, { status: res.status, headers: h });
+}
+
 async function file(path) {
   const cache = await caches.open(CACHE);
   const hit = await cache.match(keyOf(path));
@@ -140,9 +170,9 @@ function fill() {
   filling ??= (async () => {
     const cache = await caches.open(CACHE);
     const have = new Set((await cache.keys()).map((r) => r.url));
-    const todo = Object.keys(FILES).filter((p) => !have.has(new URL(keyOf(p)).href));
+    const todo = MINE.filter((p) => !have.has(new URL(keyOf(p)).href));
     let failed = 0;
-    await Promise.all(Array.from({ length: 6 }, async () => {
+    await Promise.all(Array.from({ length: 3 }, async () => {
       for (let p; (p = todo.shift());) {
         try { if (!(await file(p)).ok) failed++; } catch { failed++; }
       }
@@ -159,11 +189,13 @@ self.addEventListener('install', (e) => {
 });
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
   const cache = await caches.open(CACHE);
-  const wanted = new Set(Object.keys(FILES).map((p) => new URL(keyOf(p)).href));
+  const wanted = new Set(MINE.map((p) => new URL(keyOf(p)).href));
   for (const r of await cache.keys()) if (!wanted.has(r.url)) await cache.delete(r);
   await self.clients.claim();
 })()));
 self.addEventListener('message', (e) => {
+  if (e.data === 'skip') return self.skipWaiting();
+  if (e.data === 'light') return e.waitUntil(light().finally(() => e.ports[0]?.postMessage(true)));
   if (e.data !== 'fill') return;
   e.waitUntil(fill().then((ok) => e.ports[0]?.postMessage(ok)));
 });
@@ -175,5 +207,5 @@ self.addEventListener('fetch', (e) => {
   if (path.startsWith('api/')) return e.respondWith(api(e.request, url.pathname.slice(new URL(BASE).pathname.length + 4)));
   if (e.request.method !== 'GET') return;
   if (path === '') path = 'index.html';
-  if (path in FILES) return e.respondWith(file(path));
+  if (path in FILES) return e.respondWith(file(path).then(dressed));
 });

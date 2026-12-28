@@ -11,3 +11,5 @@ the phone and it opens offline.
 - Rebuild: unpack `gymmane-selfhost-linux-x64.tar.gz` from the GymMane 2.10.0 release, then
   `node build.mjs <unpacked>/gymmane/web`.
 - Test: `node test/run.mjs` (needs Playwright).
+- Publish: commit `site/` to the `gh-pages` branch. Installed phones download the new version by themselves.
+- Chrome uses the WASM build, Safari the JavaScript one with snow and blur off at first (both are in the app's settings).
