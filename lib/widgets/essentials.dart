@@ -64,15 +64,23 @@ class _EssentialsListState extends State<EssentialsList> {
     return made;
   }
 
-  List<Essential> get _parts => kEssentials[widget.group] ?? const [];
+  // What the workout needs comes first, what may be added after it.
+  List<Essential> get _parts => [
+        for (final extra in [false, true])
+          for (final e in kEssentials[widget.group] ?? const <Essential>[])
+            if (e.extra == extra) e,
+      ];
+
+  EssentialAdvice get _advice => kEssentialAdvice[widget.group]!;
 
   void _pick(Essential part, Exercise ex) {
     HapticFeedback.selectionClick();
     final first = fit.essentialPick(part) == null;
     fit.pickEssential(part, ex.id);
     if (!first) return;
-    // On to the next part that still needs a choice.
-    final next = _parts.skip(_parts.indexOf(part) + 1).where((e) => fit.essentialPick(e) == null).firstOrNull;
+    if (part.extra) return;
+    // On to the next part that still needs a choice, and to the start once there is none.
+    final next = _parts.where((e) => !e.extra && fit.essentialPick(e) == null).firstOrNull;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final there = _keys[next?.id ?? 'end']?.currentContext;
       if (!mounted || there == null) return;
@@ -84,79 +92,108 @@ class _EssentialsListState extends State<EssentialsList> {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final parts = _parts;
+    final needed = [for (final e in _parts) if (!e.extra) e];
+    final extras = [for (final e in _parts) if (e.extra) e];
     final chosen = fit.essentialsChosen(widget.group);
+    Widget keyed(int n, Essential part) => KeyedSubtree(
+          key: _keys.putIfAbsent(part.id, GlobalKey.new),
+          child: _kept(gc, n, part),
+        );
     return ListView(
       key: PageStorageKey('exercise-essentials-${widget.group}'),
       controller: widget.controller,
       padding: EdgeInsets.fromLTRB(0, widget.top + 2, 0, 116),
       cacheExtent: _ahead,
       children: [
-        Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _intro(gc, chosen, parts.length)),
-        for (final (i, part) in parts.indexed)
-          KeyedSubtree(
-            key: _keys.putIfAbsent(part.id, GlobalKey.new),
-            child: _kept(gc, i + 1, part),
-          ),
+        Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _intro(gc, chosen)),
+        for (final (i, part) in needed.indexed) keyed(i + 1, part),
         Padding(
           key: _keys.putIfAbsent('end', GlobalKey.new),
           padding: const EdgeInsets.fromLTRB(20, 30, 20, 0),
-          child: _start(gc, chosen, parts.length),
+          child: _start(gc, chosen, extras.isNotEmpty),
         ),
+        if (extras.isNotEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 38, 24, 0),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(EssentialText.extras,
+                  style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.4)),
+              const SizedBox(height: 4),
+              Text(EssentialText.extrasHint,
+                  style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+            ]),
+          ),
+          for (final part in extras) keyed(0, part),
+        ],
       ],
     );
   }
 
-  Widget _intro(GymColors gc, int chosen, int of) {
-    final done = chosen == of;
+  Widget _intro(GymColors gc, int chosen) {
+    final advice = _advice;
+    final done = chosen >= advice.count;
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
       decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Row(children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(
-            child: Text(done ? EssentialText.ready(widget.group) : EssentialText.pick,
-                style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.2)),
+            child: Text(done ? EssentialText.ready(widget.group) : EssentialText.title(advice.count),
+                style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.3, height: 1.2)),
           ),
           const SizedBox(width: 10),
-          Text('$chosen/$of', style: AppTheme.f(13, weight: FontWeight.w700, color: done ? gc.sage : gc.textSecondary)),
+          Padding(
+            padding: const EdgeInsets.only(top: 3),
+            child: Text(done ? '$chosen' : '$chosen/${advice.count}',
+                style: AppTheme.f(13, weight: FontWeight.w700, color: done ? gc.sage : gc.textSecondary)),
+          ),
         ]),
         const SizedBox(height: 5),
         Text(
             done
-                ? EssentialText.readyHint
-                : EssentialText.pickHint(of),
+                ? '${EssentialText.amount(chosen, fit.essentialSets(widget.group))} '
+                    '${chosen > advice.count ? EssentialText.plenty : EssentialText.right}'
+                : '${advice.why} ${EssentialText.newcomer(advice.easy)}',
             style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
         const SizedBox(height: 12),
         Row(children: [
-          for (final (i, part) in _parts.indexed) ...[
+          for (var i = 0; i < advice.count; i++) ...[
             if (i > 0) const SizedBox(width: 5),
             Expanded(
               child: Container(
                 height: 4,
                 decoration: BoxDecoration(
-                  color: fit.essentialPick(part) == null ? gc.bgRaised2 : gc.accent,
+                  color: i < chosen ? gc.accent : gc.bgRaised2,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
             ),
           ],
         ]),
-        if (done) ...[
-          const SizedBox(height: 14),
+        const SizedBox(height: 14),
+        if (done)
           PrimaryButton(
               key: const ValueKey('essentials-start-top'),
               label: t.startWorkout,
               icon: Ic.play,
               height: 48,
-              onTap: () => fit.startEssentials(widget.group)),
-        ],
+              onTap: () => fit.startEssentials(widget.group))
+        else
+          GhostButton(
+              key: const ValueKey('essentials-fill'),
+              label: EssentialText.fill,
+              icon: PhosphorIconsRegular.magicWand,
+              onTap: () {
+                HapticFeedback.selectionClick();
+                fit.fillEssentials(widget.group);
+              }),
       ]),
     );
   }
 
-  Widget _start(GymColors gc, int chosen, int of) {
+  Widget _start(GymColors gc, int chosen, bool extras) {
     final group = widget.group;
+    final left = _advice.count - chosen;
     final saved = fit.essentialRoutine(group);
     final muted = AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -164,7 +201,7 @@ class _EssentialsListState extends State<EssentialsList> {
         opacity: chosen == 0 ? 0.45 : 1,
         child: PrimaryButton(
           key: const ValueKey('essentials-start'),
-          label: chosen == 0 ? EssentialText.atLeastOne : t.startWorkout,
+          label: chosen == 0 ? EssentialText.choose(_advice.count) : t.startWorkout,
           icon: chosen == 0 ? null : Ic.play,
           onTap: chosen == 0 ? null : () => fit.startEssentials(group),
         ),
@@ -172,18 +209,16 @@ class _EssentialsListState extends State<EssentialsList> {
       if (chosen > 0) ...[
         const SizedBox(height: 10),
         Text(
-            [
-              if (chosen < of) EssentialText.missing(of - chosen),
-              saved == null
-                  ? EssentialText.willSave(essentialsName(group))
-                  : EssentialText.saved(fit.routineTitle(saved)),
-            ].join(' '),
+            left > 0
+                ? (chosen >= _advice.easy ? EssentialText.enoughForNow(left) : EssentialText.more(left))
+                : saved == null
+                    ? EssentialText.willSave(essentialsName(group))
+                    : EssentialText.saved(fit.routineTitle(saved)),
             textAlign: TextAlign.center,
             style: muted),
       ],
-      const SizedBox(height: 14),
-      Text(EssentialText.often,
-          textAlign: TextAlign.center, style: muted),
+      const SizedBox(height: 10),
+      Text(extras ? EssentialText.oftenExtra : EssentialText.oftenSets, textAlign: TextAlign.center, style: muted),
     ]);
   }
 
@@ -195,7 +230,7 @@ class _EssentialsListState extends State<EssentialsList> {
         padding: const EdgeInsets.fromLTRB(24, 28, 20, 0),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-            Expanded(child: SectionLabel('$n. ${part.move}')),
+            Expanded(child: SectionLabel(n == 0 ? part.move : '$n. ${part.move}')),
             const SizedBox(width: 10),
             Text(fit.essentialDose(part, picked ?? options.firstOrNull),
                 style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),

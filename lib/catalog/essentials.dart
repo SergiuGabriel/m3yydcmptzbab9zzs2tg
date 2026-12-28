@@ -4,7 +4,8 @@ import '../models/exercise.dart';
 /// One part of a muscle group that a complete workout has to cover, with the exercises that do it.
 /// The first option is the one to take when in doubt.
 class Essential {
-  const Essential(this.id, this.title, this.move, this.why, this.options, {this.sets = 3, this.from = 0, this.to = 0});
+  const Essential(this.id, this.title, this.move, this.why, this.options, 
+      {this.sets = 3, this.from = 0, this.to = 0, this.extra = false});
 
   final String id;
   final String title;
@@ -14,7 +15,35 @@ class Essential {
   final int sets;
   final int from;
   final int to;
+
+  /// Worth having, but the workout is complete without it.
+  final bool extra;
 }
+
+/// How many exercises a workout for a group should have, for most people and for a beginner.
+/// Growth levels off at about 11 sets a day for one muscle, where work it gets from other lifts
+/// counts by half: three exercises of three sets get there, two when other days help along.
+class EssentialAdvice {
+  const EssentialAdvice(this.count, this.easy, this.why);
+
+  final int count;
+  final int easy;
+  final String why;
+}
+
+const Map<String, EssentialAdvice> kEssentialAdvice = {
+  'Chest': EssentialAdvice(3, 2, 'One flat press, one incline press and one fly cover the whole chest.'),
+  'Back': EssentialAdvice(3, 2, 'One pull from above, one row and one for the upper back.'),
+  'Shoulders': EssentialAdvice(
+      3, 2, 'One for the front, one for the side, one for the back. After chest on the same day, you can skip the press.'),
+  'biceps': EssentialAdvice(2, 1, 'Two are enough, because every pull and row for the back trains the biceps too.'),
+  'triceps':
+      EssentialAdvice(2, 1, 'Two are enough, because every press for the chest and shoulders trains the triceps too.'),
+  'forearm': EssentialAdvice(2, 1, 'Two at the end of a workout. Pulling already trains the grip.'),
+  'Core': EssentialAdvice(2, 1, 'Two at the end of a workout are enough.'),
+  'Legs': EssentialAdvice(
+      5, 3, 'More than elsewhere, because these are several big muscles: the front and back of the thighs, the glutes and the calves.'),
+};
 
 /// Keyed like the groups of the Exercises page.
 const Map<String, List<Essential>> kEssentials = {
@@ -78,6 +107,7 @@ const Map<String, List<Essential>> kEssentials = {
       ],
       from: 8,
       to: 12,
+      extra: true,
     ),
   ],
   'Back': [
@@ -142,6 +172,7 @@ const Map<String, List<Essential>> kEssentials = {
       ],
       from: 10,
       to: 15,
+      extra: true,
     ),
     Essential(
       'back-lower',
@@ -155,6 +186,7 @@ const Map<String, List<Essential>> kEssentials = {
       ],
       from: 10,
       to: 15,
+      extra: true,
     ),
   ],
   'Shoulders': [
@@ -232,6 +264,7 @@ const Map<String, List<Essential>> kEssentials = {
       ],
       from: 8,
       to: 12,
+      extra: true,
     ),
     Essential(
       'biceps-preacher',
@@ -246,6 +279,7 @@ const Map<String, List<Essential>> kEssentials = {
       ],
       from: 10,
       to: 15,
+      extra: true,
     ),
     Essential(
       'biceps-hammer',
@@ -267,7 +301,7 @@ const Map<String, List<Essential>> kEssentials = {
       'triceps-press',
       'Whole triceps',
       'Close press or dip',
-      'The heavy one. Do it first.',
+      'The heavy one. Add it on days without presses for the chest or shoulders.',
       [
         'J6Dx1Mu', // Barbell Close-grip Bench Press
         'X6C6i5Y', // Triceps Dip
@@ -277,6 +311,7 @@ const Map<String, List<Essential>> kEssentials = {
       ],
       from: 6,
       to: 10,
+      extra: true,
     ),
     Essential(
       'triceps-overhead',
@@ -344,6 +379,7 @@ const Map<String, List<Essential>> kEssentials = {
         'kettlebell-farmer-carry', // Kettlebell Farmer Carry
         'dead-hang-hold', // Dead Hang
       ],
+      extra: true,
     ),
   ],
   'Core': [
@@ -376,6 +412,7 @@ const Map<String, List<Essential>> kEssentials = {
       ],
       from: 10,
       to: 15,
+      extra: true,
     ),
     Essential(
       'core-hold',
@@ -406,6 +443,7 @@ const Map<String, List<Essential>> kEssentials = {
       ],
       from: 10,
       to: 15,
+      extra: true,
     ),
   ],
   'Legs': [
@@ -482,6 +520,7 @@ const Map<String, List<Essential>> kEssentials = {
       ],
       from: 8,
       to: 12,
+      extra: true,
     ),
     Essential(
       'legs-calves',
@@ -511,16 +550,23 @@ String essentialsName(String group) => '${essentialGroupName(group)} essentials'
 /// The words around the choices. Kept here with the rest of the texts on the subject.
 abstract final class EssentialText {
   static const tab = 'Essentials';
-  static const pick = 'Pick what you like';
-  static String pickHint(int parts) =>
-      'These $parts parts make a complete workout. Choose one exercise for each. Not sure? Take the first one.';
-  static String ready(String group) => 'Your ${essentialGroupName(group).toLowerCase()} workout';
-  static const readyHint = 'All parts are covered. Tap another exercise any time to change it.';
-  static const atLeastOne = 'Choose at least one';
-  static String missing(int parts) => parts == 1 ? '1 part has no exercise yet.' : '$parts parts have no exercise yet.';
+  static String title(int count) => 'Do $count exercises';
+  static String newcomer(int easy) =>
+      easy == 1 ? 'New to the gym? 1 is enough at first.' : 'New to the gym? $easy are enough at first.';
+  static const fill = 'Choose for me';
+  static String ready(String group) => 'Your ${essentialGroupName(group).toLowerCase()} workout is ready';
+  static String amount(int exercises, int sets) => '$exercises exercises, $sets sets.';
+  static const right = 'That is the right amount for one day.';
+  static const plenty = 'That is more than you need, unless you train it only once a week.';
+  static String choose(int count) => 'Choose your $count exercises';
+  static String more(int left) => 'Choose $left more for the complete workout.';
+  static String enoughForNow(int left) => 'Enough if you are new. Choose $left more for the complete workout.';
   static String willSave(String name) => 'You will also find it in Routines, as “$name”.';
   static String saved(String name) => 'Saved in Routines as “$name”.';
-  static const often = 'Try to train it twice a week. A muscle grows best with 10 or more sets a week.';
+  static const oftenExtra = 'Train it twice a week. Only once? Add one of the extras below.';
+  static const oftenSets = 'Train it twice a week. Only once? Do 4 sets of each instead of 3.';
+  static const extras = 'Extras';
+  static const extrasHint = 'You do not need these. Add one if you have time or want that part to grow more.';
   static const review = 'Did you like them?';
   static const reviewHint = 'Change what you did not enjoy. The next workout will have the new one.';
   static String nextTime(String name) => 'Next time: $name';

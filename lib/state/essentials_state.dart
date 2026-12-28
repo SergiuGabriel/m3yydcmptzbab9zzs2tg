@@ -32,6 +32,25 @@ mixin EssentialsState on RoutinesState, WorkoutState {
   int essentialsChosen(String group) =>
       (kEssentials[group] ?? const []).where((e) => essentialPick(e) != null).length;
 
+  /// Sets of one workout with everything chosen for [group].
+  int essentialSets(String group) => [
+        for (final e in kEssentials[group] ?? const <Essential>[])
+          if (essentialPick(e) != null) e.sets,
+      ].fold(0, (a, b) => a + b);
+
+  /// Takes the first exercise for as many parts as are still missing from the recommended number.
+  void fillEssentials(String group) {
+    var left = (kEssentialAdvice[group]?.count ?? 0) - essentialsChosen(group);
+    for (final e in kEssentials[group] ?? const <Essential>[]) {
+      if (left <= 0) return;
+      if (e.extra || essentialPick(e) != null) continue;
+      final first = essentialOptions(e).firstOrNull;
+      if (first == null) continue;
+      pickEssential(e, first.id);
+      left--;
+    }
+  }
+
   Routine? essentialRoutine(String group) => routineById(essentialRoutines[group] ?? '');
 
   /// How much to do of [ex], as shown next to it.

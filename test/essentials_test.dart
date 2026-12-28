@@ -83,6 +83,14 @@ void main() {
     }
   });
 
+  test('every group says how many exercises to do, and has that many it needs', () {
+    expect(kEssentialAdvice.keys.toSet(), kEssentials.keys.toSet());
+    for (final MapEntry(key: group, value: advice) in kEssentialAdvice.entries) {
+      expect(kEssentials[group]!.where((e) => !e.extra).length, advice.count, reason: group);
+      expect(advice.easy, lessThan(advice.count), reason: group);
+    }
+  });
+
   group('choices', () {
     setUp(reset);
 
@@ -101,6 +109,24 @@ void main() {
       expect(r.exerciseIds, [chest[0].options[0], chest[1].options[0], chest[2].options[1]]);
       expect(fit.keepEssentials('Chest'), same(r));
       expect(fit.routines.length, 1);
+    });
+
+    test('can be left to the app, which stops at the recommended number', () {
+      for (final MapEntry(key: group, value: advice) in kEssentialAdvice.entries) {
+        fit.fillEssentials(group);
+        expect(fit.essentialsChosen(group), advice.count, reason: group);
+        expect(fit.essentialSets(group), advice.count * 3, reason: group);
+      }
+    });
+
+    test('what was chosen stays when the app adds the rest', () {
+      choose(3, 1);
+      choose(1, 2);
+      fit.fillEssentials('Chest');
+      expect(fit.essentialsChosen('Chest'), 3);
+      expect(fit.essentialPick(chest[3])!.id, chest[3].options[1]);
+      expect(fit.essentialPick(chest[1])!.id, chest[1].options[2]);
+      expect(fit.essentialPick(chest[0])!.id, chest[0].options[0]);
     });
 
     test('changing or dropping one keeps the routine in step', () {
@@ -153,7 +179,8 @@ void main() {
       await start(tester, calm: calm);
       await openGroup(tester, 'Chest');
       expect(find.byType(EssentialsList), findsOneWidget);
-      expect(find.text('0/4'), findsOneWidget);
+      expect(find.text('0/3'), findsOneWidget);
+      expect(find.text('Do 3 exercises'), findsOneWidget);
 
       for (final part in chest) {
         final name = exerciseName(fit.exerciseById(part.options.first)!);
@@ -225,6 +252,22 @@ void main() {
         await settle(tester, 4);
       }
     }
+  });
+
+  testWidgets('one tap fills in the recommended exercises, one more starts them', (tester) async {
+    await start(tester);
+    await openGroup(tester, 'Biceps');
+    expect(find.text('Do 2 exercises'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('essentials-fill')));
+    await settle(tester);
+    expect(fit.essentialsChosen('biceps'), 2);
+    expect(find.text('Your biceps workout is ready'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('essentials-start-top')));
+    await settle(tester);
+    expect(fit.session!.exercises.length, 2);
+    fit.finishSession();
+    fit.saveAndExit();
+    await settle(tester);
   });
 
   testWidgets('the title keeps a dark edge behind it without blur', (tester) async {
