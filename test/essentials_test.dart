@@ -8,6 +8,7 @@ import 'package:gymmane/screens/exercises_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/essentials.dart';
+import 'package:gymmane/widgets/glass.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -224,6 +225,18 @@ void main() {
         await settle(tester, 4);
       }
     }
+  });
+
+  testWidgets('the title keeps a dark edge behind it without blur', (tester) async {
+    await start(tester, size: const Size(440, 894));
+    final before = blurEffects;
+    blurEffects = false;
+    addTearDown(() => blurEffects = before);
+    await openGroup(tester, 'Chest');
+    await tester.drag(find.byType(EssentialsList), const Offset(0, -400), warnIfMissed: false);
+    await settle(tester);
+    final edge = find.descendant(of: find.byType(ExercisesScreen), matching: find.byType(EdgeBlur));
+    expect(tester.getSize(find.descendant(of: edge, matching: find.byType(DecoratedBox)).first).width, 440);
   });
 
   testWidgets('the whole list is one tap away, and searching goes through it', (tester) async {

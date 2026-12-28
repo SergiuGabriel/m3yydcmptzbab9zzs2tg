@@ -337,7 +337,9 @@ class _EdgeBlurState extends State<EdgeBlur> {
     return IgnorePointer(
       child: SizedBox(
         height: widget.height,
+        width: double.infinity,
         child: Stack(
+          fit: StackFit.expand,
           children: [
             if (!blurEffects)
               const SizedBox.shrink()
