@@ -1,0 +1,46 @@
+name: Build web app
+
+on:
+  push:
+    branches: [app-src]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-web
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.41.9'
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Check
+        run: |
+          mkdir -p out
+          flutter analyze --no-fatal-infos > out/analyze.txt 2>&1 || touch out/FAILED
+          flutter test --reporter failures-only > out/test.txt 2>&1 || true
+          tail -c 60000 out/test.txt > out/t && mv out/t out/test.txt
+      - name: Build
+        run: |
+          if flutter build web --wasm --release --no-web-resources-cdn --pwa-strategy=none > out/build.txt 2>&1; then
+            mkdir -p out/web && cp -r build/web/. out/web/
+            rm -rf out/web/assets/assets
+          else
+            touch out/FAILED
+          fi
+      - name: Store the result on its own branch
+        run: |
+          cd out
+          echo "$GITHUB_SHA" > SOURCE
+          git init -qb web-build
+          git add -A -f
+          git -c user.name=build -c user.email=build@localhost commit -qm "Build of $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" web-build

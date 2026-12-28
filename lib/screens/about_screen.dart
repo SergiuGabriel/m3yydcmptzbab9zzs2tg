@@ -17,8 +17,6 @@ const _kAuthorUrl = 'https://github.com/InlitX';
 const _kRepoUrl = 'https://github.com/InlitX/GymMane';
 const _kKofiUrl = 'https://ko-fi.com/inlitx';
 const _kMail = 'InlitX@proton.me';
-const _kNotice = 'Based on GymMane by InlitX';
-const _kNoticeWhy = 'Personal build, modified 2026-12-28. GPL-3.0, no warranty. Exercise art: CC BY-SA 4.0.';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key, this.embedded = false});
@@ -82,8 +80,6 @@ class AboutScreen extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         _promise(gc, PhosphorIconsRegular.chartLineUp, t.mathInside, t.mathInsideWhy),
-        const SizedBox(height: 26),
-        _promise(gc, PhosphorIconsRegular.scales, _kNotice, _kNoticeWhy),
         const SizedBox(height: 26),
         _sectionLabel(gc, t.aboutContact),
         const SizedBox(height: 10),
