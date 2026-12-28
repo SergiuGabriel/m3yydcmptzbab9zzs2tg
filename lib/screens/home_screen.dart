@@ -314,18 +314,18 @@ class HomeScreen extends StatelessWidget {
       ],
       'nutrition': [
             if (fit.nutritionBeta) ...[
-              HomeFolder(
+              ScrollStill(child: HomeFolder(
                 title: _tc(t.nutrition),
                 detail: _nutritionDetail,
                 peek: const NutritionPeek(),
                 onTap: fit.goNutrition,
-              ),
+              )),
             ],
       ],
       'recovery': [
-            if (pair && pairFirst == 'recovery') _pairedFolders()
+            if (pair && pairFirst == 'recovery') ScrollStill(child: _pairedFolders())
             else if (fit.recoveryOn && !pair)
-              HomeFolder(
+              ScrollStill(child: HomeFolder(
                 title: _tc(t.recoveryTitle),
                 detail: fit.recoveryWeek.sessions == 0
                     ? t.recoverySettingHint
@@ -333,18 +333,18 @@ class HomeScreen extends StatelessWidget {
                 peek: const RecoveryPeek(),
                 badge: BetaTag(t.sectionBeta, small: true),
                 onTap: fit.goRecovery,
-              ),
+              )),
       ],
       'routes': [
-            if (pair && pairFirst == 'routes') _pairedFolders()
+            if (pair && pairFirst == 'routes') ScrollStill(child: _pairedFolders())
             else if (fit.routesOn && !pair)
-              HomeFolder(
+              ScrollStill(child: HomeFolder(
                 title: _tc(t.routesBeta),
                 detail: routesHomeDetail(),
                 peek: const RoutesPeek(),
                 badge: BetaTag(t.sectionBeta, small: true),
                 onTap: fit.goRoutes,
-              ),
+              )),
       ],
     };
   }
