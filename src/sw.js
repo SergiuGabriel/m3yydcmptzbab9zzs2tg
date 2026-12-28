@@ -187,7 +187,7 @@ async function file(path) {
 }
 
 // Only one of these runs at a time; the page asks again if the phone cut it short.
-let filling;
+let filling, stop = false;
 function fill() {
   filling ??= (async () => {
     const cache = await caches.open(CACHE);
@@ -195,11 +195,12 @@ function fill() {
     const todo = MINE.filter((p) => !have.has(new URL(keyOf(p)).href));
     let failed = 0;
     await Promise.all(Array.from({ length: 3 }, async () => {
-      for (let p; (p = todo.shift());) {
+      // A new version can't take over while this one is still downloading, so make way for it.
+      for (let p; !stop && !self.registration.waiting && (p = todo.shift());) {
         try { if (!(await file(p)).ok) failed++; } catch { failed++; }
       }
     }));
-    if (failed) return false;
+    if (failed || todo.length) return false;
     const wanted = new Set(MINE.map((p) => new URL(keyOf(p)).href));
     for (const r of await cache.keys()) if (!wanted.has(r.url)) await cache.delete(r);
     return true;
@@ -225,6 +226,7 @@ self.addEventListener('activate', (e) => e.waitUntil((async () => {
 })()));
 self.addEventListener('message', (e) => {
   if (e.data === 'skip') return self.skipWaiting();
+  if (e.data === 'stop') { stop = true; return; }
   if (e.data === 'light' || e.data === 'name') return e.waitUntil((e.data === 'light' ? light().then(named) : named()).finally(() => e.ports[0]?.postMessage(true)));
   if (e.data !== 'fill') return;
   e.waitUntil(fill().then((ok) => e.ports[0]?.postMessage(ok)));
