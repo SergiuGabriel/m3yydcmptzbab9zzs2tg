@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -28,6 +30,39 @@ class EssentialsList extends StatefulWidget {
 
 class _EssentialsListState extends State<EssentialsList> {
   final _keys = <String, GlobalKey>{};
+  final _ready = <String, (Object, Widget)>{};
+
+  // How far below the screen parts are built. It starts with only what is seen, so that the page
+  // opens at once, and grows a little at a time until everything is there.
+  double _ahead = 0;
+  Timer? _grow;
+
+  @override
+  void initState() {
+    super.initState();
+    _grow = Timer(const Duration(milliseconds: 420), () {
+      _grow = Timer.periodic(const Duration(milliseconds: 110), (timer) {
+        setState(() => _ahead += 300);
+        if (_ahead >= 2700) timer.cancel();
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _grow?.cancel();
+    super.dispose();
+  }
+
+  // A part is only made again when something in it is different.
+  Widget _kept(GymColors gc, int n, Essential part) {
+    final now = Object.hash(fit.essentialPick(part)?.id, gc, MediaQuery.textScalerOf(context), appLanguage,
+        fit.exerciseMedia.length, fit.archived.length);
+    if (_ready[part.id] case (final was, final done) when was == now) return done;
+    final made = _part(gc, n, part);
+    _ready[part.id] = (now, made);
+    return made;
+  }
 
   List<Essential> get _parts => kEssentials[widget.group] ?? const [];
 
@@ -55,14 +90,13 @@ class _EssentialsListState extends State<EssentialsList> {
       key: PageStorageKey('exercise-essentials-${widget.group}'),
       controller: widget.controller,
       padding: EdgeInsets.fromLTRB(0, widget.top + 2, 0, 116),
-      // Few parts, all kept built, so that the next one can be scrolled to.
-      cacheExtent: 4000,
+      cacheExtent: _ahead,
       children: [
         Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _intro(gc, chosen, parts.length)),
         for (final (i, part) in parts.indexed)
           KeyedSubtree(
             key: _keys.putIfAbsent(part.id, GlobalKey.new),
-            child: _part(gc, i + 1, part),
+            child: _kept(gc, i + 1, part),
           ),
         Padding(
           key: _keys.putIfAbsent('end', GlobalKey.new),
@@ -179,6 +213,7 @@ class _EssentialsListState extends State<EssentialsList> {
         child: ListView.separated(
           key: PageStorageKey('essential-${part.id}'),
           scrollDirection: Axis.horizontal,
+          cacheExtent: 0,
           padding: const EdgeInsets.symmetric(horizontal: 20),
           itemCount: options.length,
           separatorBuilder: (_, _) => const SizedBox(width: 10),
