@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/program_templates.dart';
+import '../catalog/programs.dart';
 import '../l10n/l10n.dart';
 import '../models/workout.dart';
 import '../services/plan_pdf.dart';
@@ -472,6 +473,7 @@ class RoutinesScreen extends StatelessWidget {
               const SizedBox(height: 16),
               SheetTitle(t.templates, subtitle: t.templatesHint),
               const SizedBox(height: 16),
+              for (final program in kPrograms) _programCard(gc, sheet, program),
               for (final template in kProgramTemplates)
                 _templateCard(context, gc, sheet, template),
             ],
@@ -480,6 +482,39 @@ class RoutinesScreen extends StatelessWidget {
       ),
     );
   }
+
+  Widget _programCard(GymColors gc, BuildContext sheet, Program program) => Pressable(
+        scale: 0.98,
+        onTap: () {
+          Navigator.pop(sheet);
+          fit.openProgram(program.id);
+        },
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+          child: Row(children: [
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(color: gc.emberSoft, borderRadius: BorderRadius.circular(12)),
+              child: Icon(PhosphorIconsRegular.calendarCheck, size: 20, color: gc.ember),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(program.name,
+                    style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, letterSpacing: 0.5)),
+                const SizedBox(height: 2),
+                Text(ProgramText.templateHint,
+                    style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+              ]),
+            ),
+            const SizedBox(width: 8),
+            Icon(PhosphorIconsBold.caretRight, size: 14, color: gc.textTertiary),
+          ]),
+        ),
+      );
 
   Widget _templateCard(
       BuildContext context, GymColors gc, BuildContext sheet, ProgramTemplate template) {

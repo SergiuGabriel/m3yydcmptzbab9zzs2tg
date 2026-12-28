@@ -9,6 +9,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../app/desktop.dart';
 import '../catalog/essentials.dart';
 import '../catalog/exercise_catalog.dart';
+import '../catalog/programs.dart';
 import '../widgets/detailed_targets.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
@@ -274,23 +275,83 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
     final names = by.keys.toList();
     return LayoutBuilder(builder: (context, box) {
       final n = ((box.maxWidth - 40 + 10) / (190 + 10)).floor().clamp(2, 5);
-      return GridView.builder(
+      const heading = EdgeInsets.fromLTRB(4, 0, 4, 10);
+      return CustomScrollView(
         key: const PageStorageKey('exercise-groups'),
         controller: _scroll,
-        padding: EdgeInsets.fromLTRB(20, top + 4, 20, 116),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: n,
-          mainAxisSpacing: 10,
-          crossAxisSpacing: 10,
-          mainAxisExtent: 104 + MediaQuery.textScalerOf(context).scale(24),
-        ),
-        itemCount: names.length + 1,
-        itemBuilder: (context, i) => i == names.length
-            ? _groupCard(gc, titleCase(t.allExercisesShort), list.length, null, () => setState(() => _all = true))
-            : _groupCard(gc, _groupName(names[i]), by[names[i]]!.length, _faceOf(names[i], by[names[i]]!),
-                () => _pickGroup(names[i])),
+        slivers: [
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(20, top + 6, 20, 24),
+            sliver: SliverList.list(children: [
+              const Padding(padding: heading, child: SectionLabel(ProgramText.heading)),
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                for (final (i, p) in kPrograms.indexed) ...[
+                  if (i > 0) const SizedBox(width: 10),
+                  Expanded(child: _programCard(gc, p)),
+                ],
+              ]),
+              const SizedBox(height: 24),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 4),
+                child: SectionLabel(ProgramText.byMuscle),
+              ),
+            ]),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 116),
+            sliver: SliverGrid.builder(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: n,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                mainAxisExtent: 104 + MediaQuery.textScalerOf(context).scale(24),
+              ),
+              itemCount: names.length + 1,
+              itemBuilder: (context, i) => i == names.length
+                  ? _groupCard(gc, titleCase(t.allExercisesShort), list.length, null, () => setState(() => _all = true))
+                  : _groupCard(gc, _groupName(names[i]), by[names[i]]!.length, _faceOf(names[i], by[names[i]]!),
+                      () => _pickGroup(names[i])),
+            ),
+          ),
+        ],
       );
     });
+  }
+
+  Widget _programCard(GymColors gc, Program p) {
+    final face = fit.exerciseById(p.face);
+    final on = fit.programRuns(p);
+    return Pressable(
+      key: ValueKey('program-${p.id}'),
+      scale: 0.97,
+      onTap: () => fit.openProgram(p.id),
+      child: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: gc.bgRaised,
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: on ? gc.accent : Colors.transparent, width: 1.4),
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (face != null) ExerciseMedia(ex: face, height: 74, radius: 16, bordered: false),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(6, 9, 4, 4),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(p.who, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+              Row(children: [
+                Expanded(
+                  child: Text(p.goal,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.2)),
+                ),
+                if (on) Icon(PhosphorIconsFill.checkCircle, size: 16, color: gc.accent),
+              ]),
+            ]),
+          ),
+        ]),
+      ),
+    );
   }
 
   // Zones of the body, except the arms, which are looked for muscle by muscle.

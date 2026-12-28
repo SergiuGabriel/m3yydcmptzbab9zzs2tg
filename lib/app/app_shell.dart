@@ -34,6 +34,7 @@ import '../screens/start_sheet.dart';
 import '../screens/awards_screen.dart';
 import '../screens/moments_screen.dart';
 import '../screens/profile_screen.dart';
+import '../screens/program_screen.dart';
 import '../screens/settings_screen.dart';
 import '../screens/timeline_screen.dart';
 import '../screens/tool_detail_screen.dart';
@@ -858,6 +859,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return ExercisesScreen();
       case 'exercise-detail':
         return ExerciseDetailScreen();
+      case 'program':
+        return ProgramScreen(key: ValueKey(fit.openedProgram));
       case 'tools':
         return ToolsScreen();
       case 'tools-detail':
@@ -1546,7 +1549,7 @@ class _Sidebar extends StatelessWidget {
     if (r == 'routine-edit' || r == 'ai-plan') return 'routines';
     if (r == 'note-edit') return 'notes';
     if (r == 'tools-detail') return 'tools';
-    if (r == 'exercise-detail') return 'exercises';
+    if (r == 'exercise-detail' || r == 'program') return 'exercises';
     if (const ['history', 'workout', 'measures', 'timeline', 'compare', 'health'].contains(r)) return 'progress';
     if (const ['awards', 'moments', 'passes', 'about', 'places'].contains(r)) return 'settings';
     return r;

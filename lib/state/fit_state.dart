@@ -14,6 +14,7 @@ import '../catalog/detailed_muscles.dart';
 import '../catalog/essentials.dart';
 import '../catalog/exercise_catalog.dart';
 import '../catalog/program_templates.dart';
+import '../catalog/programs.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/gym_pass.dart';
@@ -71,10 +72,11 @@ part 'stats_state.dart';
 part 'steps_state.dart';
 part 'timeline_state.dart';
 part 'tools_state.dart';
+part 'programs_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState, EssentialsState {
+    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState, EssentialsState, ProgramsState {
   FitState() {
     setLoad = loadOf;
   }
@@ -218,6 +220,7 @@ class FitState extends FitCore
       loadHealth((data['health'] as Map?)?.cast<String, dynamic>());
       loadCircuits(data['circuits'] as List?);
       _loadEssentials(data['essentials']);
+      _loadPrograms(data['programs']);
       _restoreLiveSession(data);
       restoreRecoveryLive(data['recoveryLive']);
     }
@@ -752,6 +755,7 @@ class FitState extends FitCore
         if (planMoves.isNotEmpty) 'planMoves': planMoves,
         'custom': customExercises.map((e) => e.toJson()).toList(),
         'essentials': ?_essentialsJson,
+        'programs': ?_programsJson,
         if (_detailedMuscles.isNotEmpty) detailedMusclesKey: _detailedMuscles.toJson(),
         'media': exerciseMedia,
         'exRest': exerciseRest,
@@ -914,6 +918,7 @@ class FitState extends FitCore
     planMoves.clear();
     customExercises.clear();
     _clearEssentials();
+    _clearPrograms();
     _detailedMuscles.load(null);
     exerciseMedia.clear();
     repsOnly.clear();
@@ -1130,6 +1135,7 @@ class FitState extends FitCore
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());
     loadCircuits(map['circuits'] as List?);
     _loadEssentials(map['essentials']);
+    _loadPrograms(map['programs']);
     _seedCalculatorsFromProfile();
     _loading = false;
     _persist();

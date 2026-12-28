@@ -411,13 +411,18 @@ class EssentialsReview extends StatelessWidget {
             bg: gc.bgRaised2,
             fg: gc.text,
             vPad: 10,
-            onTap: () => showEssentialOptions(context, part, done),
+            onTap: () => showEssentialOptions(context, part,
+                hint: EssentialText.optionsHint,
+                done: done,
+                current: fit.essentialPick(part),
+                onPick: (ex) => fit.changeEssentialAfter(part, ex.id)),
           ),
         ]),
       );
 }
 
-Future<void> showEssentialOptions(BuildContext context, Essential part, Exercise done) {
+Future<void> showEssentialOptions(BuildContext context, Essential part,
+    {required String hint, required ValueChanged<Exercise> onPick, Exercise? current, Exercise? done}) {
   final gc = context.gc;
   return showAppSheet<void>(
     context: context,
@@ -425,15 +430,16 @@ Future<void> showEssentialOptions(BuildContext context, Essential part, Exercise
     backgroundColor: gc.bgRaised,
     shape: sheetShape(gc),
     builder: (sheet) => AppSheet(children: [
-      SheetTitle(part.move, subtitle: EssentialText.optionsHint),
+      SheetTitle(part.move, subtitle: hint),
       const SizedBox(height: 16),
-      for (final ex in fit.essentialOptions(part)) _option(sheet, gc, part, ex, done),
+      for (final ex in fit.essentialOptions(part))
+        _option(sheet, gc, ex, on: ex.id == current?.id, justDone: ex.id == done?.id, onPick: onPick),
     ]),
   );
 }
 
-Widget _option(BuildContext sheet, GymColors gc, Essential part, Exercise ex, Exercise done) {
-  final on = fit.essentialPick(part)?.id == ex.id;
+Widget _option(BuildContext sheet, GymColors gc, Exercise ex,
+    {required bool on, required bool justDone, required ValueChanged<Exercise> onPick}) {
   return Padding(
     padding: const EdgeInsets.only(bottom: 10),
     child: Semantics(
@@ -444,7 +450,7 @@ Widget _option(BuildContext sheet, GymColors gc, Essential part, Exercise ex, Ex
         onTap: () {
           HapticFeedback.selectionClick();
           Navigator.pop(sheet);
-          fit.changeEssentialAfter(part, ex.id);
+          onPick(ex);
         },
         onLongPress: () => showExercisePreview(sheet, ex),
         child: Container(
@@ -467,7 +473,7 @@ Widget _option(BuildContext sheet, GymColors gc, Essential part, Exercise ex, Ex
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text, height: 1.25)),
                 const SizedBox(height: 2),
-                Text([t.equipment(ex.equipment), if (ex.id == done.id) EssentialText.justDone].join(' · '),
+                Text([t.equipment(ex.equipment), if (justDone) EssentialText.justDone].join(' · '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textSecondary)),

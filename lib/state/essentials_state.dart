@@ -11,7 +11,7 @@ mixin EssentialsState on RoutinesState, WorkoutState {
   final Map<String, String> _changedAfter = {};
 
   static Essential? essentialById(String id) {
-    for (final list in kEssentials.values) {
+    for (final list in [...kEssentials.values, kProgramParts]) {
       for (final e in list) {
         if (e.id == id) return e;
       }
@@ -20,7 +20,7 @@ mixin EssentialsState on RoutinesState, WorkoutState {
   }
 
   static String _groupOf(Essential part) =>
-      kEssentials.entries.firstWhere((g) => g.value.any((e) => e.id == part.id)).key;
+      kEssentials.entries.where((g) => g.value.any((e) => e.id == part.id)).firstOrNull?.key ?? '';
 
   Exercise? essentialPick(Essential part) => exerciseById(essentialPicks[part.id] ?? '');
 
@@ -148,7 +148,7 @@ mixin EssentialsState on RoutinesState, WorkoutState {
     }
     final done = {for (final e in s.exercises) if (e.sets.any((st) => st.done)) e.id};
     return [
-      for (final list in kEssentials.values)
+      for (final list in [...kEssentials.values, kProgramParts])
         for (final part in list)
           if (exerciseById(_changedAfter[part.id] ?? essentialPicks[part.id] ?? '') case final ex?
               when done.contains(ex.id) && (_changedAfter.containsKey(part.id) || !essentialsLiked.contains(ex.id)))
