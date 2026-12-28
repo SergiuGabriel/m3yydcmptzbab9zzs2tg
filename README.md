@@ -1,4 +1,4 @@
-# GymMane on the phone
+# GymRookie
 
 Based on GymMane by InlitX (https://github.com/InlitX/GymMane), version 2.10.0. Modified 2026-12-28.
 GPL-3.0: see LICENSE, ADDITIONAL_TERMS.md and CREDITS.md.

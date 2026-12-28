@@ -38,17 +38,74 @@ edit('index.html', [
   writeFileSync(p, cut);
 }
 edit('manifest.json', [['on your own server.', 'on your phone.']]);
+const NAME = 'GymRookie';
 const text = JSON.parse(readFileSync(join(here, 'src/text.json'), 'utf8'));
+// The author's repository and the separate Scanner app keep their real names.
+const rename = (s) => s.replace(/(?<!InlitX\/|KingMezzo\/)GymMane(?!-Scanner| Scanner|[A-Z])/g, NAME);
+// "Made with love by InlitX" becomes the credit the license asks for, in every language.
+const credit = JSON.parse(readFileSync(join(here, 'src/credit.json'), 'utf8'));
+const escaped = (s) => s.replace(/[^\x20-\x7e]/g, (c) => { const n = c.charCodeAt(0); return n < 256 ? '\\x' + n.toString(16).padStart(2, '0') : '\\u' + n.toString(16).padStart(4, '0'); });
 edit('main.dart.js', text);
-// In the WASM file every string has a fixed length, so shorter wording is padded with spaces.
-let wasm = readFileSync(join(out, 'main.dart.wasm'));
-for (const [a, b] of text) {
-  const from = Buffer.from(a), to = Buffer.alloc(from.length, ' '), at = wasm.indexOf(from);
-  if (at < 0 || wasm.indexOf(from, at + 1) >= 0 || Buffer.byteLength(b) > from.length) throw new Error(`wasm: ${a}`);
-  to.write(b);
-  to.copy(wasm, at);
+{
+  const p = join(out, 'main.dart.js');
+  let s = readFileSync(p, 'utf8'), n = 0;
+  for (const c of credit) for (const v of new Set([c, escaped(c)])) for (const q of ['"', "'"]) {
+    const parts = s.split(q + v + q);
+    n += parts.length - 1;
+    s = parts.join(`${q}BASED ON GYMMANE BY${q}`);
+  }
+  if (n < credit.length) throw new Error(`credit: ${n} of ${credit.length}`);
+  writeFileSync(p, rename(s));
 }
-writeFileSync(join(out, 'main.dart.wasm'), wasm);
+{
+  // In the WASM file the texts are import names, so that section is written again.
+  const p = join(out, 'main.dart.wasm'), w = readFileSync(p);
+  const leb = (at) => { let v = 0, k = 0, b; do { b = w[at++]; v += (b & 127) * 2 ** k; k += 7; } while (b & 128); return [v, at]; };
+  const enc = (v) => { const o = []; do { const b = v % 128; v = Math.floor(v / 128); o.push(v ? b | 128 : b); } while (v); return Buffer.from(o); };
+  const left = new Map(text), credits = new Set(credit);
+  let at = 8, done = false, named = 0, credited = 0;
+  while (at < w.length) {
+    const start = at, id = w[at];
+    const [size, body] = leb(at + 1);
+    at = body + size;
+    if (id !== 2) continue;
+    let [count, q] = leb(body);
+    const parts = [enc(count)];
+    const str = () => { const [n, a] = leb(q); q = a + n; return w.subarray(a, q); };
+    const type = () => { if (w[q] === 0x63 || w[q] === 0x64) q++; [, q] = leb(q); };
+    const limits = () => { const f = w[q++]; [, q] = leb(q); if (f & 1) [, q] = leb(q); };
+    while (count--) {
+      const mod = str(), raw = str(), from = q, kind = w[q++];
+      if (kind === 0) [, q] = leb(q);
+      else if (kind === 1) { type(); limits(); }
+      else if (kind === 2) limits();
+      else if (kind === 3) { type(); q++; }
+      else if (kind === 4) { q++; [, q] = leb(q); }
+      else throw new Error(`wasm: import kind ${kind}`);
+      let name = raw;
+      if (kind === 3) {
+        const old = raw.toString('utf8');
+        let v = old;
+        if (left.has(v)) { v = left.get(v); left.delete(old); }
+        else if (credits.has(v)) { v = 'BASED ON GYMMANE BY'; credited++; }
+        else v = rename(v);
+        if (v !== old) { name = Buffer.from(v); named++; }
+      }
+      parts.push(enc(mod.length), mod, enc(name.length), name, w.subarray(from, q));
+    }
+    if (q !== at) throw new Error('wasm: import section not read to its end');
+    const b = Buffer.concat(parts);
+    writeFileSync(p, Buffer.concat([w.subarray(0, start), Buffer.from([2]), enc(b.length), b, w.subarray(at)]));
+    done = true;
+    break;
+  }
+  if (!done || left.size || credited < credits.size) throw new Error(`wasm: ${[...left.keys()]} credit ${credited}`);
+  console.log(named, 'wasm texts changed');
+}
+for (const f of ['index.html', 'manifest.json']) {
+  const p = join(out, f);
+  writeFileSync(p, readFileSync(p, 'utf8').replace(/GymMane(?!Loader| by InlitX)/g, NAME));
+}
 for (const f of ['boot.js', 'license.html']) cpSync(join(here, 'src', f), join(out, f));
 cpSync(join(here, 'LICENSE'), join(out, 'LICENSE.txt'));
 const files = {};
