@@ -155,11 +155,12 @@ class RenderScrollStill extends RenderProxyBox {
     _timer = Timer(after ?? _wait, () {
       final now = DateTime.now();
       if (now.isBefore(_nextTurn)) return _plan(_nextTurn.difference(now));
+      // With a frame on its way things may still be out of place. The last one has to be on screen
+      // as well, because making a picture takes parts of it apart.
+      final frames = SchedulerBinding.instance;
+      if (frames.hasScheduledFrame || !frames.framesEnabled) return _plan(const Duration(milliseconds: 150));
       _nextTurn = now.add(const Duration(milliseconds: 90));
-      // Right after a frame everything has its place, so blocks further down can be made ready too.
-      SchedulerBinding.instance
-        ..addPostFrameCallback((_) => _take())
-        ..ensureVisualUpdate();
+      _take();
     });
   }
 
