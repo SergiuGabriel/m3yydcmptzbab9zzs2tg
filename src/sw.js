@@ -5,7 +5,7 @@ const CACHE = 'gymmane-files';
 const BASE = new URL('./', self.location).href;
 // Chrome draws with WASM off the main thread; Safari needs the JavaScript build.
 const WASM = new URL(self.location).searchParams.get('e') === 'wasm';
-const OTHER = WASM ? /^(main\.dart\.js|canvaskit\/canvaskit\..*)$/ : /^(main\.dart\.(wasm|mjs)|canvaskit\/skwasm\..*)$/;
+const OTHER = WASM ? /^(main\.dart\.js|canvaskit\/canvaskit\..*)$/ : /^(main\.dart\.(wasm|mjs)|canvaskit\/skwasm.*)$/;
 const MINE = Object.keys(FILES).filter((p) => !OTHER.test(p));
 const keyOf = (p) => `${BASE}${p}?h=${FILES[p]}`;
 
@@ -171,7 +171,15 @@ async function file(path) {
   const cache = await caches.open(CACHE);
   const hit = await cache.match(keyOf(path));
   if (hit) return hit;
-  const res = await fetch(`${BASE}${path}`, { cache: 'no-cache' });
+  let res;
+  try {
+    res = await fetch(`${BASE}${path}`, { cache: 'no-cache' });
+  } catch (e) {
+    // No internet right after an update: the previous copy is better than nothing.
+    const before = await cache.match(`${BASE}${path}`, { ignoreSearch: true });
+    if (before) return before;
+    throw e;
+  }
   if (res.ok && res.status === 200) {
     try { await cache.put(keyOf(path), res.clone()); } catch {}
   }
@@ -191,21 +199,29 @@ function fill() {
         try { if (!(await file(p)).ok) failed++; } catch { failed++; }
       }
     }));
-    return failed === 0;
+    if (failed) return false;
+    const wanted = new Set(MINE.map((p) => new URL(keyOf(p)).href));
+    for (const r of await cache.keys()) if (!wanted.has(r.url)) await cache.delete(r);
+    return true;
   })().finally(() => { filling = undefined; });
   return filling;
 }
 
+// The first published version registers this file without "?e=" and can't switch by itself.
+const OLD_PAGE = !new URL(self.location).searchParams.has('e');
+const CORE = MINE.filter((p) => !p.startsWith('assets/'));
+
 self.addEventListener('install', (e) => {
-  // First install: start at once. Update: fetch what changed before it replaces the old version.
-  if (!self.registration.active) return;
-  e.waitUntil(fill().then((ok) => { if (!ok) throw new Error('update incomplete'); }));
+  // First install: start at once. Update: get the program itself first. Pictures follow later,
+  // because an iPhone cuts long downloads short and the update would never finish.
+  if (OLD_PAGE) self.skipWaiting();
+  if (!self.registration.active || OLD_PAGE) return;
+  e.waitUntil(Promise.all(CORE.map((p) => file(p).then((r) => { if (!r.ok) throw new Error(p); }))));
 });
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
-  const cache = await caches.open(CACHE);
-  const wanted = new Set(MINE.map((p) => new URL(keyOf(p)).href));
-  for (const r of await cache.keys()) if (!wanted.has(r.url)) await cache.delete(r);
   await self.clients.claim();
+  if (!OLD_PAGE) return;
+  for (const c of await self.clients.matchAll({ type: 'window' })) c.navigate(c.url).catch(() => {});
 })()));
 self.addEventListener('message', (e) => {
   if (e.data === 'skip') return self.skipWaiting();

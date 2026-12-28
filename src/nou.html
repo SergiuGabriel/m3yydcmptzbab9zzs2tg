@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GymRookie</title><body style="font:600 17px/1.5 -apple-system,system-ui;background:#0A0A0A;color:#F2EEE9;display:grid;place-items:center;height:90vh;margin:0;text-align:center">
+<p>Se încarcă versiunea nouă…</p>
+<script>
+// Drops an old copy of the app from this browser. Workouts are stored apart and stay.
+(async function () {
+  try { for (const r of await navigator.serviceWorker.getRegistrations()) if (r.scope === new URL('./', location.href).href) await r.unregister(); } catch (e) {}
+  try { await caches.delete('gymmane-files'); } catch (e) {}
+  try { sessionStorage.clear(); } catch (e) {}
+  location.replace('./' + (location.search.includes('test') ? '?test' : ''));
+})();
+</script></body></html>

@@ -31,7 +31,8 @@ for (const [name, ua] of [['android', ANDROID], ['iphone', IPHONE]]) {
   const cfg = await page.evaluate(() => [gmConfig.renderer, crossOriginIsolated, devicePixelRatio]);
   say('engine', name === 'android' ? cfg[0] === 'skwasm' && cfg[1] && cfg[2] === 2 : cfg[0] === 'canvaskit' && cfg[2] === 2, JSON.stringify(cfg)); await page.screenshot({ path: `/tmp/t-${name}-1.png` });
   let s = await state(page); say('light effects', s?.blur === false && s.festiveOff === true && s.calm === true && s.profile.name === 'Rookie', JSON.stringify(s)?.slice(0, 90));
-  await tap(page, 360, 88, 5000); await tap(page, 196, 762, 3000); await page.screenshot({ path: `/tmp/t-${name}-home.png` }); s = await state(page); say('set up and saved', s?.onboarded === true && s.profile.name === 'Rookie', `blur ${s.blur} festiveOff ${s.festiveOff}`);
+  await tap(page, 196, 804); await tap(page, 196, 625); await page.keyboard.type('Ana'); await page.waitForTimeout(500); await tap(page, 240, 804);
+  await tap(page, 360, 88, 5000); await tap(page, 196, 762, 3000); await page.screenshot({ path: `/tmp/t-${name}-home.png` }); s = await state(page); say('set up and saved', s?.onboarded === true && s.profile.name === 'Ana', `blur ${s.blur} festiveOff ${s.festiveOff}`);
   let n; for (let i = 0; i < 40; i++) { await page.waitForTimeout(1000); const c = await cached(page); if (c.length === n && i > 14) break; n = c.length; }
   const c = await cached(page); say('offline files', !c.some((u) => (name === 'android' ? /main\.dart\.js|canvaskit\.wasm/ : /main\.dart\.wasm|skwasm/).test(u)) && c.length > 1530, `${c.length} files, ${await page.evaluate(async () => ((await navigator.storage.estimate()).usage / 1e6).toFixed(0))} MB`);
   // new version, while the app is open
@@ -45,11 +46,12 @@ for (const [name, ua] of [['android', ANDROID], ['iphone', IPHONE]]) {
   up = true; await page.goto(URL_ + '?test'); await ready(page); await page.waitForTimeout(2500); await page.screenshot({ path: `/tmp/t-${name}-test.png` });
   await ctx.close();
 }
-if (process.argv[2]) {
-  console.log('-- from the older site'); const ctx = await open(ANDROID); let page = await ctx.newPage(); await page.goto(URL_); await page.waitForFunction(() => !document.getElementById('gm-loader'), null, { timeout: 60000 }); await page.waitForTimeout(2500);
+if (process.argv[2]) for (const reset of [false, true]) {
+  // An iPhone left on the first version: it must move when the browser looks for an update, or through nou.html, and keep its data.
+  site = process.argv[2] + '/'; console.log('-- from the first version', reset ? 'through nou.html' : 'by update'); const ctx = await open(IPHONE); let page = await ctx.newPage(); await page.goto(URL_); await page.waitForFunction(() => !document.getElementById('gm-loader'), null, { timeout: 60000 }); await page.waitForTimeout(2500);
   await tap(page, 360, 35, 5000); say('set up on old', (await state(page))?.onboarded); site = now;
-  await page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); while (!r.waiting) await new Promise((k) => setTimeout(k, 200)); });
-  await page.close(); page = await ctx.newPage(); await page.waitForTimeout(1000); await page.goto(URL_); await page.waitForSelector('#gm-install', { timeout: 20000 }); await page.tap('#gm-later'); await page.waitForTimeout(500); await ready(page);
-  say('data kept after moving to new', (await state(page))?.onboarded, JSON.stringify(await page.evaluate(() => gmConfig))); await ctx.close();
+  if (reset) await page.goto(URL_ + 'nou.html'); else { await page.close(); page = await ctx.newPage(); await page.goto(URL_); await page.waitForTimeout(3000); await page.evaluate(async () => { (await navigator.serviceWorker.getRegistration())?.update(); }).catch(() => {}); }
+  await page.waitForSelector('#gm-install', { timeout: 30000 }); await page.tap('#gm-later'); await page.waitForTimeout(500); await ready(page);
+  const s = await state(page); say('new version, data kept', s?.onboarded && s.blur === false && s.calm === true && (await page.title()) === 'GymRookie'); await ctx.close();
 }
 srv.close();

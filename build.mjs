@@ -2,8 +2,9 @@
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+const VERSION = 7;
 const here = import.meta.dirname, web = process.argv[2], out = join(here, 'site');
-const drop = /(\.symbols|flutter_service_worker\.js|flutter\.js|canvaskit\/(skwasm_heavy|wimp).*|canvaskit\/chromium\/.*|canvaskit\/chromium)$/;
+const drop = /(\.symbols|flutter_service_worker\.js|flutter\.js|canvaskit\/wimp.*|canvaskit\/chromium\/.*|canvaskit\/chromium)$/;
 mkdirSync(out, { recursive: true });
 cpSync(web, out, { recursive: true, filter: (p) => !drop.test(relative(web, p).split(sep).join('/')) });
 const edit = (name, pairs) => {
@@ -20,6 +21,7 @@ edit('flutter_bootstrap.js', [
 ]);
 edit('index.html', [
   ['<base href="/">', '<base href="./">'],
+  ['name="apple-mobile-web-app-status-bar-style" content="black-translucent"', 'name="apple-mobile-web-app-status-bar-style" content="black"'],
   ['<script src="flutter_bootstrap.js" async></script>', '<script src="boot.js"></script>'],
   ['Your workouts, routines, progress and nutrition on your own server.', 'Your workouts, routines, progress and nutrition on your phone.'],
 ]);
@@ -36,6 +38,7 @@ edit('index.html', [
   if (cut === s) throw new Error('index.html: loader script not found');
   writeFileSync(p, cut);
 }
+edit('index.html', [['<div id="gm-text"></div>', `<div id="gm-text"></div>\n    <div id="gm-v" style="position:fixed;bottom:calc(4px + env(safe-area-inset-bottom));padding:18px 40px;color:#6F6964;font-size:13px;font-weight:600">v${VERSION}</div>`]]);
 edit('manifest.json', [['on your own server.', 'on your phone.']]);
 const NAME = 'GymRookie';
 const text = JSON.parse(readFileSync(join(here, 'src/text.json'), 'utf8'));
@@ -111,7 +114,7 @@ for (const f of ['index.html', 'manifest.json']) {
   writeFileSync(p, readFileSync(p, 'utf8').replace(/GymMane(?!Loader| by InlitX)/g, NAME));
 }
 cpSync(join(here, 'src/img'), join(out, 'assets/assets/img'), { recursive: true });
-for (const f of ['boot.js', 'license.html', 'qr.svg']) cpSync(join(here, 'src', f), join(out, f));
+for (const f of ['boot.js', 'license.html', 'qr.svg', 'nou.html']) cpSync(join(here, 'src', f), join(out, f));
 cpSync(join(here, 'LICENSE'), join(out, 'LICENSE.txt'));
 const files = {};
 const walk = (d) => { for (const n of readdirSync(d).sort()) {
