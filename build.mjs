@@ -20,6 +20,7 @@ edit('flutter_bootstrap.js', [
   ['_flutter.loader.load();', '_flutter.loader.load({ config: { canvasKitVariant: "full" } });'],
 ]);
 edit('index.html', [
+  ['<base href="/">', '<base href="./">'],
   ['<script src="flutter_bootstrap.js" async></script>', '<script src="boot.js"></script>'],
   ['<div id="gm-text"></div>', '<div id="gm-text"></div>\n    <a id="gm-credit" href="license.html" style="position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));color:#6F6964;font-size:12px;font-weight:600;text-decoration:none">Based on GymMane by InlitX</a>'],
   ['Your workouts, routines, progress and nutrition on your own server.', 'Your workouts, routines, progress and nutrition on your phone.'],
