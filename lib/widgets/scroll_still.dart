@@ -27,8 +27,12 @@ class _ScrollStillState extends State<ScrollStill> {
     if (scrolling != _scrolling) setState(() => _scrolling = scrolling);
   }
 
+  // The WebAssembly build draws on a thread of its own, so pictures gain little there, and making
+  // them while that thread is busy has cost letters of the text now and then.
+  static const _own = bool.fromEnvironment('dart.tool.dart2wasm');
+
   @override
-  Widget build(BuildContext context) => RepaintBoundary(
+  Widget build(BuildContext context) => _own ? widget.child : RepaintBoundary(
         child: _Still(
           scrolling: _scrolling,
           pixelRatio: MediaQuery.devicePixelRatioOf(context),
